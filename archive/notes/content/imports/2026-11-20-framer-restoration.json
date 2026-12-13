@@ -1,0 +1,216 @@
+{
+  "reference": "https://www.nocontextsoham.com/",
+  "sourceArchive": "portfolio-site.zip",
+  "backup": "site-cleanup/",
+  "activeEntry": "site/index.html",
+  "pages": 7,
+  "localPagesTested": 14,
+  "scrollChecks": [
+    {
+      "name": "index",
+      "width": 1440,
+      "errors": [],
+      "failed": [],
+      "missing": []
+    },
+    {
+      "name": "about",
+      "width": 1440,
+      "errors": [],
+      "failed": [],
+      "missing": []
+    },
+    {
+      "name": "visual-exploration",
+      "width": 1440,
+      "errors": [],
+      "failed": [],
+      "missing": []
+    },
+    {
+      "name": "kiwi-case-study",
+      "width": 1440,
+      "errors": [],
+      "failed": [],
+      "missing": []
+    },
+    {
+      "name": "manthan-case-study",
+      "width": 1440,
+      "errors": [],
+      "failed": [],
+      "missing": []
+    },
+    {
+      "name": "tipsy-tiger",
+      "width": 1440,
+      "errors": [],
+      "failed": [],
+      "missing": []
+    },
+    {
+      "name": "experimentation",
+      "width": 1440,
+      "errors": [],
+      "failed": [],
+      "missing": []
+    },
+    {
+      "name": "index",
+      "width": 390,
+      "errors": [],
+      "failed": [],
+      "missing": []
+    },
+    {
+      "name": "about",
+      "width": 390,
+      "errors": [],
+      "failed": [],
+      "missing": []
+    },
+    {
+      "name": "visual-exploration",
+      "width": 390,
+      "errors": [],
+      "failed": [],
+      "missing": []
+    },
+    {
+      "name": "kiwi-case-study",
+      "width": 390,
+      "errors": [],
+      "failed": [],
+      "missing": []
+    },
+    {
+      "name": "manthan-case-study",
+      "width": 390,
+      "errors": [],
+      "failed": [],
+      "missing": []
+    },
+    {
+      "name": "tipsy-tiger",
+      "width": 390,
+      "errors": [],
+      "failed": [],
+      "missing": []
+    },
+    {
+      "name": "experimentation",
+      "width": 390,
+      "errors": [],
+      "failed": [],
+      "missing": []
+    }
+  ],
+  "navigationAndReferenceMeasurements": {
+    "aboutNavigation": "http://127.0.0.1:8765/site/about.html",
+    "workAnchor": {
+      "url": "http://127.0.0.1:8765/site/index.html#desktop-work",
+      "scrollY": 1464
+    },
+    "projectNavigation": "http://127.0.0.1:8765/site/kiwi-case-study.html",
+    "errors": [],
+    "localAssets": {
+      "external": [],
+      "errors": [],
+      "fonts": true,
+      "images": []
+    },
+    "reference": [
+      {
+        "host": "https://www.nocontextsoham.com",
+        "width": 1440,
+        "scrollWidth": 1475,
+        "height": 4351,
+        "background": "rgb(248, 248, 248)",
+        "text": [
+          {
+            "text": "GO BY THE LOOKS",
+            "font": "Satoshi, sans-serif",
+            "size": "158.546px",
+            "color": "rgb(255, 255, 255)",
+            "x": 288.4999694824219,
+            "y": 159,
+            "width": 864,
+            "height": 57.07499694824219
+          }
+        ]
+      },
+      {
+        "host": "http://127.0.0.1:8765/site",
+        "width": 1440,
+        "scrollWidth": 1475,
+        "height": 4351,
+        "background": "rgb(248, 248, 248)",
+        "text": [
+          {
+            "text": "GO BY THE LOOKS",
+            "font": "Satoshi, sans-serif",
+            "size": "158.546px",
+            "color": "rgb(255, 255, 255)",
+            "x": 288.4999694824219,
+            "y": 159,
+            "width": 864,
+            "height": 57.07499694824219
+          }
+        ]
+      },
+      {
+        "host": "https://www.nocontextsoham.com",
+        "width": 390,
+        "scrollWidth": 414,
+        "height": 3408,
+        "background": "rgb(248, 248, 248)",
+        "text": [
+          {
+            "text": "GO BY THE LOOKS",
+            "font": "Satoshi, sans-serif",
+            "size": "60px",
+            "color": "rgb(255, 255, 255)",
+            "x": -5,
+            "y": 130,
+            "width": 390,
+            "height": 120
+          }
+        ]
+      },
+      {
+        "host": "http://127.0.0.1:8765/site",
+        "width": 390,
+        "scrollWidth": 414,
+        "height": 3408,
+        "background": "rgb(248, 248, 248)",
+        "text": [
+          {
+            "text": "GO BY THE LOOKS",
+            "font": "Satoshi, sans-serif",
+            "size": "60px",
+            "color": "rgb(255, 255, 255)",
+            "x": -5,
+            "y": 130,
+            "width": 390,
+            "height": 120
+          }
+        ]
+      }
+    ]
+  },
+  "originalStylesAndAppearDefinitionsMatch": true,
+  "cloudMovementVerified": true,
+  "noBuildStep": true,
+  "runtime": "Original published Framer runtime, using bundled local fonts and media.",
+  "preservedSourceLimitations": [
+    "The original home page has slight horizontal overflow.",
+    "The original Kiwi case study has a fixed-width layout on narrow screens."
+  ],
+  "adaptations": [
+    "Local .html page routes",
+    "Local media and font URLs",
+    "Bundled ArrowDown module for About scroll interaction",
+    "Meaningful image descriptions",
+    "Removed external page-view tracking script"
+  ]
+}

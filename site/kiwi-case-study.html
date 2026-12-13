@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A research-led onboarding redesign using OCR to reduce manual entry and build trust.">
+  <meta name="color-scheme" content="light dark">
+  <title>Simplifying Kiwi’s onboarding — Soham Mundhe</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23222420'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-size='27' fill='white'%3Esm%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="../assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <!-- Apply a saved theme before the first paint; storage may be unavailable. -->
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-minimal-theme')||'light'}catch{}</script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="identity" href="index.html" aria-label="Soham Mundhe, home">
+      <img src="../assets/about-04.jpeg" alt="Soham Mundhe" width="36" height="36">
+      <span><strong>Soham Mundhe</strong><span class="identity-role">Design Engineer</span></span>
+    </a>
+    <nav class="primary-nav" aria-label="Main navigation"><a href="work.html" aria-current="page">Work</a><a href="visual-exploration.html">Lab</a><a href="about.html">About</a></nav>
+    <div class="header-actions">
+      <a class="resume-link mono" href="resume.html">Résumé</a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main-content" class="page-container">
+<header class="page-heading case-heading"><a class="back-link mono" href="work.html">← All work</a><p class="eyebrow">Product design / Ownpath</p><h1>Simplifying Kiwi’s onboarding</h1><p class="page-subtitle">Making a lengthy application feel a little more human.</p></header>
+<article class="case-study"><nav class="case-nav" aria-label="Case study sections">
+          <a href="#overview">Overview</a>
+          <a href="#problem">Problem</a>
+          <a href="#research">Research</a>
+          <a href="#solution">Solution</a>
+          <a href="#impact">Impact</a>
+          <a href="#links">Links</a>
+        </nav><div class="case-body"><!-- Overview: edit the story here; keep this ID in sync with the section links. -->
+        <section class="case-section" id="overview" aria-labelledby="overview-title">
+          <h2 id="overview-title">Overview</h2>
+          <p class="lead">Kiwi aims to make credit accessible by bringing together UPI and the credit card experience. We redesigned onboarding to welcome new users with a clearer, more convenient flow.</p>
+          <dl class="project-meta">
+            <div>
+              <dt>My role</dt>
+              <dd>Initial research, project proposal, conceptualisation, design and strategy for key modules.</dd>
+            </div>
+            <div>
+              <dt>Team</dt>
+              <dd>A two-member project with Arun, mentored by Jojo George, as part of Ownpath’s Product Design Fellowship.</dd>
+            </div>
+          </dl>
+          <figure class="full fade">
+            <img src="../assets/kiwi-case-study-17.png" alt="Kiwi welcome screen introducing the credit card onboarding journey" loading="lazy">
+          </figure>
+          <figure class="full fade">
+            <video src="../assets/kiwi-case-study-02.mp4" controls muted loop playsinline preload="metadata" aria-label="Kiwi onboarding redesign — project highlights">
+            </video>
+            <figcaption>Kiwi onboarding redesign — project highlights</figcaption>
+          </figure>
+        </section>
+        <!-- Problem: edit the story here; keep this ID in sync with the section links. -->
+        <section class="case-section" id="problem" aria-labelledby="problem-title">
+          <h2 id="problem-title">Problem</h2>
+          <h3>A 24-step barrier to getting started</h3>
+          <p>Kiwi’s onboarding asks for extensive personal, career and income details. The length of the process frustrates users and leads to drop-offs midway through the application.</p>
+          <p>The original project describes a constraint: fintech onboarding must work within bank and regulatory requirements, even as users expect the instant access they get from other apps.</p>
+          <div class="gallery">
+            <figure class="full fade">
+              <img src="../assets/kiwi-case-study-10.jpg" alt="Original Kiwi onboarding: opening screen with a lengthy application journey" loading="lazy">
+            </figure>
+            <figure class="full fade">
+              <img src="../assets/kiwi-case-study-11.jpg" alt="Original Kiwi onboarding: personal information and verification screens" loading="lazy">
+            </figure>
+            <figure class="full fade">
+              <img src="../assets/kiwi-case-study-12.jpg" alt="Original Kiwi onboarding: manual data entry screens" loading="lazy">
+            </figure>
+            <figure class="full fade">
+              <img src="../assets/kiwi-case-study-13.jpg" alt="Original Kiwi onboarding: later application steps" loading="lazy">
+            </figure>
+          </div>
+          <p class="media-note">The original onboarding journey required repeated manual entry.</p>
+        </section>
+        <!-- Research: edit the story here; keep this ID in sync with the section links. -->
+        <section class="case-section" id="research" aria-labelledby="research-title">
+          <h2 id="research-title">Research</h2>
+          <p>Our user survey revealed a tension between trust and convenience.</p>
+          <div class="stats">
+            <div>
+              <strong>95%</strong>
+              <p>Feared misuse of their information and had concerns about data security.</p>
+            </div>
+            <div>
+              <strong>62%</strong>
+              <p>Preferred convenient onboarding and fairly trusted the organisations lending them money with their data.</p>
+            </div>
+          </div>
+          <p class="label">Source: project user survey</p>
+          <h3>Learning from existing onboarding flows</h3>
+          <p>We observed that users preferred pre-filled data over repeatedly entering usernames, emails and personal details. A comparison of Slice, OneCard and UniCard found typical onboarding journeys of 8–10 steps, taking around 10 minutes.</p>
+          <figure class="full fade">
+            <img src="../assets/kiwi-case-study-23.jpg" alt="Comparison table of Kiwi, Slice, OneCard and UniCard onboarding" loading="lazy">
+            <figcaption>Competitive comparison from the original project.</figcaption>
+          </figure>
+          <h3>Choose the right fields to simplify</h3>
+          <p>We grouped the requested data by how easy it was to access. Basic details could be extracted from government-issued IDs, leaving users more attention for harder questions about employment and income.</p>
+        </section>
+        <!-- Solution: edit the story here; keep this ID in sync with the section links. -->
+        <section class="case-section" id="solution" aria-labelledby="solution-title">
+          <h2 id="solution-title">Solution</h2>
+          <h3>Scan once, pre-fill the basics</h3>
+          <p>We proposed optical character recognition (OCR) so users could scan their Aadhaar card and automatically extract key details in real time. This new flow saves almost 8–10 steps.</p>
+          <p>Clear instructions, actionable prompts and time tags make the first screen easier to navigate. Users can choose OCR or manual entry, then review and edit the extracted details. Progress indicators show what has been completed and what comes next.</p>
+          <figure class="full fade">
+            <div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable onboarding flow diagram">
+              <img src="../assets/kiwi-case-study-20.png" alt="Diagram of the original Kiwi onboarding flow before OCR" loading="lazy">
+            </div>
+            <figcaption>Before: the original onboarding flow. Scroll horizontally to inspect the steps.</figcaption>
+          </figure>
+          <figure class="full fade">
+            <div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable onboarding flow diagram">
+              <img src="../assets/kiwi-case-study-21.png" alt="Diagram of the shortened Kiwi onboarding flow with OCR" loading="lazy">
+            </div>
+            <figcaption>After: OCR pre-fills basic details and reduces manual steps. Scroll horizontally to inspect the steps.</figcaption>
+          </figure>
+          <figure class="full fade">
+            <video src="../assets/kiwi-case-study-22.mp4" controls muted loop playsinline preload="metadata" aria-label="Demonstration of the proposed Aadhaar OCR onboarding flow">
+            </video>
+            <figcaption>Demonstration of the proposed Aadhaar OCR onboarding flow</figcaption>
+          </figure>
+          <figure class="full fade">
+            <img src="../assets/kiwi-case-study-19.png" alt="Green Kiwi interface motif with geometric shapes and a scanning symbol" loading="lazy">
+            <figcaption>Motif exploration for the redesigned onboarding sections.</figcaption>
+          </figure>
+        </section>
+        <!-- Impact: edit the story here; keep this ID in sync with the section links. -->
+        <section class="case-section" id="impact" aria-labelledby="impact-title">
+          <h2 id="impact-title">Impact</h2>
+          <div class="stats">
+            <div>
+              <strong>Up to 30%</strong>
+              <p>Less time to complete onboarding, as reported in the original project.</p>
+            </div>
+          </div>
+          <p>Existing mental models helped us look at the problem differently. Integrating OCR into a traditional KYC process showed how familiar technology could reduce friction, while empathy and trust helped address users’ doubts.</p>
+          <h3>What to validate next</h3>
+          <p>Compare completion time and drop-off rates between the old and new flows, and track how many users choose OCR. These are proposed validation metrics; the source does not provide results for them.</p>
+          <h3>Future opportunity</h3>
+          <p>Explore combining OCR with liveness detection to further streamline secure onboarding. This was a future direction in the project, rather than a delivered feature.</p>
+        </section>
+        <!-- Links: edit the story here; keep this ID in sync with the section links. -->
+        <section class="case-section" id="links" aria-labelledby="links-title">
+          <h2 id="links-title">Links</h2>
+          <p>
+            <a class="arrow accent" href="https://medium.com/@sendtosoham/simplifying-kiwis-onboarding-experience-6cbb030cd275" target="_blank" rel="noopener noreferrer">Read the detailed Kiwi case study</a>
+          </p>
+          <p>
+            <a class="arrow" href="koolio-case-study.html">Previous: Koolio</a>
+          </p>
+          <p>
+            <a class="arrow" href="manthan-case-study.html">Next: Manthan School</a>
+          </p>
+          <p>
+            <a class="arrow label" href="work.html">Back to all work</a>
+          </p>
+        </section>
+      </div></article>
+</main>
+<footer class="site-footer">
+  <div class="footer-top"><div><p class="eyebrow">Have something in mind?</p><a class="contact-link" href="mailto:sendtosoham@gmail.com">Let’s talk. <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
+    <div class="social-links mono"><a href="mailto:sendtosoham@gmail.com">Email <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a href="https://www.linkedin.com/in/soham-mundhe/" target="_blank" rel="noopener noreferrer">LinkedIn <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a href="https://www.instagram.com/nocontextsoham/" target="_blank" rel="noopener noreferrer">Instagram <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></div>
+  <div class="footer-bottom mono"><span>© <span data-year>2026</span> Soham Mundhe</span><a href="../site-framer/index.html">Previous version <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
+</footer>
+<!-- Images open in a native, keyboard-accessible dialog. No external library. -->
+<dialog class="image-dialog" aria-label="Expanded project image"><button class="viewer-close icon-button" type="button" aria-label="Close expanded image">×</button><div class="viewer-content"></div></dialog>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How seven design problems shaped Koolio, a feature-rich AI audio creation platform, into a more approachable experience.">
+  <meta name="color-scheme" content="light dark">
+  <title>Building Koolio — Soham Mundhe</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23222420'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-size='27' fill='white'%3Esm%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="../assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-minimal-theme')||'light'}catch{}</script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="identity" href="index.html" aria-label="Soham Mundhe, home">
+      <img src="../assets/about-04.jpeg" alt="Soham Mundhe" width="36" height="36">
+      <span><strong>Soham Mundhe</strong><span class="identity-role">Design Engineer</span></span>
+    </a>
+    <nav class="primary-nav" aria-label="Main navigation"><a href="work.html" aria-current="page">Work</a><a href="visual-exploration.html">Lab</a><a href="about.html">About</a></nav>
+    <div class="header-actions">
+      <a class="resume-link mono" href="resume.html">Résumé</a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main-content" class="page-container">
+<header class="page-heading case-heading"><a class="back-link mono" href="work.html">← All work</a><p class="eyebrow">Product design / Ownpath</p><h1>Building Koolio</h1><p class="page-subtitle">How seven design problems shaped a feature-rich AI audio creation platform into a more approachable experience.</p></header>
+<article class="case-study"><nav class="case-nav" aria-label="Case study sections">
+          <a href="#overview">Overview</a>
+          <a href="#problem">Problem</a>
+          <a href="#research">Research</a>
+          <a href="#solution">Solution</a>
+          <a href="#impact">Impact</a>
+          <a href="#reflection">Reflection</a>
+          <a href="#links">Links</a>
+        </nav><div class="case-body">
+        <div class="case-intro">
+          <p class="lead">How do you design a product with so many capabilities without asking users to understand everything at once?</p>
+          <p>Koolio brings recording, editing, AI-assisted enhancement and publishing together in one workspace. Each capability solves a meaningful problem for creators, but together they introduce a challenge: how to make the depth of an audio production tool accessible to someone who simply wants to tell a story. Our approach was to organise complexity around creative intent, rather than remove the capabilities that made the product valuable.</p>
+        </div>
+        <section class="case-section" id="overview" aria-labelledby="overview-title">
+          <h2 id="overview-title">Overview</h2>
+          <p>Koolio helps independent creators transform raw recordings and written material into podcasts, audiobooks and audio stories. The redesign explored the entire creation journey, from the first interaction to the final output, with particular attention to semantic editing, discoverability and creative ownership.</p>
+          <p>My role involved product discovery, workflow mapping, conceptualisation and interaction design for key creation and editing workflows. The work was undertaken collaboratively with Ownpath and Koolio.</p>
+          <figure class="full fade">
+            <img src="../assets/editor.png" alt="Koolio transcript editor for The Bakersfield Three, with speaker lines above a multicoloured waveform" width="3024" height="1964" fetchpriority="high">
+            <figcaption>Transcript-first editing workspace.</figcaption>
+          </figure>
+        </section>
+        <section class="case-section" id="problem" aria-labelledby="problem-title">
+          <h2 id="problem-title">Problem</h2>
+          <h3>Simplifying the experience without simplifying the product</h3>
+          <p>Koolio already offered an extensive set of capabilities, from recording and transcript-based editing to AI-generated music, sound effects and direct publishing. While these features addressed genuine creator needs, the existing frontend was slow and difficult to use, and navigating it required users to understand both the platform and the underlying principles of audio production. The challenge was to establish a clearer hierarchy, reduce unnecessary decisions and make advanced functionality more discoverable, while preserving the creative flexibility and technical depth that made Koolio valuable.</p>
+        </section>
+        <section class="case-section" id="research" aria-labelledby="research-title">
+          <h2 id="research-title">Research</h2>
+          <h3>Understanding the product as a system</h3>
+          <p>The kickoff and walkthrough established the full scope of Koolio's capabilities. Multiple creation paths converged into an editor that connected transcripts with audio, then continued into export and distribution. Collaboration, multilingual support and AI assistance differentiated the product. An infrastructure migration from AWS to GCP was also underway, making engineering dependencies relevant to the redesign.</p>
+          <p>Documenting workflows before designing screens helped expose the relationships between features. The central question became which capabilities should be prominent at each stage, rather than which features could be removed.</p>
+          <h3>Defining the role of AI</h3>
+          <p>Stakeholder discussions established that editing should remain a creative activity. The Magic button was relatively new, word-level editing and speaker reassignment were reported as underused, and chunk-based editing was considered more relevant. The team questioned whether the transcript interaction borrowed from Descript should be simplified or improved. These were hypotheses to investigate, not conclusions about every creator.</p>
+          <h3>Understanding creators beyond the interface</h3>
+          <div class="stats">
+            <div>
+              <strong>8–10</strong>
+              <p>Planned discovery interviews: 4–5 existing Koolio users and 4–5 potential users.</p>
+            </div>
+            <div>
+              <strong>5</strong>
+              <p>Planned usability participants. Later plans considered 6–7 returning participants and a separate group of three new users.</p>
+            </div>
+          </div>
+          <p class="label">Recruitment plans, not verified completion counts.</p>
+          <p>The research plan combined exploratory interviews with existing and potential users and task-based usability evaluation of the redesigned experience. Recruitment sought creators with established workflows as well as people unfamiliar with Koolio. Interviews explored motivations, existing tools, audio quality expectations, editing habits and attitudes towards automation. The purpose was to establish behavioural differences rather than rely solely on demographics.</p>
+          <p>Competitive exploration considered Descript's document-like editing model and the different approaches to recording and generation represented by tools such as Wondercraft and Jellypod. Familiarity was valuable, but copying an interaction did not guarantee that it would be understandable in Koolio's context.</p>
+          <h3>Editing is often the work between creating and publishing</h3>
+          <p>The primary persona that emerged was the side-gig creator. These creators manage content alongside other responsibilities, value speed and clear sound, and often see editing as necessary work rather than the main creative activity. They need dependable cleanup, transcript editing, straightforward music insertion, recovery mechanisms and practical export options. Their quality threshold is shaped by the purpose of their content rather than the standards of a professional audio engineer.</p>
+          <p>The exploratory voice-first persona placed greater emphasis on vocal clarity, noise reduction and the character of a performance. Professional musicians and audio engineers were not the primary target because their expectations of precision and multi-track control could lead the product towards a different interaction model.</p>
+          <h3>AI should assist without taking ownership</h3>
+          <p>The research synthesis suggested that creators valued automation for repetitive work but wanted to retain judgment over content. Removing a filler word or a pause can change the rhythm and personality of a recording, whereas volume levelling is more readily understood as technical assistance. This distinction informed the need for preview, review and recovery. The smart-intern metaphor captured a useful direction: AI can perform work, but the creator remains responsible for deciding whether the result is right.</p>
+          <h3>Familiarity and reversibility reduce the learning curve</h3>
+          <p>Transcript editing offered a familiar starting point for people who did not understand conventional audio timelines. Yet a fragmented transcript could be difficult to navigate, and a document-like presentation could also appear read-only. The opportunity was to connect familiar text interactions with the timing and consequences of audio editing. Reliable undo and autosave were equally important because uncertainty about losing work could discourage exploration.</p>
+        </section>
+        <section class="case-section" id="solution" aria-labelledby="solution-title">
+          <h2 id="solution-title">Solution</h2>
+          <h3 id="act-1">Restructuring the product around three core workflows</h3>
+          <p>We established creation, editing and publishing as a shared product spine. Recording, uploading and generating with AI represented different starting conditions, not three unrelated products. Each could converge into a common workspace where creators refined their content before deciding how to distribute it. This was an information architecture decision, not a requirement that creative work be strictly linear. Creators could return to recording, revise an earlier section or export more than once.</p>
+          <p>Progressive disclosure became a way to organise capabilities according to relevance. The dashboard could focus on starting or resuming work, while the editor exposed tools in the context of a selection or task. Publishing controls did not need to compete with the primary editing experience. This preserved depth while reducing the number of simultaneous decisions.</p>
+          <figure class="full fade">
+            <img src="../assets/dashboard.png" alt="Koolio home with New project, Generate, Upload and Record, plus recent drafts" width="3024" height="1964" loading="lazy">
+            <figcaption>Returning-user dashboard.</figcaption>
+          </figure>
+          <h3 id="act-2">Designing onboarding around three creation methods</h3>
+          <p>The proposed onboarding organised entry around three recognisable intentions: record now, upload audio and generate with AI. A creator with an existing file could begin with that file, while someone with written material could explore generation. The generation journey considered content input, output type, language, length and voice selection, including consent for voice cloning. Uploading and recording required processing and transcription states before arriving in the editor.</p>
+          <p>The design sought to bring users to an early moment of value, such as seeing their recording become an editable transcript. First-time users needed contextual guidance, while returning users needed access to projects and common actions. The same product could therefore support different levels of familiarity without requiring separate editing environments.</p>
+          <figure class="full fade">
+            <img src="../assets/onboarding.png" alt="First project screen offering generate with AI, upload an audio track, or record a new track" width="3024" height="1964" loading="lazy">
+            <figcaption>Creation entry point.</figcaption>
+          </figure>
+          <h3 id="act-3">Simplifying the recording experience</h3>
+          <p>Recording divides attention between performance and technology. We considered preparation, active recording and post-recording review as distinct states. Microphone selection and input feedback belong to preparation; recording status, elapsed time and essential controls matter during performance; confirmation and review become relevant once recording ends. Research also suggested reading assistance and live transcription as opportunities to reduce switching between scripts and the recording interface.</p>
+          <p>The transition into editing needed to communicate that the recording had been captured and give users a chance to review it. This was an application of visibility of system status and progressive disclosure to a moment where attention is particularly valuable.</p>
+          <figure class="full fade">
+            <img src="../assets/recording.png" alt="Koolio recording in progress, with two live waveforms, a timer and Stop Recording" width="3024" height="1964" loading="lazy">
+            <figcaption>An active recording, with input visible and a control to stop.</figcaption>
+          </figure>
+          <h3 id="act-4">Designing a transcript-first editing workspace</h3>
+          <p>The transcript-first workspace used familiar behaviours such as reading, selecting and searching to help creators navigate spoken content. Unlike a conventional document, however, audio occupies time. Removing a word may affect the alignment of other elements. The transcript and waveform therefore needed to remain connected representations of the same content, with a consistent relationship between selection, playback and edits.</p>
+          <p>Typography, spacing, speaker identification, timestamps and contextual controls were important to making the transcript both readable and visibly interactive. Core editing actions needed prominence, while specialised controls could appear when relevant. The audio view retained a more precise temporal representation for creators who needed it. This was a translation of an existing mental model, rather than an attempt to hide the nature of audio altogether.</p>
+          <figure class="full fade">
+            <img src="../assets/waveform.png" alt="Koolio audio view with separate lanes for three speakers and a music track" width="3024" height="1964" loading="lazy">
+            <figcaption>Audio view of the editing workspace. The transcript view opens the case study.</figcaption>
+          </figure>
+          <figure class="full fade">
+            <img src="../assets/music.png" alt="Choose a music track dialog over the Koolio editor, with library and generate options" width="3024" height="1964" loading="lazy">
+            <figcaption>Music insertion workflow.</figcaption>
+          </figure>
+          <h3 id="act-5">Making AI assistance transparent and controllable</h3>
+          <p>The Magic button illustrated the tension between a compact interface and discoverability. Grouping AI capabilities reduced clutter, but a generic label did not necessarily tell creators where to find a particular operation. We explored how technical cleanup, content-altering edits and generation could be communicated according to their different consequences.</p>
+          <p>The proposed experience considered before-and-after previews, reviewable filler-word suggestions and non-destructive ignored states. These approaches would allow creators to understand what was changing before accepting an automated decision. Generation also introduced variable processing times, making progress, completion, errors and cancellation meaningful parts of the interaction rather than incidental loading states.</p>
+          <figure class="full fade">
+            <img src="../assets/notifications.png" alt="Koolio notifications listing a completed upload, a ready transcript and generated sound effects" width="3024" height="1964" loading="lazy">
+            <figcaption>Background-task notifications.</figcaption>
+          </figure>
+          <h3 id="act-6">Establishing consistent editing behaviours and system rules</h3>
+          <p>An editor needs predictable rules across speech, music, effects and their representations in the transcript and waveform. A cut can affect timing; silencing can preserve it. Different audio types may need different overlap and editing constraints. These relationships determine whether an operation produces an understandable result, and therefore belong within interaction design as well as engineering.</p>
+          <p>Undo, redo and operation history were central to the proposed recovery model. They allow creators to reconsider changes rather than treat every action as final. Collaboration introduced related questions about permissions, comments and ownership. The design explored these capabilities without making them compete continuously with the primary editing surface.</p>
+          <figure class="full fade">
+            <img src="../assets/history.png" alt="Koolio version history with autosaved versions and restore actions" width="3024" height="1964" loading="lazy">
+            <figcaption>Version history interaction.</figcaption>
+          </figure>
+          <figure class="full fade">
+            <img src="../assets/collaboration.png" alt="Comments panel open beside the Koolio transcript, with notes on tone and background noise" width="3024" height="1964" loading="lazy">
+            <figcaption>Comments and collaboration.</figcaption>
+          </figure>
+          <h3 id="act-7">Simplifying export and publishing</h3>
+          <p>Export settings can introduce technical decisions about format, quality, normalisation and additional processing just when a creator wants to finish. The proposed hierarchy separated quick export from advanced configuration and direct publishing. Recommended settings could support creators who did not need technical control, while advanced options remained available to those who did.</p>
+          <p>Export and publishing were treated as distinct intentions: creating a file is different from distributing it to an audience. A review stage and clear completion state could help creators understand what had been produced and what would happen next. Supporting assets such as transcripts, show notes and cover art could complement the finished recording without becoming mandatory steps.</p>
+          <figure class="full fade">
+            <img src="../assets/export.png" alt="Optional step asking whether to generate show notes from the transcript, beside a podcast preview" width="3024" height="1964" loading="lazy">
+            <figcaption>An optional finishing step: generating show notes from the transcript.</figcaption>
+          </figure>
+          <figure class="full fade">
+            <img src="../assets/success.png" alt="Completion screen saying the first podcast is complete, with file size and duration" width="3024" height="1964" loading="lazy">
+            <figcaption>Completion state.</figcaption>
+          </figure>
+        </section>
+        <section class="case-section" id="impact" aria-labelledby="impact-title">
+          <h2 id="impact-title">Impact</h2>
+          <h3>Evaluating the direction</h3>
+          <p>The PRD describes task-based evaluation of onboarding, recording, transcript editing, AI-assisted cleanup, music and sound effects, and export. The testing plan also considered microcopy, discoverability and perceived control. The distinction between a promising interaction model and a validated production outcome matters: the available PRD does not establish that the original business and usability targets were achieved after launch.</p>
+          <h3>Product and usability success metrics</h3>
+          <p>The original brief established these measurable objectives. They are targets, not achieved results.</p>
+          <div class="stats">
+            <div>
+              <strong>30%</strong>
+              <p>Reduction in core task completion time, across music creation, editing and thumbnail creation.</p>
+            </div>
+            <div>
+              <strong>25%</strong>
+              <p>Reduction in onboarding drop-off, through a simpler onboarding journey.</p>
+            </div>
+            <div>
+              <strong>20%</strong>
+              <p>Reduction in user errors across key actions, including music and thumbnail creation.</p>
+            </div>
+            <div>
+              <strong>40+</strong>
+              <p>Net Promoter Score target for user satisfaction.</p>
+            </div>
+          </div>
+          <p class="label">Original objectives, not post-launch results.</p>
+          <p>The brief also set performance targets: major interface actions under 2 seconds, and background music generation under 10 seconds.</p>
+          <h3>What to validate next</h3>
+          <p>Comparative task completion studies could measure whether common edits become faster and less error-prone. Product analytics could establish whether onboarding abandonment decreases and whether creators progress to export. Further evaluation could investigate AI discoverability, preview and undo behaviour, and recurring creation. The planned delivery sequence moved from discovery and prototyping through testing, branding, frontend development, backend integration and launch preparation; individual completion dates are not established for every milestone.</p>
+        </section>
+        <section class="case-section" id="reflection" aria-labelledby="reflection-title">
+          <h2 id="reflection-title">Reflection</h2>
+          <p>Koolio illustrates how complexity can be organised rather than simply removed. Information hierarchy is not only a visual relationship between elements; it is also a relationship between user intent and time. AI assistance becomes more meaningful when creators understand its contributions and can reconsider them. The ambition of the redesign was to make the product's capabilities easier to discover and control, so that more people could feel capable of creating audio.</p>
+        </section>
+        <section class="case-section" id="links" aria-labelledby="links-title">
+          <h2 id="links-title">Links</h2>
+          <p>
+            <a class="arrow accent" href="https://www.koolio.ai/" target="_blank" rel="noopener noreferrer">koolio.ai</a>
+          </p>
+          <p>
+            <a class="arrow" href="kiwi-case-study.html">Next: Kiwi</a>
+          </p>
+          <p>
+            <a class="arrow label" href="work.html">Back to all work</a>
+          </p>
+        </section>
+      </div></article>
+</main>
+<footer class="site-footer">
+  <div class="footer-top"><div><p class="eyebrow">Have something in mind?</p><a class="contact-link" href="mailto:sendtosoham@gmail.com">Let’s talk. <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
+    <div class="social-links mono"><a href="mailto:sendtosoham@gmail.com">Email <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a href="https://www.linkedin.com/in/soham-mundhe/" target="_blank" rel="noopener noreferrer">LinkedIn <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a href="https://www.instagram.com/nocontextsoham/" target="_blank" rel="noopener noreferrer">Instagram <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></div>
+  <div class="footer-bottom mono"><span>© <span data-year>2026</span> Soham Mundhe</span><a href="../site-framer/index.html">Previous version <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
+</footer>
+<dialog class="image-dialog" aria-label="Expanded project image"><button class="viewer-close icon-button" type="button" aria-label="Close expanded image">×</button><div class="viewer-content"></div></dialog>
+</body>
+</html>

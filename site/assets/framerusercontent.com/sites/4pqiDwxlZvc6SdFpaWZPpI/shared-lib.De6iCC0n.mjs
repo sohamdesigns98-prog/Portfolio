@@ -1,0 +1,2 @@
+import{t as e}from"./rolldown-runtime.BvHXOKAc.mjs";function t(e,t){return{favicon:`/site/assets/framerusercontent.com/assets/LgE1UNFJ8uD5bavt75zjOT8qQ3Y.png`,robots:`max-image-preview:large`,socialImage:`/site/assets/framerusercontent.com/assets/AXTo0kWtYHFgGPmeR9IDohuUOQ.png`,title:`Soham Mundhe Portfolio`}}var n=e((()=>{}));export{t as n,n as t};
+//# sourceMappingURL=shared-lib.De6iCC0n.mjs.map

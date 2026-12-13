@@ -1,0 +1,322 @@
+{
+  "date": "2026-12-09",
+  "reference": "https://www.tjwhite.space/",
+  "activeEntry": "site/index.html",
+  "previousVersion": "site-framer/index.html",
+  "fonts": [
+    "Geist",
+    "Geist Mono"
+  ],
+  "implementation": "Plain HTML, CSS and JavaScript. Local fonts and media. No framework or build step.",
+  "pageChecks": [
+    {
+      "file": "index",
+      "width": 1440,
+      "errors": [],
+      "failed": [],
+      "overflow": false,
+      "missing": [],
+      "missingAlt": 0,
+      "fontLoaded": true,
+      "headings": []
+    },
+    {
+      "file": "about",
+      "width": 1440,
+      "errors": [],
+      "failed": [],
+      "overflow": false,
+      "missing": [],
+      "missingAlt": 0,
+      "fontLoaded": true,
+      "headings": []
+    },
+    {
+      "file": "kiwi-case-study",
+      "width": 1440,
+      "errors": [],
+      "failed": [],
+      "overflow": false,
+      "missing": [],
+      "missingAlt": 0,
+      "fontLoaded": true,
+      "headings": [
+        "Overview",
+        "Problem",
+        "Research",
+        "Solution",
+        "Impact",
+        "Links"
+      ]
+    },
+    {
+      "file": "manthan-case-study",
+      "width": 1440,
+      "errors": [],
+      "failed": [],
+      "overflow": false,
+      "missing": [],
+      "missingAlt": 0,
+      "fontLoaded": true,
+      "headings": [
+        "Overview",
+        "Problem",
+        "Research",
+        "Solution",
+        "Impact",
+        "Links"
+      ]
+    },
+    {
+      "file": "tipsy-tiger",
+      "width": 1440,
+      "errors": [],
+      "failed": [],
+      "overflow": false,
+      "missing": [],
+      "missingAlt": 0,
+      "fontLoaded": true,
+      "headings": [
+        "Overview",
+        "Problem",
+        "Research",
+        "Solution",
+        "Impact",
+        "Links"
+      ]
+    },
+    {
+      "file": "visual-exploration",
+      "width": 1440,
+      "errors": [],
+      "failed": [],
+      "overflow": false,
+      "missing": [],
+      "missingAlt": 0,
+      "fontLoaded": true,
+      "headings": []
+    },
+    {
+      "file": "experimentation",
+      "width": 1440,
+      "errors": [],
+      "failed": [],
+      "overflow": false,
+      "missing": [],
+      "missingAlt": 0,
+      "fontLoaded": true,
+      "headings": []
+    },
+    {
+      "file": "index",
+      "width": 390,
+      "errors": [],
+      "failed": [],
+      "overflow": false,
+      "missing": [],
+      "missingAlt": 0,
+      "fontLoaded": true,
+      "headings": []
+    },
+    {
+      "file": "about",
+      "width": 390,
+      "errors": [],
+      "failed": [],
+      "overflow": false,
+      "missing": [],
+      "missingAlt": 0,
+      "fontLoaded": true,
+      "headings": []
+    },
+    {
+      "file": "kiwi-case-study",
+      "width": 390,
+      "errors": [],
+      "failed": [],
+      "overflow": false,
+      "missing": [],
+      "missingAlt": 0,
+      "fontLoaded": true,
+      "headings": [
+        "Overview",
+        "Problem",
+        "Research",
+        "Solution",
+        "Impact",
+        "Links"
+      ]
+    },
+    {
+      "file": "manthan-case-study",
+      "width": 390,
+      "errors": [],
+      "failed": [],
+      "overflow": false,
+      "missing": [],
+      "missingAlt": 0,
+      "fontLoaded": true,
+      "headings": [
+        "Overview",
+        "Problem",
+        "Research",
+        "Solution",
+        "Impact",
+        "Links"
+      ]
+    },
+    {
+      "file": "tipsy-tiger",
+      "width": 390,
+      "errors": [],
+      "failed": [],
+      "overflow": false,
+      "missing": [],
+      "missingAlt": 0,
+      "fontLoaded": true,
+      "headings": [
+        "Overview",
+        "Problem",
+        "Research",
+        "Solution",
+        "Impact",
+        "Links"
+      ]
+    },
+    {
+      "file": "visual-exploration",
+      "width": 390,
+      "errors": [],
+      "failed": [],
+      "overflow": false,
+      "missing": [],
+      "missingAlt": 0,
+      "fontLoaded": true,
+      "headings": []
+    },
+    {
+      "file": "experimentation",
+      "width": 390,
+      "errors": [],
+      "failed": [],
+      "overflow": false,
+      "missing": [],
+      "missingAlt": 0,
+      "fontLoaded": true,
+      "headings": []
+    },
+    {
+      "file": "index",
+      "width": 320,
+      "errors": [],
+      "failed": [],
+      "overflow": false,
+      "missing": [],
+      "missingAlt": 0,
+      "fontLoaded": true,
+      "headings": []
+    },
+    {
+      "file": "about",
+      "width": 320,
+      "errors": [],
+      "failed": [],
+      "overflow": false,
+      "missing": [],
+      "missingAlt": 0,
+      "fontLoaded": true,
+      "headings": []
+    },
+    {
+      "file": "kiwi-case-study",
+      "width": 320,
+      "errors": [],
+      "failed": [],
+      "overflow": false,
+      "missing": [],
+      "missingAlt": 0,
+      "fontLoaded": true,
+      "headings": [
+        "Overview",
+        "Problem",
+        "Research",
+        "Solution",
+        "Impact",
+        "Links"
+      ]
+    },
+    {
+      "file": "manthan-case-study",
+      "width": 320,
+      "errors": [],
+      "failed": [],
+      "overflow": false,
+      "missing": [],
+      "missingAlt": 0,
+      "fontLoaded": true,
+      "headings": [
+        "Overview",
+        "Problem",
+        "Research",
+        "Solution",
+        "Impact",
+        "Links"
+      ]
+    },
+    {
+      "file": "tipsy-tiger",
+      "width": 320,
+      "errors": [],
+      "failed": [],
+      "overflow": false,
+      "missing": [],
+      "missingAlt": 0,
+      "fontLoaded": true,
+      "headings": [
+        "Overview",
+        "Problem",
+        "Research",
+        "Solution",
+        "Impact",
+        "Links"
+      ]
+    },
+    {
+      "file": "visual-exploration",
+      "width": 320,
+      "errors": [],
+      "failed": [],
+      "overflow": false,
+      "missing": [],
+      "missingAlt": 0,
+      "fontLoaded": true,
+      "headings": []
+    },
+    {
+      "file": "experimentation",
+      "width": 320,
+      "errors": [],
+      "failed": [],
+      "overflow": false,
+      "missing": [],
+      "missingAlt": 0,
+      "fontLoaded": true,
+      "headings": []
+    }
+  ],
+  "interactions": {
+    "brand": 2,
+    "product": 1,
+    "all": 3,
+    "listView": true,
+    "themePersists": true,
+    "imageViewer": true,
+    "escapeCloses": true,
+    "focusReturned": true,
+    "archive": true,
+    "archivedNavigation": "http://127.0.0.1:8765/site-framer/about.html",
+    "mobileOverflow": false,
+    "staticProjects": 3,
+    "errors": []
+  }
+}

@@ -1,0 +1,2213 @@
+{
+  "sourceDate": "2026-11-20",
+  "archives": [
+    "portfolio-assets.zip",
+    "portfolio-site.zip"
+  ],
+  "assets": [
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/home-image-15.png",
+      "localFile": "assets/home-02.png",
+      "status": "existing",
+      "sha256": "a533f832c7cd8eeda2981e04185f9e14078f884ae306e69a62466c1f3b239c31",
+      "originalUrl": "https://framerusercontent.com/images/rl9FoIhBudT0ivV3vVOYrkCyHQ.png",
+      "usedIn": [
+        "Page / \u203a image 15"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/firefly-20241030134557-1.png",
+      "localFile": "assets/home-03.png",
+      "status": "existing",
+      "sha256": "bd87a7f5ba9ea14b50ee5c7abe3c8d38b26472e559478679bbf373d290fda2be",
+      "originalUrl": "https://framerusercontent.com/images/6Gdx9mRJ4VUAr7LZZbL3IKrWk.png",
+      "usedIn": [
+        "Page / \u203a Firefly 20241030134557 1"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/home-image-2.png",
+      "localFile": "assets/home-04.png",
+      "status": "existing",
+      "sha256": "b67c79be432f9510cfbaabaa5fe37ad2cc3d64f11f182086c7c559aadf4985e5",
+      "originalUrl": "https://framerusercontent.com/images/1waseIPZgnnFlSXg9Kz9tihQqM.png",
+      "usedIn": [
+        "Page / \u203a image 2"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/home-image-2-2.png",
+      "localFile": "assets/home-05.png",
+      "status": "existing",
+      "sha256": "6b42f070bc0732e55dc4fff82e9069ed077527cb93606276fc2a688eb33115b9",
+      "originalUrl": "https://framerusercontent.com/images/XQuEBzFOHcoN1tmQQqMVg238mk.png",
+      "usedIn": [
+        "Page / \u203a image 2"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/home-image-2-3.png",
+      "localFile": "assets/home-06.png",
+      "status": "existing",
+      "sha256": "ebc8e72e78c5c2c9e5787c0f956df2763a04a1ea4ffb8f919a3b8f2c34a92752",
+      "originalUrl": "https://framerusercontent.com/images/3rqgbfLzW2owAh2hIhh4WWrCMsk.png",
+      "usedIn": [
+        "Page / \u203a image 2"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/home-image-6.png",
+      "localFile": "assets/home-07.png",
+      "status": "existing",
+      "sha256": "b7e7eb5c589e33307afce9fecbc25e51224483dc302e89902718c06e2120d8ed",
+      "originalUrl": "https://framerusercontent.com/images/Td9gfwkoCYnt0WyxDVe0Ye1M6hA.png",
+      "usedIn": [
+        "Page / \u203a image 6"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/home-image-7.png",
+      "localFile": "assets/home-08.png",
+      "status": "existing",
+      "sha256": "678e9cc254ba7568b4ed069a0ba411dd33d0ac6b3a3bd9df87190d99764acc3f",
+      "originalUrl": "https://framerusercontent.com/images/FyNkhvbd4xMHGj6FOFszXUAU.png",
+      "usedIn": [
+        "Page / \u203a image 7"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/home-image-13.png",
+      "localFile": "assets/home-09.png",
+      "status": "existing",
+      "sha256": "73999e786ac2d9da302f35cf1a2934fcb7a2c715e7ffaea1f3ea5c9f25af1514",
+      "originalUrl": "https://framerusercontent.com/images/7KsbEx5Ixrki7RbIAz3WLfTij2E.png",
+      "usedIn": [
+        "Page / \u203a image 13"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/home-image-9.png",
+      "localFile": "assets/home-10.png",
+      "status": "existing",
+      "sha256": "2d96dd6444bd964561deef0e6785b9122a16cfb1a93df616f0a1ad83db440918",
+      "originalUrl": "https://framerusercontent.com/images/YpchYY0kMxgyybwxOJwskqRWg.png",
+      "usedIn": [
+        "Page / \u203a image 9"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/home-image-8.jpg",
+      "localFile": "assets/home-11.jpg",
+      "status": "existing",
+      "sha256": "59708af5fa9b6187885873ce50547a35e2c8acc0dc88c1f57e2c2173c2fb0aa5",
+      "originalUrl": "https://framerusercontent.com/images/ZjYpXzvDn4d9ItDSrMsUUrCvuD4.jpg",
+      "usedIn": [
+        "Page / \u203a image 8"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/home-image-8.png",
+      "localFile": "assets/imported/home-image-8.png",
+      "status": "imported",
+      "sha256": "849345ba96a81d45236acb465aa8f4e8b848ef52e21b910133bde93ae67ac561",
+      "originalUrl": "https://framerusercontent.com/images/8yDZls416i2KWdbnws41aU7SqiQ.png",
+      "usedIn": [
+        "Page / \u203a image 8"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/home-image.png",
+      "localFile": "assets/home-12.png",
+      "status": "existing",
+      "sha256": "eb6353079cab6de70cee3048d76eb73dd9db1e28d52691af693e723d49e61a00",
+      "originalUrl": "https://framerusercontent.com/images/1oGJsvIyNpczh47C1EiMocCM.png",
+      "usedIn": [
+        "Page / \u203a Image"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/home-image-3.png",
+      "localFile": "assets/home-13.png",
+      "status": "existing",
+      "sha256": "6dcb310045888b3bd016c0b2ab1771bad24d8d1b4921931b55da4df7a3867efd",
+      "originalUrl": "https://framerusercontent.com/images/yRahW4oUOjWIsDFRGon7OvCBQ.png",
+      "usedIn": [
+        "Page / \u203a Image"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/home-image-10.png",
+      "localFile": "assets/home-14.png",
+      "status": "existing",
+      "sha256": "70c80427369e4747879b1195cf10730f136737c1fab4157dcf963b59c56da026",
+      "originalUrl": "https://framerusercontent.com/images/Pwca3nfR4BA35txwONIlwRwk1L4.png",
+      "usedIn": [
+        "Page / \u203a image 10"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/home-image-8-2.png",
+      "localFile": "assets/home-15.png",
+      "status": "existing",
+      "sha256": "143dde628e32b79b1ed597d14378b6b45579da1c14c95e6df8703003d8c831ec",
+      "originalUrl": "https://framerusercontent.com/images/wNIImml0bucCYbzKa7Sj6GqROJg.png",
+      "usedIn": [
+        "Page / \u203a image 8"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/home-image-4.png",
+      "localFile": "assets/home-16.png",
+      "status": "existing",
+      "sha256": "95cadc26829fabdd282e9b6209436ce508d78264a948c1e83e41ae20d9103d01",
+      "originalUrl": "https://framerusercontent.com/images/kYlzSAsgQbXGzULvyUnBdYYhIkM.png",
+      "usedIn": [
+        "Page / \u203a Image"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/home-image.jpg",
+      "localFile": "assets/imported/home-image.jpg",
+      "status": "imported",
+      "sha256": "3e328737d946b7b27d5e2ce2ca4dbb83f70ac300b0dc6b5afef1927d0e4e9ff6",
+      "originalUrl": "https://framerusercontent.com/images/Cue5fETcdOUVeO07GD1XOVaYnXk.jpg",
+      "usedIn": [
+        "Page / \u203a Image"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/home-image-5.png",
+      "localFile": "assets/imported/home-image-5.png",
+      "status": "imported",
+      "sha256": "b8f669c4a69dd827650e6b4947ae33940c93ead07c320877fbfbbcaa59e180f1",
+      "originalUrl": "https://framerusercontent.com/images/uN4bks0G03jJH0KyZ3w7P8Og.png",
+      "usedIn": [
+        "Page / \u203a Image"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/home-vector.svg",
+      "localFile": "assets/imported/home-vector.svg",
+      "status": "imported",
+      "sha256": "59c24f87360aee15645a9ac7d333292f09b34980373b771aa061d9f0274b6d0e",
+      "originalUrl": "",
+      "usedIn": [
+        "Page / \u203a Vector",
+        "Page /about \u203a Vector"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/home-frame-51.svg",
+      "localFile": "assets/imported/home-frame-51.svg",
+      "status": "imported",
+      "sha256": "f5bf3405a6cf2bb1324c4f7a81f505c9e744b27b9cb4be73437a242fa4af9a7a",
+      "originalUrl": "",
+      "usedIn": [
+        "Page / \u203a Frame 51"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/line-175.svg",
+      "localFile": "assets/imported/line-175.svg",
+      "status": "imported",
+      "sha256": "e4d19ec5f3cd7fe560aae22156b1b03a3dc97ece7be4df92227e928ce17bd637",
+      "originalUrl": "",
+      "usedIn": [
+        "Page / \u203a Line 175",
+        "Page /about \u203a Line 175"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/union.svg",
+      "localFile": "assets/imported/union.svg",
+      "status": "imported",
+      "sha256": "58053b8b838491598a8c258f35004a32552fe98d712c94c425c10fcb2dbd629f",
+      "originalUrl": "",
+      "usedIn": [
+        "Page / \u203a Union"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/union-2.svg",
+      "localFile": "assets/imported/union-2.svg",
+      "status": "imported",
+      "sha256": "d34101cc72ac297c809891f8bc354eb596926f14cee68b0282f18bce44019f92",
+      "originalUrl": "",
+      "usedIn": [
+        "Page / \u203a Union"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/union-3.svg",
+      "localFile": "assets/imported/union-3.svg",
+      "status": "imported",
+      "sha256": "536f4682816bd79806c08165c4aa0f45918d5bbc37797d2c28377dc44ba2bc70",
+      "originalUrl": "",
+      "usedIn": [
+        "Page / \u203a Union"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/experimentation-image.jpg",
+      "localFile": "assets/experimentation-02.jpg",
+      "status": "existing",
+      "sha256": "27bc3a52f6f6bf17aa8e0c466e73535606aa9364927565263291eb3e61cfe24c",
+      "originalUrl": "https://framerusercontent.com/images/opGvzLpHmBNyMfw2Ttu3V0kpic.jpg",
+      "usedIn": [
+        "Page /experimentation \u203a Image"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/experimentation-image-2.jpg",
+      "localFile": "assets/experimentation-03.jpg",
+      "status": "existing",
+      "sha256": "65a8307ef6c488d82b9722270254cf71e1ec4cfe8f67f5dfb9f05d6e62120764",
+      "originalUrl": "https://framerusercontent.com/images/DY8LRvqWpoXABTxfd1UJpa7ua04.jpg",
+      "usedIn": [
+        "Page /experimentation \u203a Image"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/experimentation-image-3.jpg",
+      "localFile": "assets/experimentation-04.jpg",
+      "status": "existing",
+      "sha256": "69b4a9fc852dd9599b4595b2be2b4d39ea046a263097573a6b283d67f057618c",
+      "originalUrl": "https://framerusercontent.com/images/yOBsOIA3z9YCoYepNjM3PKbnI9Y.jpg",
+      "usedIn": [
+        "Page /experimentation \u203a Image"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/experimentation-image-4.jpg",
+      "localFile": "assets/experimentation-05.jpg",
+      "status": "existing",
+      "sha256": "7d38dbce8316fdb22ae41d8aa9372293e6fb78211f3b7d5baea52f17ffab4428",
+      "originalUrl": "https://framerusercontent.com/images/XWznymoYHWdW4TCRcIWLfoo100.jpg",
+      "usedIn": [
+        "Page /experimentation \u203a Image"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/kiwi-case-study-image-14.png",
+      "localFile": "assets/home-01.png",
+      "status": "existing",
+      "sha256": "42db5525f2d5a7dfdaa3e4fda5990cf7eea5cb25b125ccb85d1941e84d55e119",
+      "originalUrl": "https://framerusercontent.com/images/2FbN3myWsBAgMkAV6V0wyCWUg.png",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a image 14",
+        "Component Nav \u203a image 14"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/screeeeens-1.svg",
+      "localFile": "assets/kiwi-case-study-01.svg",
+      "status": "existing",
+      "sha256": "e5747c8012d6ea427241dd3fdec8acd5b979167cb572db9dd5d0f72aaa304968",
+      "originalUrl": "https://framerusercontent.com/images/Xf2se7s5QaaT8QEMdl5B1aHiZk.svg",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a screeeeens 1"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/kiwi-case-study-image-28.png",
+      "localFile": "assets/kiwi-case-study-03.png",
+      "status": "existing",
+      "sha256": "7f24abdad6b2944deb77a448a784fb6eeb82f516204aa3a0e2568129f6826967",
+      "originalUrl": "https://framerusercontent.com/images/nU0ejWyawBl1CAuLZCYM1AcBBTA.png",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a image 28"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/kiwi-case-study-image-30.png",
+      "localFile": "assets/kiwi-case-study-04.png",
+      "status": "existing",
+      "sha256": "9e1ada558650b855fcd792202d503efee38c6765900afc7f4cdc6e4c4ec1f206",
+      "originalUrl": "https://framerusercontent.com/images/50dVQCcw7MVjgLZGwY25Lhdj25s.png",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a image 30"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/kiwi-case-study-image-27.png",
+      "localFile": "assets/kiwi-case-study-05.png",
+      "status": "existing",
+      "sha256": "947a07a0abd049a287f02df076e9d32b5e95cdaefd5718def2e752560373c678",
+      "originalUrl": "https://framerusercontent.com/images/MFYaldkz74iPl4RZlXBWQ2ihS1w.png",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a image 27"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/kiwi-case-study-image-29.png",
+      "localFile": "assets/kiwi-case-study-06.png",
+      "status": "existing",
+      "sha256": "eac15f51fc4f1017aa31e1a23eb8141814df8e85e9c9c4e73b1430321f0e2ad3",
+      "originalUrl": "https://framerusercontent.com/images/klcbC0ipM7IjndK95IloUEPbvI.png",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a image 29"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/kiwi-case-study-image-32.png",
+      "localFile": "assets/kiwi-case-study-07.png",
+      "status": "existing",
+      "sha256": "f0f0fd178e308a47291e68733e0c823f2bf5ab3f85d54a7327c5a0608a791037",
+      "originalUrl": "https://framerusercontent.com/images/b9DhtIhp9g4XP6HfbsUKhRKtLc.png",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a image 32"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/kiwi-case-study-image-665.png",
+      "localFile": "assets/kiwi-case-study-08.png",
+      "status": "existing",
+      "sha256": "f66d3ebccdfb1a0634902152f6e120f0b984ab4db93c5fae7c486d19c434de45",
+      "originalUrl": "https://framerusercontent.com/images/2nP4soUKjMZRFZ7dom3KYk55Q.png",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a image 665"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/kiwi-case-study-image-33.png",
+      "localFile": "assets/kiwi-case-study-09.png",
+      "status": "existing",
+      "sha256": "95c9129c2b05605068bd60c58dfe649cb23d068a7d359d8dc204bab5ab4d449d",
+      "originalUrl": "https://framerusercontent.com/images/nJXMfjPMDGHcJBqLL1y07L93DAo.png",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a image 33"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/deck-001.jpg",
+      "localFile": "assets/kiwi-case-study-10.jpg",
+      "status": "existing",
+      "sha256": "0a764de4809d34728562b8643482fb6a527984f488d3e4c19ce669b357ab65d0",
+      "originalUrl": "https://framerusercontent.com/images/B3wK5VjuMlKf5cCtcCBLslsfw.jpg",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a deck.001"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/deck-002.jpg",
+      "localFile": "assets/kiwi-case-study-11.jpg",
+      "status": "existing",
+      "sha256": "f718af441e9de329719aeef0fdf39c80cbf041e25845f821c4f39c8666b6bfd4",
+      "originalUrl": "https://framerusercontent.com/images/Njtexk84onsGSaDXJiRvKDW7Js.jpg",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a deck.002"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/deck-003.jpg",
+      "localFile": "assets/kiwi-case-study-12.jpg",
+      "status": "existing",
+      "sha256": "a01bab9e4b3c22800896fe468c28befa9fc1e8cae045921bc1fb02dcb7b63e79",
+      "originalUrl": "https://framerusercontent.com/images/6d9sv8qO5DcYcQvPvVplg6KtbBo.jpg",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a deck.003"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/deck-004.jpg",
+      "localFile": "assets/kiwi-case-study-13.jpg",
+      "status": "existing",
+      "sha256": "79c0e55b31a600188d769939035798fd80fdbcc83694b529ebd35a6b7acd2ebb",
+      "originalUrl": "https://framerusercontent.com/images/NLApFGWQGjwLhaamgrNCuNqNzGY.jpg",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a deck.004"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/kiwi-case-study-image-657.jpg",
+      "localFile": "assets/kiwi-case-study-14.jpg",
+      "status": "existing",
+      "sha256": "eee7c821caf8894e69ff9063535c4738bbc6a978575ea588a33a41b2be423caa",
+      "originalUrl": "https://framerusercontent.com/images/rVD04aLqFF3RpDtf9csBuAv6Ja8.jpg",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a image 657"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/kiwi-case-study-image-17.png",
+      "localFile": "assets/kiwi-case-study-15.png",
+      "status": "existing",
+      "sha256": "b5a1752be1891d2da60f6a7eab744fca2e25a98fafd161498dc0262b7081ff24",
+      "originalUrl": "https://framerusercontent.com/images/FO4EdYu6r6V1wbrA6yIGnzFg.png",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a image 17"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/kiwi-case-study-image-18.png",
+      "localFile": "assets/kiwi-case-study-16.png",
+      "status": "existing",
+      "sha256": "d69d23d6a0ec456890a69a427fbdf72b1c104fef520085320fbe503b9550ee61",
+      "originalUrl": "https://framerusercontent.com/images/Nz673t1h3Ui1d8LAa2lljgiumq8.png",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a image 18"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/kiwi-case-study-image-15.png",
+      "localFile": "assets/kiwi-case-study-17.png",
+      "status": "existing",
+      "sha256": "7f50c70526540dcd84af3d8a391e09e9f2d6cc373f642d20597d4abcab35e9e0",
+      "originalUrl": "https://framerusercontent.com/images/UmwdfNr7nkfPs5yj7EMk9tBrzQg.png",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a image 15"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/kiwi-case-study-image-674.png",
+      "localFile": "assets/kiwi-case-study-18.png",
+      "status": "existing",
+      "sha256": "aec40edb6aff7a552914ee9388378bfb269dbfaaff3651e4484b92f1a2f0f225",
+      "originalUrl": "https://framerusercontent.com/images/r33CHIEt0fRx5Ig6N9JZLgBGqLw.png",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a image 674"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/kiwi-case-study-image-19.png",
+      "localFile": "assets/kiwi-case-study-19.png",
+      "status": "existing",
+      "sha256": "884890c7e3ff98bd1316810cda252bf0d4ae0b2c53ee46f2e8ed5b20365c7235",
+      "originalUrl": "https://framerusercontent.com/images/dMLbNQqwuxCvpHLG6YUsV3RjE.png",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a image 19"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/kiwi-case-study-image-672.png",
+      "localFile": "assets/kiwi-case-study-20.png",
+      "status": "existing",
+      "sha256": "937c3075539b16fbd6731d0d6969a3db2ebd38cb5234026fb38f5feebf5e848b",
+      "originalUrl": "https://framerusercontent.com/images/vhkFcMiRxYqdE6SaacnFNiyLYI.png",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a image 672"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/kiwi-case-study-image-673.png",
+      "localFile": "assets/kiwi-case-study-21.png",
+      "status": "existing",
+      "sha256": "bfcde220cd2504f0a2c588b1de2c378a41322d339075b4ef0ff6c1096300d269",
+      "originalUrl": "https://framerusercontent.com/images/R5JojOg035TdHofii8RqNhDJcmM.png",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a image 673"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/kiwi-final-ppt-011-1.jpg",
+      "localFile": "assets/kiwi-case-study-23.jpg",
+      "status": "existing",
+      "sha256": "479e4cbd8513edb81f89e695046c0c5c766cf75bbaee91102bfdfcfc771177bf",
+      "originalUrl": "https://framerusercontent.com/images/VfBeegMTIMh2JJ7YS0NH0WGfRI.jpg",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Kiwi Final PPT.011 1"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/cellular-wifi-battery-iphone.svg",
+      "localFile": "assets/imported/cellular-wifi-battery-iphone.svg",
+      "status": "imported",
+      "sha256": "7a213ffc20a2ef86ea8ef2fb9563ebdaa429a755235cd648089b6bf3a30bc0f7",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Cellular,Wifi,Battery (iPhone)"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/kiwi-case-study-vector-4328.svg",
+      "localFile": "assets/imported/kiwi-case-study-vector-4328.svg",
+      "status": "imported",
+      "sha256": "c57048e01867dc5e8d94a567639b5325f61c58e5894471b6be5c0779024ec0ab",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Vector 4328"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-1244834917.svg",
+      "localFile": "assets/imported/group-1244834917.svg",
+      "status": "imported",
+      "sha256": "8224243483e87cf8224e67d558936e1898050e891fc4057636f0e6192bef39a5",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Group 1244834917"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/progress-symbols.svg",
+      "localFile": "assets/imported/progress-symbols.svg",
+      "status": "imported",
+      "sha256": "ab148d94ddc0be14d78d4e00a6e6fbc7fa449d959acbf8683cb86318f7859f23",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Progress symbols"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/lines.svg",
+      "localFile": "assets/imported/lines.svg",
+      "status": "imported",
+      "sha256": "d79cae6ae350053bd622339994ef9fda38319d5aace6375a8490d1e6d9df83de",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Lines"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/cellular-wifi-battery-iphone-2.svg",
+      "localFile": "assets/imported/cellular-wifi-battery-iphone-2.svg",
+      "status": "imported",
+      "sha256": "b3898f5a1d9678224c22c3837d7d7d37a782f05a2fbf9c312332a52030c4a7a8",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Cellular,Wifi,Battery (iPhone)"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/kiwi-case-study-vector-4328-2.svg",
+      "localFile": "assets/imported/kiwi-case-study-vector-4328-2.svg",
+      "status": "imported",
+      "sha256": "9c2151e71da3499cfc9ff42dd8219cb317ad6866d4bccb9fbaf694c28447a85e",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Vector 4328"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/i6px-timer.svg",
+      "localFile": "assets/imported/i6px-timer.svg",
+      "status": "imported",
+      "sha256": "0573d7af41adeafa9c3d5b27b437ac32c0f5b6252757ccf92ca195c939392a58",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a I6px/Timer"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/takes-about-5-mins.svg",
+      "localFile": "assets/imported/takes-about-5-mins.svg",
+      "status": "imported",
+      "sha256": "d31d5f1a0a9db295f7b2945845f16ac2707ca1ca4ade52827c3bfb6390c78b9b",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Takes about 5 mins"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/i6px-timer-2.svg",
+      "localFile": "assets/imported/i6px-timer-2.svg",
+      "status": "imported",
+      "sha256": "26243a669d3f2982f94d10cf1a3070e75d309e79edb0c28abb3036564684f0cd",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a I6px/Timer"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/takes-about-15-mins.svg",
+      "localFile": "assets/imported/takes-about-15-mins.svg",
+      "status": "imported",
+      "sha256": "945ec3c976a83995e472116b44032c906e667ec4f3799b025c1a484f238018a4",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Takes about 15 mins"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-1244834961.svg",
+      "localFile": "assets/imported/group-1244834961.svg",
+      "status": "imported",
+      "sha256": "c6379e9bdcabcd6e067bdf96c1fdf2efab2b88b8959cf78162c0c9d894cb7150",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Group 1244834961"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-1244834967.svg",
+      "localFile": "assets/imported/group-1244834967.svg",
+      "status": "imported",
+      "sha256": "7e4650335412faff82c3ab91f1278b93af80c759bb3867317b11c7f91adaf53d",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Group 1244834967"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/i6px-timer-3.svg",
+      "localFile": "assets/imported/i6px-timer-3.svg",
+      "status": "imported",
+      "sha256": "f0e7c64040dc2c837f04bd2bffaa5b28c767e65737185d3b1417a890d8a57d17",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a I6px/Timer"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/takes-about-5-mins-2.svg",
+      "localFile": "assets/imported/takes-about-5-mins-2.svg",
+      "status": "imported",
+      "sha256": "6d37fd1f0cd44b25883d7a0a5f3d6b42024695f85564d825bfec36975ea9c961",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Takes about 5 mins"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-1244834961-2.svg",
+      "localFile": "assets/imported/group-1244834961-2.svg",
+      "status": "imported",
+      "sha256": "3795af2d57c5da326547c0b0b22208ccbb42d0e0789e0b71a2fde0b0425f34aa",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Group 1244834961"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/i6px-timer-4.svg",
+      "localFile": "assets/imported/i6px-timer-4.svg",
+      "status": "imported",
+      "sha256": "f8cf95f5b371f3d0615a775c715ed1a9dc672568d5c64acffb69258e2c5dabda",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a I6px/Timer"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/takes-about-15-mins-2.svg",
+      "localFile": "assets/imported/takes-about-15-mins-2.svg",
+      "status": "imported",
+      "sha256": "e9a67b993ae9f9c1450526082630bd7b6de0f89db733acf3431b30692d733277",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Takes about 15 mins"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-1244834967-2.svg",
+      "localFile": "assets/imported/group-1244834967-2.svg",
+      "status": "imported",
+      "sha256": "b96027c4898020154b69023681f05dd82f84f154dd6b95527897a77d1fe352de",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Group 1244834967"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/cellular-wifi-battery-iphone-3.svg",
+      "localFile": "assets/imported/cellular-wifi-battery-iphone-3.svg",
+      "status": "imported",
+      "sha256": "33d81cec78ea0f249d3dfc6661e16d26aaacc7e697c5be0af8e5f2c4fa5a6d54",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Cellular,Wifi,Battery (iPhone)"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/kiwi-case-study-vector-4328-3.svg",
+      "localFile": "assets/imported/kiwi-case-study-vector-4328-3.svg",
+      "status": "imported",
+      "sha256": "c3509eb71978a6a064225da2c87657c6e2eb70384f29a61c1de81c40cedb973a",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Vector 4328"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-1244834917-2.svg",
+      "localFile": "assets/imported/group-1244834917-2.svg",
+      "status": "imported",
+      "sha256": "b29d37c2314d455098f5eeb1a7ff04c5e3d864c31f3f878718ccd4618c2b1541",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Group 1244834917"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/progress-symbols-2.svg",
+      "localFile": "assets/imported/progress-symbols-2.svg",
+      "status": "imported",
+      "sha256": "8936ec126b3a27bd5da5f8b0151ea8cdc5ec0601a849583c61d47e5dd4d898bd",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Progress symbols"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/lines-2.svg",
+      "localFile": "assets/imported/lines-2.svg",
+      "status": "imported",
+      "sha256": "6f246825e32d4ba96170ccef185419ba543082a3ef395f4fa626dd65c108b7a6",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Lines"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/cellular-wifi-battery-iphone-4.svg",
+      "localFile": "assets/imported/cellular-wifi-battery-iphone-4.svg",
+      "status": "imported",
+      "sha256": "3b21c1b556ec851b75e4a3d0639253d85097f7261baaae24e700117709f6515e",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Cellular,Wifi,Battery (iPhone)"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-1244834934.svg",
+      "localFile": "assets/imported/group-1244834934.svg",
+      "status": "imported",
+      "sha256": "5acd486787aa12842305ec53a4bfa767be39b39f151e27160375ebd7308b4796",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Group 1244834934"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/subtract.svg",
+      "localFile": "assets/imported/subtract.svg",
+      "status": "imported",
+      "sha256": "09cae1b1063a6f358540482a4df42589af51a174104f285fc985fb3508a0f99c",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Subtract"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-1244834934-2.svg",
+      "localFile": "assets/imported/group-1244834934-2.svg",
+      "status": "imported",
+      "sha256": "eff5a4e2ae6b1ef6e7c1545f1183dd5009318117d431036d73db7a6d09bd38df",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Group 1244834934"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-1244834936.svg",
+      "localFile": "assets/imported/group-1244834936.svg",
+      "status": "imported",
+      "sha256": "69243dca2c0cc35533cb3e957ee4643bee1d86b825d6b0ae4369bc5e24e73762",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Group 1244834936"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/cellular-wifi-battery-iphone-5.svg",
+      "localFile": "assets/imported/cellular-wifi-battery-iphone-5.svg",
+      "status": "imported",
+      "sha256": "eb7db77bd61b286197b4bfc45edff7209ac96a80063f1180649b5a8678d24a8d",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Cellular,Wifi,Battery (iPhone)"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/subtract-2.svg",
+      "localFile": "assets/imported/subtract-2.svg",
+      "status": "imported",
+      "sha256": "2294bb99dd1607fce28aa2fc3521d05c9e74f572d8319c314736da761ff05d9f",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Subtract"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-1244834934-3.svg",
+      "localFile": "assets/imported/group-1244834934-3.svg",
+      "status": "imported",
+      "sha256": "d9f1961c02e699d40aa094814763d5e0e99da01698c45cdd66b316848080bc46",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Group 1244834934"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-1244834936-2.svg",
+      "localFile": "assets/imported/group-1244834936-2.svg",
+      "status": "imported",
+      "sha256": "39e2a5be37ccd92741855ff99aac38697ce90aeb42b020e0c55a515095a6e26b",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Group 1244834936"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/cellular-wifi-battery-iphone-6.svg",
+      "localFile": "assets/imported/cellular-wifi-battery-iphone-6.svg",
+      "status": "imported",
+      "sha256": "aba5cf067bc67a438e4904a509ca3bf7df113a993fbf4be5e85525c10c0353b7",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Cellular,Wifi,Battery (iPhone)"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/ellipse-5187.svg",
+      "localFile": "assets/imported/ellipse-5187.svg",
+      "status": "imported",
+      "sha256": "ccb41d31e9537380275bec0457d538b2ea132633b74497bcccb0b525ce13e28b",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Ellipse 5187"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/cellular-wifi-battery-iphone-7.svg",
+      "localFile": "assets/imported/cellular-wifi-battery-iphone-7.svg",
+      "status": "imported",
+      "sha256": "6dcec9b0648401843aee6c7efcf0288ef337e0fe543a4b3d5799b4fd562ff552",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Cellular,Wifi,Battery (iPhone)"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-1244834932.svg",
+      "localFile": "assets/imported/group-1244834932.svg",
+      "status": "imported",
+      "sha256": "21701e426623820d53dc2bfe3df0958013458cda5516f22c3dd9eb6f8a4f98d0",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Group 1244834932"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/mask-group.svg",
+      "localFile": "assets/imported/mask-group.svg",
+      "status": "imported",
+      "sha256": "1b47064e2b185b19954fcf82e6370ada00a4d8957f1e0a6d094a85bb2193946f",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Mask group"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-1244834940.svg",
+      "localFile": "assets/imported/group-1244834940.svg",
+      "status": "imported",
+      "sha256": "04ea5b9f2448f3eba064cd2c8cabd71b66374021209fba7a6d9c61700a8f7007",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Group 1244834940"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-1244834939.svg",
+      "localFile": "assets/imported/group-1244834939.svg",
+      "status": "imported",
+      "sha256": "9bc11b4abe61a75856fca1206495a80ce26036c8469767d7f30375a099eb1ae3",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Group 1244834939"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/cellular-wifi-battery-iphone-8.svg",
+      "localFile": "assets/imported/cellular-wifi-battery-iphone-8.svg",
+      "status": "imported",
+      "sha256": "93469798b38999918b59657f93f4390783e22ea2cb4f96f53febdb35c8dddec1",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Cellular,Wifi,Battery (iPhone)"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/kiwi-case-study-vector-4328-4.svg",
+      "localFile": "assets/imported/kiwi-case-study-vector-4328-4.svg",
+      "status": "imported",
+      "sha256": "f3edd72babe2ba5968f6813b49ec261a41664dec5096684321c4c774448e327e",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Vector 4328"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/kiwi-case-study-vector-4330.svg",
+      "localFile": "assets/imported/kiwi-case-study-vector-4330.svg",
+      "status": "imported",
+      "sha256": "2641a8352d9263984e15d7d500b79e6b463ea2abca2fd2df35eddf836fc62253",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Vector 4330"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-1244834910.svg",
+      "localFile": "assets/imported/group-1244834910.svg",
+      "status": "imported",
+      "sha256": "00aefbcd048c0a72a1180186de5ab6028de165a512f6aca9e627338fad8d246f",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Group 1244834910"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-1244834940-2.svg",
+      "localFile": "assets/imported/group-1244834940-2.svg",
+      "status": "imported",
+      "sha256": "e4f7978d876034d2c161785491cc43bdbe6cf76ecf9111f89feb71e0e1387103",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Group 1244834940"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-1244834974.svg",
+      "localFile": "assets/imported/group-1244834974.svg",
+      "status": "imported",
+      "sha256": "52b4a9b1e327a8ca6789cdf56bf2c1ca8b83f329b4662731b612f436e6a82fc9",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Group 1244834974"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-1244834940-3.svg",
+      "localFile": "assets/imported/group-1244834940-3.svg",
+      "status": "imported",
+      "sha256": "82692c603132d27b7634cefd593925c0cc17d889564de91d520701be639a65f2",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Group 1244834940"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-1244834939-2.svg",
+      "localFile": "assets/imported/group-1244834939-2.svg",
+      "status": "imported",
+      "sha256": "dc1f433fcaa212ce5d9edd55ed2610cd2049e344ad80e732af8ca8b00efa9820",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Group 1244834939"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-1244834973.svg",
+      "localFile": "assets/imported/group-1244834973.svg",
+      "status": "imported",
+      "sha256": "067b23679ccee64b67d7742ba0950f673787ea80cf1499eafac047c7463efb5d",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Group 1244834973"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/kiwi-case-study-vector.svg",
+      "localFile": "assets/imported/kiwi-case-study-vector.svg",
+      "status": "imported",
+      "sha256": "17812b6cbf1d27945ddff0f5f3a81d4cf0b83e51b7db57757270308ee7553661",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Vector",
+        "Page /manthan-case-study \u203a Vector",
+        "Page /tipsy-tiger \u203a Vector",
+        "Page /visual-exploration \u203a Vector",
+        "Page /visual-exploration-2 \u203a Vector"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/line-175-2.svg",
+      "localFile": "assets/imported/line-175-2.svg",
+      "status": "imported",
+      "sha256": "2fd5fe076dd98ba0cdbc6cffcd840a744ed76c4b5e94eaf62609e311344aba25",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /kiwi-case-study \u203a Line 175"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/firefly-20241030134557-1-2.png",
+      "localFile": "assets/manthan-case-study-01.png",
+      "status": "existing",
+      "sha256": "aba81e9d6b3979821d03c6225541e78a9bee1db7f7923c13f00969619675dd58",
+      "originalUrl": "https://framerusercontent.com/images/BdthtpkZG7HtZQOHdvfxh4lHWig.png",
+      "usedIn": [
+        "Page /manthan-case-study \u203a Firefly 20241030134557 1"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-40.svg",
+      "localFile": "assets/manthan-case-study-02.svg",
+      "status": "existing",
+      "sha256": "a3f541589a527858898696b9e7bfdb3aef72a4022ffdbcb1a771ac5c4e20402d",
+      "originalUrl": "https://framerusercontent.com/images/Flo4XNwIyPdjekFvMoq4dlFYwc.svg",
+      "usedIn": [
+        "Page /manthan-case-study \u203a Group 40"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/manthan-case-study-image.png",
+      "localFile": "assets/manthan-case-study-03.png",
+      "status": "existing",
+      "sha256": "2a695e0fb23a6df40a0f800698092751173e09712779096d0ee2076281a18039",
+      "originalUrl": "https://framerusercontent.com/images/x929VPGNDjlBtbbEDDG9GOme5I0.png",
+      "usedIn": [
+        "Page /manthan-case-study \u203a image"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-41.svg",
+      "localFile": "assets/manthan-case-study-04.svg",
+      "status": "existing",
+      "sha256": "d0a8c28fb98a6103ce666466faef8e29c4440ad887182e2d399e2144c600d798",
+      "originalUrl": "https://framerusercontent.com/images/YeDrVoaZM4HyQwMhZaiPXPncpqc.svg",
+      "usedIn": [
+        "Page /manthan-case-study \u203a Group 41"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-42.svg",
+      "localFile": "assets/manthan-case-study-05.svg",
+      "status": "existing",
+      "sha256": "35dec90fdd4746116c5626f4d1eb851cd96a0c519188e5e05bbd25b8acb5162e",
+      "originalUrl": "https://framerusercontent.com/images/1XrDoy7XdMSU1BNSJzogY3Z8nFg.svg",
+      "usedIn": [
+        "Page /manthan-case-study \u203a Group 42"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/1-01-1.png",
+      "localFile": "assets/manthan-case-study-06.png",
+      "status": "existing",
+      "sha256": "0ef95a58814602ec908c6a880faa35a99873796f160d93e7b0f3462451472fef",
+      "originalUrl": "https://framerusercontent.com/images/dTdV42N3ffEDGGkTqkz2uJeM.png",
+      "usedIn": [
+        "Page /manthan-case-study \u203a 1-01 1"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/4-01-2.png",
+      "localFile": "assets/manthan-case-study-07.png",
+      "status": "existing",
+      "sha256": "44784cd2b6d3bc30fd19c82b6e672328c8d8e93ceeb5a270679cb712caa6c11a",
+      "originalUrl": "https://framerusercontent.com/images/SvV2USYWes2LY00Zy0CDalzAM.png",
+      "usedIn": [
+        "Page /manthan-case-study \u203a 4-01 2"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/5-01-1.png",
+      "localFile": "assets/manthan-case-study-08.png",
+      "status": "existing",
+      "sha256": "42534703110343b8038516c63b99713ba7d074ad8f4261cd8cfbfdf4b8b5528d",
+      "originalUrl": "https://framerusercontent.com/images/5HDS0DIashWA6hPCTGhTeFqegk.png",
+      "usedIn": [
+        "Page /manthan-case-study \u203a 5-01 1"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/2-01-1.png",
+      "localFile": "assets/manthan-case-study-09.png",
+      "status": "existing",
+      "sha256": "597756b51604224a769f78642ff2b4f0803c73a21db61f7288c5c7d08b3c8743",
+      "originalUrl": "https://framerusercontent.com/images/QXjjG3eDpkzXICBHrbMDL1Trtfs.png",
+      "usedIn": [
+        "Page /manthan-case-study \u203a 2-01 1"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/7-01-1.png",
+      "localFile": "assets/manthan-case-study-10.png",
+      "status": "existing",
+      "sha256": "2fe9ba40c15ef4254da645541e17e384c6d4dc4080b889da6574b707b40c2fdc",
+      "originalUrl": "https://framerusercontent.com/images/oxYjGNbCBfVmXBgasnAvhAHa1hw.png",
+      "usedIn": [
+        "Page /manthan-case-study \u203a 7-01 1"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-49.svg",
+      "localFile": "assets/manthan-case-study-11.svg",
+      "status": "existing",
+      "sha256": "d615847d92cccf7cf389fa3eeb9047bdf5bbe93e692f1ab5796b686aa687e675",
+      "originalUrl": "https://framerusercontent.com/images/iofSK70xM8LQQw1sxX0GrAOfh1Q.svg",
+      "usedIn": [
+        "Page /manthan-case-study \u203a Group 49"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/6-01-1.png",
+      "localFile": "assets/manthan-case-study-12.png",
+      "status": "existing",
+      "sha256": "16ed99f2a79b01c1f9236271f11d2bcc722c10bb66fca5f012cd0b69200902f5",
+      "originalUrl": "https://framerusercontent.com/images/LJ2rzToFM8BmqC7cPwJMgXQ3HIY.png",
+      "usedIn": [
+        "Page /manthan-case-study \u203a 6-01 1"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/8-01-1.png",
+      "localFile": "assets/manthan-case-study-13.png",
+      "status": "existing",
+      "sha256": "9c696c3cb7bd11523098499cb0f6af4608f5ff1ad25a2bf8c19812bb77b8038f",
+      "originalUrl": "https://framerusercontent.com/images/VxAg464FwKY5wrbJ0SWzmmdm1M.png",
+      "usedIn": [
+        "Page /manthan-case-study \u203a 8-01 1"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/layer-1.svg",
+      "localFile": "assets/imported/layer-1.svg",
+      "status": "imported",
+      "sha256": "10fd046f5132f66093d4cb8dce35aeb5f590c9d5b236b20a3a4fec0b50b5fadd",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /manthan-case-study \u203a Layer_1"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/layer-1-2.svg",
+      "localFile": "assets/imported/layer-1-2.svg",
+      "status": "imported",
+      "sha256": "71f0b020c51f8dcf544e830a481c800d228c003713f3701106769bfc0c08e5e4",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /manthan-case-study \u203a Layer_1"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-1244835010.svg",
+      "localFile": "assets/tipsy-tiger-01.svg",
+      "status": "existing",
+      "sha256": "d6d352e1e3d9cd3bd98bd3a175ed23300699f6b7f1079a9a9e7f5ad61af783ad",
+      "originalUrl": "https://framerusercontent.com/images/EMlKvugnEoPSNTHdtyorJWVyEY.svg",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a Group 1244835010"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/daaru-khatam-02-1.png",
+      "localFile": "assets/tipsy-tiger-02.png",
+      "status": "existing",
+      "sha256": "053f95d136f06fba8e04e1e4a88a01a1a4f6e97b294dcb61af1d6d18b75e269d",
+      "originalUrl": "https://framerusercontent.com/images/4k2wE46RQRDiJy32kBRdteDQN0.png",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a daaru_khatam-02 1"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/export-1.png",
+      "localFile": "assets/tipsy-tiger-03.png",
+      "status": "existing",
+      "sha256": "c4d0edbbb1c85f53a15c1e6c3c7608f3637b889c5aaf963821f05713b6aca210",
+      "originalUrl": "https://framerusercontent.com/images/HYOV40ijXN6L57ncTfNSzneAIs.png",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a export 1"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/tipsy-tiger-shaker-01-1.png",
+      "localFile": "assets/tipsy-tiger-04.png",
+      "status": "existing",
+      "sha256": "7dd470799bf30d00b0507a5d081af1ca4a9546f50cdfa4086e0ac8b160d4f732",
+      "originalUrl": "https://framerusercontent.com/images/j7CRlkyxvtxOjUIa0P0eBMSMP1Y.png",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a TIPSY TIGER SHAKER-01 1"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/recipe-cardsss-01.png",
+      "localFile": "assets/tipsy-tiger-05.png",
+      "status": "existing",
+      "sha256": "3945113ffe73527cad027ba7c6f60d7a927260c2cc0649bd04f96568b1cf2035",
+      "originalUrl": "https://framerusercontent.com/images/8s8w6w0RTzq3KzwwQu22xFrexc.png",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a recipe_cardsss-01"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/recipe-cardsss-02.png",
+      "localFile": "assets/tipsy-tiger-06.png",
+      "status": "existing",
+      "sha256": "ca5a4c9d8a220fc1a60f346e572d80994fc63e0c5e10e0445c9a34bf7e6d08b6",
+      "originalUrl": "https://framerusercontent.com/images/RwAABNHuNXofn2iEtxgBm74uX4.png",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a recipe_cardsss-02"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/recipe-cardsss-03.png",
+      "localFile": "assets/tipsy-tiger-07.png",
+      "status": "existing",
+      "sha256": "1687c9b7e306ee474b2e140d2d2ca75df5fb1d59143b65fa25d80351de86ace5",
+      "originalUrl": "https://framerusercontent.com/images/4uuNWxOOXoXl8MmknCrYe5M5TS0.png",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a recipe_cardsss-03"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/recipe-cardsss-04.png",
+      "localFile": "assets/tipsy-tiger-08.png",
+      "status": "existing",
+      "sha256": "db0707e297ebb5689ade414244da013cf049c4b2e8956c7374d375b69b68c320",
+      "originalUrl": "https://framerusercontent.com/images/UwItPzVEbUoYytMZkunSUUeppKg.png",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a recipe_cardsss-04"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/mixchievous-fix-04.png",
+      "localFile": "assets/tipsy-tiger-09.png",
+      "status": "existing",
+      "sha256": "d4a816c1ac6d08fddb0c5595657bab51e401fa029053b838144bc267db3958e0",
+      "originalUrl": "https://framerusercontent.com/images/lPFTr6QmV9JWwAFbKs4suNtja0.png",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a Mixchievous fix-04"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/mixchievous-fix-06.png",
+      "localFile": "assets/tipsy-tiger-10.png",
+      "status": "existing",
+      "sha256": "a6c2114f648d7525f1bb83275f7389e389e1d3b28e0b378448c3f201fa7067a0",
+      "originalUrl": "https://framerusercontent.com/images/fHUrJDO9DlOqOBuuBEvfAYoiek.png",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a Mixchievous fix-06"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/mixchievous-fix-10.png",
+      "localFile": "assets/tipsy-tiger-11.png",
+      "status": "existing",
+      "sha256": "dd3202c1d186028a8d051ca1e5de81a0076c8f50f16c0d9c97c0e94c61be3486",
+      "originalUrl": "https://framerusercontent.com/images/XnV1WUNsHQzwNW6TVIdrVcCU.png",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a Mixchievous fix-10"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/mixchievous-fix-09.png",
+      "localFile": "assets/tipsy-tiger-12.png",
+      "status": "existing",
+      "sha256": "8ab8b8659b2279c50f0081848d0080bd6e48e39b7519b79669adb3ba25203845",
+      "originalUrl": "https://framerusercontent.com/images/dCYX4JFb6BRc7SUzRPjRJSPTCDE.png",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a Mixchievous fix-09"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/altmf-tpsy-prty-blu-1final.jpg",
+      "localFile": "assets/tipsy-tiger-13.jpg",
+      "status": "existing",
+      "sha256": "17ea304cc72059c3f1d1b7eefc12934e535100d274f432a13e48aa0367152d71",
+      "originalUrl": "https://framerusercontent.com/images/3kQcBMPd92Bahva1I4dMAtR9ev0.jpg",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a ALTMF-TPSY-PRTY-BLU-1FINAL"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/altmf-tpsy-prty-org-1final.jpg",
+      "localFile": "assets/tipsy-tiger-14.jpg",
+      "status": "existing",
+      "sha256": "0605e36ae966deb73608669863fc6dfadfcc32fccc40edfa80b99eeb74fa79e1",
+      "originalUrl": "https://framerusercontent.com/images/ADjPpqi6I127USJEaEPf5tYRYQ.jpg",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a ALTMF-TPSY-PRTY-ORG-1FINAL"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-1244835018.svg",
+      "localFile": "assets/tipsy-tiger-15.svg",
+      "status": "existing",
+      "sha256": "34a6fe0aabb319d2afe2c18ffaabf2cdb3a760e067817461029711600e937028",
+      "originalUrl": "https://framerusercontent.com/images/zYuC0z5b0TITtO2I2MiabgU5LRw.svg",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a Group 1244835018"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-1244834996.svg",
+      "localFile": "assets/imported/group-1244834996.svg",
+      "status": "imported",
+      "sha256": "f1774322bbad8d68702d5f45ebbc99f9944b36231f6603036aa72909e49bd221",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a Group 1244834996"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/tipsy-tiger-vector.svg",
+      "localFile": "assets/imported/tipsy-tiger-vector.svg",
+      "status": "imported",
+      "sha256": "a962411912336d75ac69ea4d5be42752294e82a75fc43b97055e81293c05c7d6",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a Vector"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/tipsy-tiger-vector-2.svg",
+      "localFile": "assets/imported/tipsy-tiger-vector-2.svg",
+      "status": "imported",
+      "sha256": "c6f45876f37c1e47f85e00b9082367f670bc4ac144dc1350fd26f37e5eb4d88a",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a Vector"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group.svg",
+      "localFile": "assets/imported/group.svg",
+      "status": "imported",
+      "sha256": "1f0e5b627b547d5e9d25a4ca0e187c5ad7c12c3f7489e1049f4d8fb0d073bcde",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a Group"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-2.svg",
+      "localFile": "assets/imported/group-2.svg",
+      "status": "imported",
+      "sha256": "7a1d09e4965db461b966aef52ce635f3ba485ca55e63e9c28264e2fd22b9e44d",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a Group"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-3.svg",
+      "localFile": "assets/imported/group-3.svg",
+      "status": "imported",
+      "sha256": "6927e39330671d77535762db830b46a8174d1c8d9c81ae924c0b75fb4c67bda9",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a Group"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/tipsy-tiger-vector-3.svg",
+      "localFile": "assets/imported/tipsy-tiger-vector-3.svg",
+      "status": "imported",
+      "sha256": "78df31b9f44303d9568f05ea3c910fe47f77eba2ee52fd7d94bd7248a92c0347",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a Vector"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/tipsy-tiger-vector-4.svg",
+      "localFile": "assets/imported/tipsy-tiger-vector-4.svg",
+      "status": "imported",
+      "sha256": "bad44b0533fab2e5365e90701ead781ebd2d08531eede738959ee012881072fc",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a Vector"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-4.svg",
+      "localFile": "assets/imported/group-4.svg",
+      "status": "imported",
+      "sha256": "0dca670835487619287b579fec597e33f7f98303d08d511785fd884815eeb89d",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a Group"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-5.svg",
+      "localFile": "assets/imported/group-5.svg",
+      "status": "imported",
+      "sha256": "a0c6bf43b4fbef94499bfefbc0159c35034c2f34da6df7572f1cb9dbf1871a79",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a Group"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-6.svg",
+      "localFile": "assets/imported/group-6.svg",
+      "status": "imported",
+      "sha256": "a500f40c2c0c3c1c2aa0eae3dd92bbb084b07c0f0c3f5347bd7c412478231788",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a Group"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-7.svg",
+      "localFile": "assets/imported/group-7.svg",
+      "status": "imported",
+      "sha256": "eaeaf6723eb436f57218d21a80ecc65c8e74e61b4828a254c4991e3731141b75",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a Group"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/tipsy-tiger-vector-5.svg",
+      "localFile": "assets/imported/tipsy-tiger-vector-5.svg",
+      "status": "imported",
+      "sha256": "640f6b30d9fc2f04ad264ba59ca5c1ade34829865cc2af09f87c598f16be3b9a",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a Vector"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/tipsy-tiger-vector-6.svg",
+      "localFile": "assets/imported/tipsy-tiger-vector-6.svg",
+      "status": "imported",
+      "sha256": "25c523337c524e6902b5f282c93db287861fd341c180094ba7b8b054686c619d",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a Vector"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-8.svg",
+      "localFile": "assets/imported/group-8.svg",
+      "status": "imported",
+      "sha256": "889ae5a5d882551d2350dac832bd9d45080ffcbd45f64e1d311f2d97d47fd805",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a Group"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-9.svg",
+      "localFile": "assets/imported/group-9.svg",
+      "status": "imported",
+      "sha256": "8fe5c448eb5219e172e1b0287ea80601cac1ca75bfe0f227d4fdc40c174fc790",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a Group"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-10.svg",
+      "localFile": "assets/imported/group-10.svg",
+      "status": "imported",
+      "sha256": "d39e19222eece1ea4804483d668eb43d246244f4c11bf7ac18d1de4932a39ffe",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a Group"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-11.svg",
+      "localFile": "assets/imported/group-11.svg",
+      "status": "imported",
+      "sha256": "a66c60d1e37fd7bd9c3567b9c423e1ff36eb4bf48c13d74e48050059e79a0a50",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a Group"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/group-1244835000.svg",
+      "localFile": "assets/imported/group-1244835000.svg",
+      "status": "imported",
+      "sha256": "f3e0e799cfce1b9ff2c0f56f4bf0edcca524f816a5eb5aa78426e9b79be5738c",
+      "originalUrl": "",
+      "usedIn": [
+        "Page /tipsy-tiger \u203a Group 1244835000"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/about-image-671.png",
+      "localFile": "assets/about-02.png",
+      "status": "existing",
+      "sha256": "5519d40e80158a9aafcccd366aa3f68e17758709885c8ffed3e5787b35536746",
+      "originalUrl": "https://framerusercontent.com/images/43Cd9udba1DciT1a74oz0cD4xvU.png",
+      "usedIn": [
+        "Page /about \u203a image 671"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/film.jpg",
+      "localFile": "assets/about-03.jpg",
+      "status": "existing",
+      "sha256": "86c196452037cf6b591bff2c306647cea14a6340b9ff3adcda38eb52c58d6588",
+      "originalUrl": "https://framerusercontent.com/images/ndQ45JkrVrUbpq1znFU8tMRgyE.jpg",
+      "usedIn": [
+        "Page /about \u203a film"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/lary-bronx.jpeg",
+      "localFile": "assets/about-04.jpeg",
+      "status": "existing",
+      "sha256": "aa8dac4b8bb5aaf54d5075d5c1d3738d6e7e07c94a1b9cfc4175ba27c666b3e6",
+      "originalUrl": "https://framerusercontent.com/images/iD8ML3N1eLGNVQP7rZtSXzjjoAs.jpeg",
+      "usedIn": [
+        "Page /about \u203a Lary_Bronx",
+        "Component Profile Photo \u203a Lary_Bronx"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/1.png",
+      "localFile": "assets/visual-exploration-01.png",
+      "status": "existing",
+      "sha256": "cbebbc47fad4f38f591e6862c0592343af5c9e19279a9e32858bc99ce51f253d",
+      "originalUrl": "https://framerusercontent.com/images/D4rMfesSice079KSP6fsCFNMMaY.png",
+      "usedIn": [
+        "Page /visual-exploration \u203a 1",
+        "Page /visual-exploration-2 \u203a 1"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/paper-bag.png",
+      "localFile": "assets/visual-exploration-03.png",
+      "status": "existing",
+      "sha256": "3d1bf3cb40eb53ff836705709f15c3a7e7332c75314610ba6469c4f118540a45",
+      "originalUrl": "https://framerusercontent.com/images/mBnkVEruIvYahT2aghYcvJ2yAw.png",
+      "usedIn": [
+        "Page /visual-exploration \u203a Paper Bag",
+        "Page /visual-exploration-2 \u203a Paper Bag"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/3.jpg",
+      "localFile": "assets/visual-exploration-04.jpg",
+      "status": "existing",
+      "sha256": "97f1c0373125db61e88b08a8b9732ff3033ed4d73682d34cedd1b0905c1e83a7",
+      "originalUrl": "https://framerusercontent.com/images/AoAvqd6rsfJCtkhW8j43037aDQ.jpg",
+      "usedIn": [
+        "Page /visual-exploration \u203a 3",
+        "Page /visual-exploration-2 \u203a 3"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/visual-exploration-page-5.png",
+      "localFile": "assets/visual-exploration-05.png",
+      "status": "existing",
+      "sha256": "170709ccaa35a20ef67b70f170f2c81d8544b9e86afaf05be7b98a42e0bffa4f",
+      "originalUrl": "https://framerusercontent.com/images/1C5Exykvcd3LAP9DE7Qumdcz7S0.png",
+      "usedIn": [
+        "Page /visual-exploration \u203a PAGE 5",
+        "Page /visual-exploration-2 \u203a PAGE 5"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/kanika-05.jpg",
+      "localFile": "assets/visual-exploration-06.jpg",
+      "status": "existing",
+      "sha256": "759416190b9e9e494ff7fc1e0fdcdf20fd21d260e23c30152918686415972afe",
+      "originalUrl": "https://framerusercontent.com/images/BSPhcD5IAyWdyLxh1hEOqj5pxAY.jpg",
+      "usedIn": [
+        "Page /visual-exploration \u203a KANIKA-05",
+        "Page /visual-exploration-2 \u203a KANIKA-05"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/jnto-creatives-selected-07.jpg",
+      "localFile": "assets/visual-exploration-07.jpg",
+      "status": "existing",
+      "sha256": "a5e9a4d0903d3e4495882c04b4086044f2c20e2a46845429be626aae61fdeafb",
+      "originalUrl": "https://framerusercontent.com/images/OxpCP0gpcskLK1Jn8Ak5dlYEcfo.jpg",
+      "usedIn": [
+        "Page /visual-exploration \u203a JNTO Creatives Selected-07",
+        "Page /visual-exploration-2 \u203a JNTO Creatives Selected-07"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/ab-le-bal0162-1.jpg",
+      "localFile": "assets/visual-exploration-08.jpg",
+      "status": "existing",
+      "sha256": "57c0ff3354c13bbb41921ae28b0bf2e91b678472299dceaf3b7ea635641a40f0",
+      "originalUrl": "https://framerusercontent.com/images/4cpqt3xtnSL9s7an4aq2zpdEc.jpg",
+      "usedIn": [
+        "Page /visual-exploration \u203a AB - Le Bal0162 1",
+        "Page /visual-exploration-2 \u203a AB - Le Bal0162 1"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/5.jpg",
+      "localFile": "assets/visual-exploration-09.jpg",
+      "status": "existing",
+      "sha256": "322173652fa3952620fccf68128456d4f750f4b3ce28974e6be92d8ed613e5b5",
+      "originalUrl": "https://framerusercontent.com/images/62V4qs5tlXCnircuKGRfnCRUkM.jpg",
+      "usedIn": [
+        "Page /visual-exploration \u203a 5",
+        "Page /visual-exploration-2 \u203a 5"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/8.jpg",
+      "localFile": "assets/visual-exploration-10.jpg",
+      "status": "existing",
+      "sha256": "e26842c38168920f8398cc34906ba4ffc8390dbd746a21bc080e24983a6edeb8",
+      "originalUrl": "https://framerusercontent.com/images/2EHnF4sbNZi726JS0TGLxywtY.jpg",
+      "usedIn": [
+        "Page /visual-exploration \u203a 8",
+        "Page /visual-exploration-2 \u203a 8"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/jnto-creatives-selected-08.jpg",
+      "localFile": "assets/visual-exploration-12.jpg",
+      "status": "existing",
+      "sha256": "00060fe2c9203db75f7db0b6e6a861280fe1927b9614f07e0f005ba895ba98fb",
+      "originalUrl": "https://framerusercontent.com/images/xpJmXX1iYeXDFA0RAQYu4DtCtok.jpg",
+      "usedIn": [
+        "Page /visual-exploration \u203a JNTO Creatives Selected-08",
+        "Page /visual-exploration-2 \u203a JNTO Creatives Selected-08"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/3.png",
+      "localFile": "assets/visual-exploration-13.png",
+      "status": "existing",
+      "sha256": "5fdfb074994cabb6c2d8fa1493bc55e4c04bca373bc595a134760fd0846407b2",
+      "originalUrl": "https://framerusercontent.com/images/pz58f67if1kYkXx10SvhTccmcWk.png",
+      "usedIn": [
+        "Page /visual-exploration \u203a 3",
+        "Page /visual-exploration-2 \u203a 3"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/visual-exploration-page-8.png",
+      "localFile": "assets/visual-exploration-14.png",
+      "status": "existing",
+      "sha256": "367daab57b929dd1e2bbd1be92049a40684ac838e893d96bcbb61e8c3cc31b4d",
+      "originalUrl": "https://framerusercontent.com/images/y5LmJp1MwEoJ0wSbc2CXX8qiZI.png",
+      "usedIn": [
+        "Page /visual-exploration \u203a PAGE 8",
+        "Page /visual-exploration-2 \u203a PAGE 8"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/kanika-01.jpg",
+      "localFile": "assets/visual-exploration-15.jpg",
+      "status": "existing",
+      "sha256": "ea048eede838987e81f1aa50dbf7d1757e1d157c92b89c9218bfe395f06a0fc5",
+      "originalUrl": "https://framerusercontent.com/images/g6j6OwKCEOAJWjudlb6PLpOPAE.jpg",
+      "usedIn": [
+        "Page /visual-exploration \u203a KANIKA-01",
+        "Page /visual-exploration-2 \u203a KANIKA-01"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/ab-le-bal0070-1.jpg",
+      "localFile": "assets/visual-exploration-16.jpg",
+      "status": "existing",
+      "sha256": "782323f4ef6fc0c7082d1b8cf0f23e007c91a901655f0f3718117d073f7b369e",
+      "originalUrl": "https://framerusercontent.com/images/kwn5HYZ8HpEoGuw7XiDkUM7L4.jpg",
+      "usedIn": [
+        "Page /visual-exploration \u203a AB - Le Bal0070 1",
+        "Page /visual-exploration-2 \u203a AB - Le Bal0070 1"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/visual-exploration-page-1.png",
+      "localFile": "assets/visual-exploration-17.png",
+      "status": "existing",
+      "sha256": "74e85ce076dd19a943fe196c0911f2567e9f1eea0d9d6cf1b373a97673b36644",
+      "originalUrl": "https://framerusercontent.com/images/ybiKaPqc9cjL9lR2TKvRVEPkAgo.png",
+      "usedIn": [
+        "Page /visual-exploration \u203a PAGE 1",
+        "Page /visual-exploration-2 \u203a PAGE 1"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/ab-le-bal0069-1.jpg",
+      "localFile": "assets/visual-exploration-18.jpg",
+      "status": "existing",
+      "sha256": "8fb40f47506bc6914bffee42ea6917aad56809539a2c27b88ecf14efda75b5e5",
+      "originalUrl": "https://framerusercontent.com/images/KfZ3CHRm17XJGPkKDSLLTpfcYw.jpg",
+      "usedIn": [
+        "Page /visual-exploration \u203a AB - Le Bal0069 1",
+        "Page /visual-exploration-2 \u203a AB - Le Bal0069 1"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/book-1.png",
+      "localFile": "assets/visual-exploration-19.png",
+      "status": "existing",
+      "sha256": "346e6591be3d6b527df2da09d2b96741303fbadc1388daed2d19f29fcebdd406",
+      "originalUrl": "https://framerusercontent.com/images/gravYR4oxxewmUryNspQhkOHi5U.png",
+      "usedIn": [
+        "Page /visual-exploration \u203a BOOK 1",
+        "Page /visual-exploration-2 \u203a BOOK 1"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/7.jpg",
+      "localFile": "assets/visual-exploration-20.jpg",
+      "status": "existing",
+      "sha256": "360b2ebcf63563d13a10b4a3eb4f86a10d404ea9306cea0337e915ade61fe091",
+      "originalUrl": "https://framerusercontent.com/images/2czDwUrOy17QJLjDELcCoRTyjSY.jpg",
+      "usedIn": [
+        "Page /visual-exploration \u203a 7",
+        "Page /visual-exploration-2 \u203a 7"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/nb-1.png",
+      "localFile": "assets/visual-exploration-21.png",
+      "status": "existing",
+      "sha256": "8ee9f60c35751950c8b9fbd0b188f6a6ddf3476e0c3f125dc983f7ba27c23fc4",
+      "originalUrl": "https://framerusercontent.com/images/UzQEHMLo6BnucOSXdTdRrm6CCnU.png",
+      "usedIn": [
+        "Page /visual-exploration \u203a nb-1",
+        "Page /visual-exploration-2 \u203a nb-1"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/package-1.png",
+      "localFile": "assets/visual-exploration-22.png",
+      "status": "existing",
+      "sha256": "791d3220d2f6af8b5286dbf967f807e8ca4cb8645a308bcf915c6d62c7afe0c5",
+      "originalUrl": "https://framerusercontent.com/images/65VedDZeJYxPLs0jd9g353KXI.png",
+      "usedIn": [
+        "Page /visual-exploration \u203a Package 1",
+        "Page /visual-exploration-2 \u203a Package 1"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/6.jpg",
+      "localFile": "assets/visual-exploration-23.jpg",
+      "status": "existing",
+      "sha256": "86968bc47c12b33587dadc6d2511606aaec6c7e2f2a9b1192b74d127dd41ae59",
+      "originalUrl": "https://framerusercontent.com/images/PebYLgGcfj5jDtu3ZRDpcyF03I.jpg",
+      "usedIn": [
+        "Page /visual-exploration \u203a 6",
+        "Page /visual-exploration-2 \u203a 6"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/book-backside.png",
+      "localFile": "assets/visual-exploration-24.png",
+      "status": "existing",
+      "sha256": "b299a23f7068854f1417a5060b11aabe182f7a9947aae1a38291b8deda01979b",
+      "originalUrl": "https://framerusercontent.com/images/mpXyASIg7jscoOaYCH18A4tVwQk.png",
+      "usedIn": [
+        "Page /visual-exploration \u203a BOOK BACKSIDE",
+        "Page /visual-exploration-2 \u203a BOOK BACKSIDE"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/about-sushi-10.png",
+      "localFile": "assets/visual-exploration-25.png",
+      "status": "existing",
+      "sha256": "2b724fd724d3ab9fa8d77ea6347470c14aafac3f3298c47e4c107849a5cadb77",
+      "originalUrl": "https://framerusercontent.com/images/NK9TMuizc9x2ByDnZGWM0wejdv8.png",
+      "usedIn": [
+        "Page /visual-exploration \u203a ABOUT SUSHI-10",
+        "Page /visual-exploration-2 \u203a ABOUT SUSHI-10"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/about-sushi-08.png",
+      "localFile": "assets/visual-exploration-26.png",
+      "status": "existing",
+      "sha256": "0e5d59cc48372fcbb290d0c77a7571dfc8b18ba069b3c266afbdba5b5e4c40d5",
+      "originalUrl": "https://framerusercontent.com/images/aCl968F7lv8Cl8oWNs4JRpN72c.png",
+      "usedIn": [
+        "Page /visual-exploration \u203a ABOUT SUSHI-08",
+        "Page /visual-exploration-2 \u203a ABOUT SUSHI-08"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/into-the-kanika-verse.png",
+      "localFile": "assets/visual-exploration-27.png",
+      "status": "existing",
+      "sha256": "07c6606939e683aa6841d529be14c716c100b6356436f4013dfea26663caa77c",
+      "originalUrl": "https://framerusercontent.com/images/yhHop7rPDPmbMAKUx1woDGvyU.png",
+      "usedIn": [
+        "Page /visual-exploration \u203a Into the kanika verse",
+        "Page /visual-exploration-2 \u203a Into the kanika verse"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/package-2.png",
+      "localFile": "assets/visual-exploration-28.png",
+      "status": "existing",
+      "sha256": "9b70a861f29fad353923867031e5ea0a60f5df6b8efbe0ca284a9bcffd6ad2d0",
+      "originalUrl": "https://framerusercontent.com/images/NA9aLNqrXsE5WkLdtEGpUBREjrQ.png",
+      "usedIn": [
+        "Page /visual-exploration \u203a Package 2",
+        "Page /visual-exploration-2 \u203a Package 2"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/variant-1.png",
+      "localFile": "assets/imported/variant-1.png",
+      "status": "imported",
+      "sha256": "f61f958af47191857e2b309d366bcbb57b1d7d28b00c042737d3816cd589dfde",
+      "originalUrl": "https://framerusercontent.com/images/TDAlHzdW9XHWQLjf1nsVn3SMnl8.png",
+      "usedIn": [
+        "Component flip \u203a Variant 1",
+        "Component film \u203a Variant 1"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/card-component-2-frame-57.jpg",
+      "localFile": "assets/about-05.jpg",
+      "status": "existing",
+      "sha256": "5bdbc8c990b24ce0d776897e810f6baeefcf737e92fde54c9ca92ed2175dd897",
+      "originalUrl": "https://framerusercontent.com/images/42bXcgvMZEVIk4bPi2VH6f0Fk.jpg",
+      "usedIn": [
+        "Component Card Component 2 \u203a Frame 57"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/card-component-2-frame-55.jpg",
+      "localFile": "assets/about-06.jpg",
+      "status": "existing",
+      "sha256": "c9f5af396584a07551d62fe1f53b5df8ef44705f50279ace059025ded971a83d",
+      "originalUrl": "https://framerusercontent.com/images/eC5gXIfYkZwM27O8Df1JJitAuc.jpg",
+      "usedIn": [
+        "Component Card Component 2 \u203a Frame 55"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/card-component-2-frame-56.jpg",
+      "localFile": "assets/about-07.jpg",
+      "status": "existing",
+      "sha256": "92beef291aac94c5480787deab95f9de2ad1a8812680d8086028645c02fc9cf1",
+      "originalUrl": "https://framerusercontent.com/images/HfCRtYKI9IVsb3ztfD3cMd9qvuY.jpg",
+      "usedIn": [
+        "Component Card Component 2 \u203a Frame 56"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/variant-1.jpg",
+      "localFile": "assets/about-01.jpg",
+      "status": "existing",
+      "sha256": "dcc481fa792d154cf14b45d8ccab7dea2282ae3c2a5e9d9d0ae05c71fc404dab",
+      "originalUrl": "https://framerusercontent.com/images/60MfCKpAiAx5PqSfRYvnB4zCcIA.jpg",
+      "usedIn": [
+        "Component kakkoii \u203a Variant 1"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/variant-1-2.jpg",
+      "localFile": "assets/imported/variant-1-2.jpg",
+      "status": "imported",
+      "sha256": "9e52906d3e0a73744f2d5a9a04ad27ec15600b61e2a347504ceef59e501cccfd",
+      "originalUrl": "https://framerusercontent.com/images/uJgPl288lsRwBfPuj2BfSUId6o.jpg",
+      "usedIn": [
+        "Component kakkoii \u203a Variant 1"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/gfgkadagm4keibnciiruwlfrr0.jpg",
+      "localFile": "assets/imported/gfgkadagm4keibnciiruwlfrr0.jpg",
+      "status": "imported",
+      "sha256": "ec4c2b4fa209dda86cd12d5c763294f8d8d7750633cefcae7a744124979f02f9",
+      "originalUrl": "https://framerusercontent.com/images/GfGkADagM4KEibNcIiRUWlfrR0.jpg",
+      "usedIn": [
+        "Code file Workshop/CardStack.tsx"
+      ]
+    },
+    {
+      "archive": "portfolio-assets.zip",
+      "sourceFile": "images/ansat3jcvt4zglbwcuofe33q.jpg",
+      "localFile": "assets/imported/ansat3jcvt4zglbwcuofe33q.jpg",
+      "status": "imported",
+      "sha256": "0b652fa76d761e4d8ee1ad4e9ba503b5157b4aad59557b4b0986bb8ea17686bc",
+      "originalUrl": "https://framerusercontent.com/images/aNsAT3jCvt4zglbWCUoFe33Q.jpg",
+      "usedIn": [
+        "Code file Workshop/CardStack.tsx"
+      ]
+    },
+    {
+      "archive": "portfolio-site.zip",
+      "sourceFile": "assets/framerusercontent.com/images/LgE1UNFJ8uD5bavt75zjOT8qQ3Y.png",
+      "localFile": "assets/imported/LgE1UNFJ8uD5bavt75zjOT8qQ3Y.png",
+      "status": "imported",
+      "sha256": "8adf08c7c0fa72e466f0d08bc351267f0420c7d5c68edcd29084f76edf50061f"
+    },
+    {
+      "archive": "portfolio-site.zip",
+      "sourceFile": "assets/framerusercontent.com/images/saK6lF0eVjaFYc0u9wa7rARwyk.png",
+      "localFile": "assets/imported/saK6lF0eVjaFYc0u9wa7rARwyk.png",
+      "status": "imported",
+      "sha256": "5f99a79231d73f4797263ec65d97e0587f5ad9167cc320552ed70316b1232b90"
+    },
+    {
+      "archive": "portfolio-site.zip",
+      "sourceFile": "assets/framerusercontent.com/images/AXTo0kWtYHFgGPmeR9IDohuUOQ.png",
+      "localFile": "assets/imported/AXTo0kWtYHFgGPmeR9IDohuUOQ.png",
+      "status": "imported",
+      "sha256": "cf9c479e15a5c6e331015ba00a0ace75994baea0874b66bcb9231806a4ac0ef0"
+    },
+    {
+      "archive": "portfolio-site.zip",
+      "sourceFile": "assets/framerusercontent.com/images/5ILRvlYXf72kHSVHqpa3snGzjU.jpg",
+      "localFile": "assets/imported/5ILRvlYXf72kHSVHqpa3snGzjU.jpg",
+      "status": "imported",
+      "sha256": "748229d517560e7994f291b843d0d432b8e8cee1c12a1e933b6d0a9a21281630"
+    },
+    {
+      "archive": "portfolio-site.zip",
+      "sourceFile": "assets/framerusercontent.com/assets/LgE1UNFJ8uD5bavt75zjOT8qQ3Y.png",
+      "localFile": "assets/imported/site-LgE1UNFJ8uD5bavt75zjOT8qQ3Y.png",
+      "status": "imported",
+      "sha256": "1d10619ab321479cc91e627cb45c7fd9e447b4a1c085cb87252c0cf414192cd9"
+    },
+    {
+      "archive": "portfolio-site.zip",
+      "sourceFile": "assets/framerusercontent.com/assets/AXTo0kWtYHFgGPmeR9IDohuUOQ.png",
+      "localFile": "assets/imported/site-AXTo0kWtYHFgGPmeR9IDohuUOQ.png",
+      "status": "imported",
+      "sha256": "52cfae80741c75457c3c3f086aff4735580987f183ec6afbb32367f329695b4a"
+    },
+    {
+      "archive": "portfolio-site.zip",
+      "sourceFile": "assets/framerusercontent.com/assets/MLWPbW1dUQawJLhhun3dBwpgJak.mp4",
+      "localFile": "assets/imported/ocean-background.mp4",
+      "status": "imported",
+      "sha256": "cfe583bd2a3188964f78d9916482e626bf7d8e5c0a6925af0b3d271298ffedff"
+    }
+  ],
+  "websitePages": [
+    "index.html",
+    "about/index.html",
+    "visual-exploration/index.html"
+  ],
+  "contentFindings": "Exported page copy matches the original content reference apart from a decorative scroll prompt. No substantive copy changes were merged. The website archive does not include case-study HTML pages.",
+  "preservedBeforeMerge": {
+    "index.html": "ab33b5572def6e7c542a81900d66c83ea98211c1cf4fc75f9e677a06c456579b",
+    "about.html": "d1ea11a7143486c42e3660b9fca803fbd721d022d491baa6f324372572073fe3",
+    "visual-exploration.html": "9423501ac035fc7ea555c073d441945e716a8f5388a95b7dcd0b00a470ef0720",
+    "experimentation.html": "8b65355ad8be086dddf2410f88ba886e2c7f9d63db1b4ebeb52952fb01880803",
+    "kiwi-case-study.html": "4b75836c42ab48ab3662c67da99108c73d03ead6490d65c573419326f4f4a09b",
+    "README.md": "cbaefe6e82b440b0fa453a54187ea95114cded10ced0b1f44d05d647acbc318b",
+    "main.js": "48e5dbe9e58970a1b365b73ece66751736f523058bad82e96448f0ebe11ca94d",
+    "manthan-case-study.html": "136ea6706a1d79262f4efd4c86b702172fb6afede5a189749879fb046c5a8b4b",
+    "tipsy-tiger.html": "4c5d0b08fff3cdc7e565ead61618eb69019e91147f1212bf442ec350832cdeb4",
+    "style.css": "0021d5cfdc61822f6d8f80bb935500402580a0747c5bb9b18e8e9db8096379c7"
+  },
+  "exportLimitations": [
+    "29 vector graphics drawn or pasted in Framer",
+    "Favicon and social image (Site Settings)",
+    "Localized image variants",
+    "Custom fonts you uploaded"
+  ],
+  "externalLinks": [
+    {
+      "file": null,
+      "type": "video",
+      "source": "YouTube",
+      "group": "platform",
+      "status": "link",
+      "sizeBytes": null,
+      "mimeType": null,
+      "altText": null,
+      "usedIn": [
+        "Page /about \u203a Frame 11 (link)"
+      ],
+      "originalUrl": "https://www.youtube.com/watch?v=0kRlg2u9GLs&list=PL3ArZgLGJP2HwIsYzJP6kPWlAVuSJcByS",
+      "downloadedFrom": null,
+      "notes": "YouTube's terms don't allow downloading videos",
+      "zipPart": null
+    }
+  ],
+  "publicPageAdditions": {
+    "site/visual-exploration.html": [
+      "assets/imported/home-image.jpg",
+      "assets/imported/home-image-5.png"
+    ],
+    "site/about.html": [
+      "assets/imported/variant-1.png",
+      "assets/imported/variant-1-2.jpg"
+    ]
+  },
+  "summary": {
+    "existingAssetMatches": 102,
+    "newAssets": 92,
+    "publicImagesAdded": 4
+  },
+  "notes": [
+    "Unused UI fragments, decorative imagery, component examples and the ocean background remain available under assets/imported without being added to the public pages.",
+    "Responsive Framer image variants and runtime files were not imported.",
+    "Existing case studies, project covers, themes and interactions are preserved."
+  ]
+}
