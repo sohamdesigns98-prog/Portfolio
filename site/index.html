@@ -9,16 +9,16 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23222420'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-size='27' fill='white'%3Esm%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="../assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=hero9">
+  <link rel="stylesheet" href="style.css?v=home-previews">
   <!-- Apply a saved theme before the first paint; storage may be unavailable. -->
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-minimal-theme')||'light';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('hero-intro')}catch{}</script>
   <script src="../assets/pixel-play/pixel-play.js?v=hero6" defer></script>
   <script src="../assets/gsap/gsap.min.js" defer></script>
-  <script src="main.js?v=hero10" defer></script>
+  <script src="main.js?v=home-previews" defer></script>
 </head>
-<body>
+<body class="home-page">
 <a class="skip-link" href="#main-content">Skip to content</a>
-<header class="site-header">
+<header class="site-header" hidden>
   <div class="header-inner">
     <a class="identity" href="index.html" aria-label="Soham Mundhe, home">
       <img src="../assets/about-04.jpeg" alt="Soham Mundhe" width="36" height="36">
@@ -32,13 +32,98 @@
   </div>
 </header>
 <main id="main-content" class="page-container">
-<!-- Home stays open on purpose. Work, Lab and About live in the header. -->
 <section class="home-hero">
   <h1><span class="hero-line">Go by the looks,</span><span class="hero-line">I make them say a lot.</span></h1>
   <div class="hero-tree"><pixel-play trees="maple" wind="breezy" aria-label="A green pixel tree. Tap it, or drag a branch."></pixel-play></div>
 </section>
+<nav class="home-strip" aria-label="Portfolio and projects">
+  <div class="home-strip-identity">
+    <img src="../assets/about-04.jpeg" alt="" width="24" height="24">
+    <span>Soham Mundhe</span>
+    <details class="home-strip-menu">
+      <summary aria-label="More portfolio links"><span aria-hidden="true">···</span></summary>
+      <div class="home-strip-links">
+        <a href="work.html">Work</a>
+        <a href="visual-exploration.html">Lab</a>
+        <a href="about.html">About</a>
+        <a href="resume.html">Résumé</a>
+        <a href="mailto:sendtosoham@gmail.com">Email</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span data-theme-label>Dark theme</span></button>
+      </div>
+    </details>
+  </div>
+  <div class="home-strip-projects">
+    <ul class="home-strip-track" aria-label="Selected projects">
+      <li>
+        <a href="koolio-case-study.html">
+          <span class="home-strip-title">Koolio</span>
+          <span class="home-strip-thumb">
+            <img src="../assets/editor.png" alt="" draggable="false">
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href="kiwi-case-study.html">
+          <span class="home-strip-title">Kiwi</span>
+          <span class="home-strip-thumb">
+            <img src="../assets/home-02.png" alt="" draggable="false">
+            <video data-preview-src="../assets/kiwi-case-study-22.mp4" preload="none" muted loop playsinline aria-hidden="true"></video>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href="manthan-case-study.html">
+          <span class="home-strip-title">Manthan School</span>
+          <span class="home-strip-thumb">
+            <img src="../assets/home-03.png" alt="" draggable="false">
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href="tipsy-tiger.html">
+          <span class="home-strip-title">Tipsy Tiger</span>
+          <span class="home-strip-thumb">
+            <img src="../assets/tipsy-tiger-13.jpg" alt="" draggable="false">
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href="lab/minisynth/index.html">
+          <span class="home-strip-title">MiniSynth</span>
+          <span class="home-strip-thumb">
+            <img src="../assets/lab-minisynth.jpg" alt="" draggable="false">
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href="lab/still-here/index.html">
+          <span class="home-strip-title">Still Here</span>
+          <span class="home-strip-thumb">
+            <img src="../assets/lab-still-here.jpg" alt="" draggable="false">
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href="lab/veil/index.html">
+          <span class="home-strip-title">Veil Colony</span>
+          <span class="home-strip-thumb">
+            <img src="../assets/lab-veil.jpg" alt="" draggable="false">
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href="lab/field-station/index.html">
+          <span class="home-strip-title">Field Station</span>
+          <span class="home-strip-thumb">
+            <img src="../assets/lab-field-station.jpg" alt="" draggable="false">
+          </span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
 </main>
-<footer class="site-footer home-footer">
+<footer class="site-footer home-footer" hidden>
   <div class="footer-bottom mono">
     <div class="social-links mono"><a href="mailto:sendtosoham@gmail.com">Email <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a href="https://www.linkedin.com/in/soham-mundhe/" target="_blank" rel="noopener noreferrer">LinkedIn <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a href="https://www.instagram.com/nocontextsoham/" target="_blank" rel="noopener noreferrer">Instagram <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
     <span>© <span data-year>2026</span> Soham Mundhe</span>

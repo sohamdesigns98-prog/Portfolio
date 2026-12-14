@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Lab projects and art direction by Soham Mundhe.">
+  <meta name="description" content="Art direction, design and motion explorations by Soham Mundhe.">
   <meta name="color-scheme" content="light dark">
   <title>Lab — Soham Mundhe</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23222420'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-size='27' fill='white'%3Esm%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="../assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=editorial-collection">
   <!-- Apply a saved theme before the first paint; storage may be unavailable. -->
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-minimal-theme')||'light'}catch{}</script>
   <script src="main.js" defer></script>
@@ -28,97 +28,103 @@
     </div>
   </div>
 </header>
-<main id="main-content" class="page-container">
-<header class="page-heading work-heading">
-  <h1 id="lab-title">Lab</h1>
-</header>
-<!-- Each side project is a .project-card in this grid, same pattern as selected work. -->
-<section class="selected-work" id="lab" aria-labelledby="lab-title">
-  <div class="project-grid lab-grid" data-project-layout="grid">
-    <a class="project-card reveal" href="lab/minisynth/index.html" aria-labelledby="minisynth-title">
-      <div class="project-image"><img src="../assets/lab-minisynth.jpg" alt="White MiniSynth instrument with orange keys on an orange background" width="1032" height="800" fetchpriority="high"></div>
-      <div class="project-info"><p class="project-kicker mono"><span>01</span><span>Instrument</span></p>
-        <div class="project-heading"><h3 id="minisynth-title">MiniSynth</h3><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></div>
-        <p class="project-description">A mood machine. Press a few buttons and listen.</p><p class="project-meta-line mono">Key, sound &amp; a looper</p>
-      </div>
-    </a>
-    <a class="project-card reveal" href="lab/still-here/index.html" aria-labelledby="still-here-title">
-      <div class="project-image"><img src="../assets/lab-still-here.jpg" alt="Golden particle garden of the Sydney Opera House" width="1393" height="1080" loading="lazy"></div>
-      <div class="project-info"><p class="project-kicker mono"><span>02</span><span>Place</span></p>
-        <div class="project-heading"><h3 id="still-here-title">Still Here</h3><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></div>
-        <p class="project-description">Some memories leave with us. Some stay with the place.</p><p class="project-meta-line mono">Sydney Opera House</p>
-      </div>
-    </a>
-    <a class="project-card reveal" href="lab/veil/index.html" aria-labelledby="veil-title">
-      <div class="project-image"><img src="../assets/lab-veil.jpg" alt="Two glowing veil organisms, one cyan and one pink, on black" width="1290" height="1000" loading="lazy"></div>
-      <div class="project-info"><p class="project-kicker mono"><span>03</span><span>Organism</span></p>
-        <div class="project-heading"><h3 id="veil-title">Veil Colony</h3><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></div>
-        <p class="project-description">An ecosystem shaped by food, growth and decay.</p><p class="project-meta-line mono">Click to feed</p>
-      </div>
-    </a>
-    <a class="project-card reveal" href="lab/field-station/index.html" aria-labelledby="field-station-title">
-      <div class="project-image"><img src="../assets/lab-field-station.jpg" alt="A green vine with purple procedural blooms on black" width="1290" height="1000" loading="lazy"></div>
-      <div class="project-info"><p class="project-kicker mono"><span>04</span><span>Garden</span></p>
-        <div class="project-heading"><h3 id="field-station-title">Field Station</h3><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></div>
-        <p class="project-description">A vine that grows a new garden when you click.</p><p class="project-meta-line mono">Click to regrow</p>
-      </div>
-    </a>
+<main id="main-content" class="page-container art-collection" aria-label="Art direction">
+  <div id="lab" class="collection-content">
+    <div id="art-direction" class="editorial-grid">
+      <figure class="artwork-card reveal">
+        <img src="../assets/visual-exploration-01.png" alt="Illustrated travel poster with a figure on a rocky peak" width="1080" height="1350" fetchpriority="high">
+      </figure>
+      <figure class="artwork-card reveal">
+        <video aria-label="Motion design exploration" src="../assets/visual-exploration-02.mp4" controls muted loop playsinline width="1920" height="1080" preload="metadata"></video>
+      </figure>
+      <figure class="artwork-card reveal">
+        <img src="../assets/visual-exploration-03.png" alt="White illustrated takeaway carton on a yellow background" width="5000" height="4000" loading="lazy">
+      </figure>
+      <figure class="artwork-card reveal">
+        <img src="../assets/visual-exploration-04.jpg" alt="Colourful packaging and print arranged on a blue tiled surface" width="2743" height="2065" loading="lazy">
+      </figure>
+      <figure class="artwork-card reveal">
+        <img src="../assets/visual-exploration-05.png" alt="Black and white editorial spread with architectural photography" width="3750" height="2500" loading="lazy">
+      </figure>
+      <figure class="artwork-card reveal">
+        <img src="../assets/visual-exploration-06.jpg" alt="Kanika Patawari music artwork with dark flowing lines" width="8001" height="4501" loading="lazy">
+      </figure>
+      <figure class="artwork-card reveal">
+        <img src="../assets/visual-exploration-07.jpg" alt="Japan travel poster featuring pink cherry blossoms" width="2479" height="3501" loading="lazy">
+      </figure>
+      <figure class="artwork-card reveal">
+        <img src="../assets/visual-exploration-08.jpg" alt="Cinematic scene of a woman in a warmly lit restaurant" width="9504" height="6336" loading="lazy">
+      </figure>
+      <figure class="artwork-card reveal">
+        <img src="../assets/visual-exploration-09.jpg" alt="Brightly coloured cocktail packaging on a blue background" width="3384" height="2544" loading="lazy">
+      </figure>
+      <figure class="artwork-card reveal">
+        <img src="../assets/visual-exploration-10.jpg" alt="Cocktail product photograph with a person pouring a drink" width="2569" height="2591" loading="lazy">
+      </figure>
+      <figure class="artwork-card reveal">
+        <video aria-label="Animated visual design study" src="../assets/visual-exploration-11.mp4" controls muted loop playsinline width="1920" height="1080" preload="metadata"></video>
+      </figure>
+      <figure class="artwork-card reveal">
+        <img src="../assets/visual-exploration-12.jpg" alt="Japan travel poster featuring Tokyo Tower" width="2479" height="3501" loading="lazy">
+      </figure>
+      <figure class="artwork-card reveal">
+        <img src="../assets/visual-exploration-13.png" alt="Travel poster with figures beside a tall ladder" width="1080" height="1350" loading="lazy">
+      </figure>
+      <figure class="artwork-card reveal">
+        <img src="../assets/visual-exploration-14.png" alt="Black and white book spread with landscape photography" width="3750" height="2500" loading="lazy">
+      </figure>
+      <figure class="artwork-card reveal">
+        <img src="../assets/visual-exploration-15.jpg" alt="Kanika Patawari music artwork against a cloudy sky" width="8000" height="4500" loading="lazy">
+      </figure>
+      <figure class="artwork-card reveal">
+        <img src="../assets/visual-exploration-16.jpg" alt="Portrait of a woman inside an ornate warmly lit venue" width="6336" height="9504" loading="lazy">
+      </figure>
+      <figure class="artwork-card reveal">
+        <img src="../assets/visual-exploration-17.png" alt="Open editorial spread combining sculpture photography and text" width="3750" height="2500" loading="lazy">
+      </figure>
+      <figure class="artwork-card reveal">
+        <img src="../assets/visual-exploration-18.jpg" alt="Woman standing beneath an ornate chandelier" width="6336" height="9504" loading="lazy">
+      </figure>
+      <figure class="artwork-card reveal">
+        <img src="../assets/visual-exploration-19.png" alt="Illustrated publication cover on a yellow background" width="2500" height="1800" loading="lazy">
+      </figure>
+      <figure class="artwork-card reveal">
+        <img src="../assets/visual-exploration-20.jpg" alt="Cocktail mixer bottles arranged with fresh ingredients" width="2566" height="2665" loading="lazy">
+      </figure>
+      <figure class="artwork-card reveal">
+        <img src="../assets/visual-exploration-21.png" alt="Green cocktail mixer packaging on an orange backdrop" width="970" height="600" loading="lazy">
+      </figure>
+      <figure class="artwork-card reveal">
+        <img src="../assets/visual-exploration-22.png" alt="Illustrated yellow takeaway carton with chopsticks" width="4000" height="3000" loading="lazy">
+      </figure>
+      <figure class="artwork-card reveal">
+        <img src="../assets/visual-exploration-23.jpg" alt="Cocktail glasses and mixers photographed from above" width="2636" height="2713" loading="lazy">
+      </figure>
+      <figure class="artwork-card reveal">
+        <img src="../assets/visual-exploration-24.png" alt="Open publication with red typography on a coral background" width="3000" height="2250" loading="lazy">
+      </figure>
+      <figure class="artwork-card reveal">
+        <img src="../assets/visual-exploration-25.png" alt="Red poster with a white line drawing of dumplings" width="4501" height="4501" loading="lazy">
+      </figure>
+      <figure class="artwork-card reveal">
+        <img src="../assets/visual-exploration-26.png" alt="Red poster with a white line drawing of a prawn" width="4500" height="4501" loading="lazy">
+      </figure>
+      <figure class="artwork-card reveal">
+        <img src="../assets/visual-exploration-27.png" alt="Travel poster with a colourful building and camel" width="1080" height="1080" loading="lazy">
+      </figure>
+      <figure class="artwork-card reveal">
+        <img src="../assets/visual-exploration-28.png" alt="Open yellow takeaway carton with illustrated branding" width="4000" height="3000" loading="lazy">
+      </figure>
+      <figure class="artwork-card reveal">
+        <img src="../assets/imported/home-image.jpg" alt="Desktop social feed interface with a central timeline and side navigation on a blue background" width="2377" height="1677" loading="lazy">
+        <figcaption>Social feed interface exploration.</figcaption>
+      </figure>
+      <figure class="artwork-card reveal">
+        <img src="../assets/imported/home-image-5.png" alt="Dark fintech landing page with a bright green background and a central call to action" width="2452" height="1308" loading="lazy">
+        <figcaption>Fintech landing page exploration.</figcaption>
+      </figure>
+    </div>
   </div>
-</section>
-<section class="art-direction" id="art-direction" aria-labelledby="art-direction-title">
-<header class="page-heading work-heading">
-  <h2 id="art-direction-title">Art direction</h2>
-</header>
-<p class="page-subtitle">A collection of graphics, packaging, print and motion explorations.</p>
-<section class="collection-content">
-        <div class="gallery">
-          <figure class="collection-image reveal"><img src="../assets/visual-exploration-01.png" alt="Illustrated travel poster with a figure on a rocky peak" loading="lazy"></figure>
-          <video aria-label="Motion design exploration" src="../assets/visual-exploration-02.mp4" controls muted loop playsinline preload="metadata">
-          </video>
-          <figure class="collection-image reveal"><img src="../assets/visual-exploration-03.png" alt="White illustrated takeaway carton on a yellow background" loading="lazy"></figure>
-          <figure class="collection-image reveal"><img src="../assets/visual-exploration-04.jpg" alt="Colourful packaging and print arranged on a blue tiled surface" loading="lazy"></figure>
-          <figure class="collection-image reveal"><img src="../assets/visual-exploration-05.png" alt="Black and white editorial spread with architectural photography" loading="lazy"></figure>
-          <figure class="collection-image reveal"><img src="../assets/visual-exploration-06.jpg" alt="Kanika Patawari music artwork with dark flowing lines" loading="lazy"></figure>
-          <figure class="collection-image reveal"><img src="../assets/visual-exploration-07.jpg" alt="Japan travel poster featuring pink cherry blossoms" loading="lazy"></figure>
-          <figure class="collection-image reveal"><img src="../assets/visual-exploration-08.jpg" alt="Cinematic scene of a woman in a warmly lit restaurant" loading="lazy"></figure>
-          <figure class="collection-image reveal"><img src="../assets/visual-exploration-09.jpg" alt="Brightly coloured cocktail packaging on a blue background" loading="lazy"></figure>
-          <figure class="collection-image reveal"><img src="../assets/visual-exploration-10.jpg" alt="Cocktail product photograph with a person pouring a drink" loading="lazy"></figure>
-          <video aria-label="Animated visual design study" src="../assets/visual-exploration-11.mp4" controls muted loop playsinline preload="metadata">
-          </video>
-          <figure class="collection-image reveal"><img src="../assets/visual-exploration-12.jpg" alt="Japan travel poster featuring Tokyo Tower" loading="lazy"></figure>
-          <figure class="collection-image reveal"><img src="../assets/visual-exploration-13.png" alt="Travel poster with figures beside a tall ladder" loading="lazy"></figure>
-          <figure class="collection-image reveal"><img src="../assets/visual-exploration-14.png" alt="Black and white book spread with landscape photography" loading="lazy"></figure>
-          <figure class="collection-image reveal"><img src="../assets/visual-exploration-15.jpg" alt="Kanika Patawari music artwork against a cloudy sky" loading="lazy"></figure>
-          <figure class="collection-image reveal"><img src="../assets/visual-exploration-16.jpg" alt="Portrait of a woman inside an ornate warmly lit venue" loading="lazy"></figure>
-          <figure class="collection-image reveal"><img src="../assets/visual-exploration-17.png" alt="Open editorial spread combining sculpture photography and text" loading="lazy"></figure>
-          <figure class="collection-image reveal"><img src="../assets/visual-exploration-18.jpg" alt="Woman standing beneath an ornate chandelier" loading="lazy"></figure>
-          <figure class="collection-image reveal"><img src="../assets/visual-exploration-19.png" alt="Illustrated publication cover on a yellow background" loading="lazy"></figure>
-          <figure class="collection-image reveal"><img src="../assets/visual-exploration-20.jpg" alt="Cocktail mixer bottles arranged with fresh ingredients" loading="lazy"></figure>
-          <figure class="collection-image reveal"><img src="../assets/visual-exploration-21.png" alt="Green cocktail mixer packaging on an orange backdrop" loading="lazy"></figure>
-          <figure class="collection-image reveal"><img src="../assets/visual-exploration-22.png" alt="Illustrated yellow takeaway carton with chopsticks" loading="lazy"></figure>
-          <figure class="collection-image reveal"><img src="../assets/visual-exploration-23.jpg" alt="Cocktail glasses and mixers photographed from above" loading="lazy"></figure>
-          <figure class="collection-image reveal"><img src="../assets/visual-exploration-24.png" alt="Open publication with red typography on a coral background" loading="lazy"></figure>
-          <figure class="collection-image reveal"><img src="../assets/visual-exploration-25.png" alt="Red poster with a white line drawing of dumplings" loading="lazy"></figure>
-          <figure class="collection-image reveal"><img src="../assets/visual-exploration-26.png" alt="Red poster with a white line drawing of a prawn" loading="lazy"></figure>
-          <figure class="collection-image reveal"><img src="../assets/visual-exploration-27.png" alt="Travel poster with a colourful building and camel" loading="lazy"></figure>
-          <figure class="collection-image reveal"><img src="../assets/visual-exploration-28.png" alt="Open yellow takeaway carton with illustrated branding" loading="lazy"></figure>
-        </div>
-        <!-- Additional web design artwork recovered from the November export. -->
-        <h2>Web design explorations</h2>
-        <div class="gallery">
-          <figure class="full fade">
-            <figure class="collection-image reveal"><img src="../assets/imported/home-image.jpg" alt="Desktop social feed interface with a central timeline and side navigation on a blue background" loading="lazy"></figure>
-            <figcaption>Social feed interface exploration.</figcaption>
-          </figure>
-          <figure class="full fade">
-            <figure class="collection-image reveal"><img src="../assets/imported/home-image-5.png" alt="Dark fintech landing page with a bright green background and a central call to action" loading="lazy"></figure>
-            <figcaption>Fintech landing page exploration.</figcaption>
-          </figure>
-        </div>
-        
-      </section>
-    <p class="collection-end mono">A continuing collection. More to come.</p>
-</section>
 </main>
 <footer class="site-footer">
   <div class="footer-top"><div><p class="eyebrow">Have something in mind?</p><a class="contact-link" href="mailto:sendtosoham@gmail.com">Let’s talk. <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>

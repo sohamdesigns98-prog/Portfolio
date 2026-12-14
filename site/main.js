@@ -4,26 +4,33 @@
    4. Image viewer  5. Gentle reveals
    ========================================================== */
 const root = document.documentElement;
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+const reducedMotion = motionPreference.matches;
 
 /* ---- 1. Theme preference; blocked storage is harmless. ---- */
-const themeButton = document.querySelector('.theme-toggle');
-function updateThemeButton() {
+const themeButtons = document.querySelectorAll('.theme-toggle');
+function updateThemeButtons() {
   const dark = root.dataset.theme === 'dark';
-  themeButton?.setAttribute('aria-pressed', String(dark));
-  themeButton?.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`);
+  themeButtons.forEach(button => {
+    button.setAttribute('aria-pressed', String(dark));
+    button.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`);
+    const label = button.querySelector('[data-theme-label]');
+    if (label) label.textContent = dark ? 'Light theme' : 'Dark theme';
+  });
 }
-updateThemeButton();
-themeButton?.addEventListener('click', () => {
+updateThemeButtons();
+themeButtons.forEach(button => button.addEventListener('click', () => {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
   try { localStorage.setItem('portfolio-minimal-theme', root.dataset.theme); } catch { /* Use this visit's setting. */ }
-  updateThemeButton();
-});
+  updateThemeButtons();
+}));
 document.querySelectorAll('[data-year]').forEach(element => {
   element.textContent = new Date().getFullYear();
 });
 const heroTree = document.querySelector('.home-hero pixel-play');
 if (heroTree && reducedMotion) heroTree.setAttribute('wind', 'calm');
+const treeCanvas = heroTree?.shadowRoot?.querySelector('canvas');
+if (treeCanvas) treeCanvas.style.touchAction = 'pan-y pinch-zoom';
 const heroLines = document.querySelectorAll('.home-hero .hero-line');
 const heroTreeFrame = document.querySelector('.hero-tree');
 const heroTitle = document.querySelector('.home-hero h1');
@@ -152,22 +159,139 @@ if (resumeScreen) {
   }
 }
 
-/* ---- 5b. Home page: header and footer rules wait for stillness, then show. ---- */
-const homeHero = document.querySelector('.home-hero');
-if (homeHero) {
-  if (!finePointer) {
-    document.body.classList.add('is-rules');
-  } else {
-    let rulesTimer = 0;
-    const hideRules = () => document.body.classList.remove('is-rules');
-    const scheduleRules = () => {
-      hideRules();
-      clearTimeout(rulesTimer);
-      rulesTimer = setTimeout(() => document.body.classList.add('is-rules'), 3000);
+/* ---- 5b. Home page: shift emphasis with vertical page scroll. ---- */
+const homePage = document.querySelector('.home-page .page-container');
+if (homePage) {
+  homePage.classList.add('has-scroll-focus');
+  const scroller = document.scrollingElement;
+  let scrollRange = 0;
+  let frame = 0;
+
+  const renderFocus = () => {
+    frame = 0;
+    const progress = Math.min(1, Math.max(0, scroller.scrollTop / Math.max(1, scrollRange)));
+    const eased = progress * progress * (3 - 2 * progress);
+    homePage.style.setProperty('--home-progress', eased.toFixed(4));
+  };
+  const queueFocus = () => {
+    if (!motionPreference.matches && !frame) frame = requestAnimationFrame(renderFocus);
+  };
+  const measureFocus = () => {
+    scrollRange = scroller.scrollHeight - scroller.clientHeight;
+    queueFocus();
+  };
+
+  window.addEventListener('scroll', queueFocus, { passive: true });
+  window.addEventListener('resize', measureFocus);
+  window.addEventListener('pageshow', measureFocus);
+  motionPreference.addEventListener('change', measureFocus);
+  new ResizeObserver(measureFocus).observe(homePage);
+  measureFocus();
+}
+
+/* ---- 5c. Home page: native horizontal scrolling and mouse drag. ---- */
+const homeTrack = document.querySelector('.home-strip-track');
+if (homeTrack) {
+  const projectsFrame = homeTrack.parentElement;
+  const maxScroll = () => homeTrack.scrollWidth - homeTrack.clientWidth;
+  const updateFade = () => projectsFrame.classList.toggle('can-scroll', homeTrack.scrollLeft < maxScroll() - 1);
+  homeTrack.addEventListener('scroll', updateFade, { passive: true });
+  new ResizeObserver(updateFade).observe(homeTrack);
+  updateFade();
+
+  let wheelTarget = 0;
+  let lastWheelTime = -Infinity;
+  homeTrack.addEventListener('wheel', event => {
+    if (event.ctrlKey || event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) {
+      lastWheelTime = -Infinity;
+      return;
+    }
+    const position = homeTrack.scrollLeft;
+    const limit = maxScroll();
+    if (limit < 1 || (event.deltaY < 0 && position <= 0) || (event.deltaY > 0 && position >= limit - 1)) return;
+    event.preventDefault();
+    const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 :
+      event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? homeTrack.clientWidth : 1;
+    const start = event.timeStamp - lastWheelTime < 160 ? wheelTarget : position;
+    wheelTarget = Math.max(0, Math.min(limit, start + event.deltaY * unit));
+    lastWheelTime = event.timeStamp;
+    homeTrack.scrollTo({ left: wheelTarget, behavior: motionPreference.matches ? 'instant' : 'smooth' });
+  }, { passive: false });
+
+  let pointer;
+  let wasDragged = false;
+  homeTrack.addEventListener('dragstart', event => event.preventDefault());
+  homeTrack.addEventListener('pointerdown', event => {
+    lastWheelTime = -Infinity;
+    wasDragged = false;
+    if (event.pointerType !== 'mouse' || event.button !== 0 || maxScroll() < 1) return;
+    pointer = { id: event.pointerId, x: event.clientX, scroll: homeTrack.scrollLeft };
+  });
+  window.addEventListener('pointermove', event => {
+    if (!pointer || event.pointerId !== pointer.id) return;
+    const distance = event.clientX - pointer.x;
+    if (!wasDragged) {
+      if (Math.abs(distance) < 5) return;
+      wasDragged = true;
+      homeTrack.setPointerCapture(pointer.id);
+      homeTrack.classList.add('is-dragging');
+    }
+    homeTrack.scrollLeft = pointer.scroll - distance;
+  });
+  const stopDragging = event => {
+    if (!pointer || event.pointerId !== pointer.id) return;
+    pointer = undefined;
+    homeTrack.classList.remove('is-dragging');
+  };
+  window.addEventListener('pointerup', stopDragging);
+  window.addEventListener('pointercancel', stopDragging);
+  homeTrack.addEventListener('lostpointercapture', stopDragging);
+  homeTrack.addEventListener('click', event => {
+    if (!wasDragged || event.detail === 0) return;
+    event.preventDefault();
+    wasDragged = false;
+  }, { capture: true });
+
+  homeTrack.querySelectorAll('video[data-preview-src]').forEach(video => {
+    const card = video.closest('a');
+    let previewTimer;
+    const stopPreview = () => {
+      clearTimeout(previewTimer);
+      video.pause();
+      card.classList.remove('is-previewing');
     };
-    scheduleRules();
-    document.addEventListener('mousemove', scheduleRules);
-  }
+
+    card.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'mouse' || event.buttons || motionPreference.matches || document.hidden) return;
+      previewTimer = setTimeout(() => {
+        if (!video.hasAttribute('src')) video.src = video.dataset.previewSrc;
+        video.muted = true;
+        video.play().catch(() => { /* Keep the thumbnail visible when playback is unavailable. */ });
+      }, 150);
+    });
+    card.addEventListener('pointerleave', stopPreview);
+    card.addEventListener('pointerdown', stopPreview);
+    video.addEventListener('playing', () => {
+      if (!video.paused) card.classList.add('is-previewing');
+    });
+    video.addEventListener('error', stopPreview);
+    motionPreference.addEventListener('change', stopPreview);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopPreview();
+    });
+    window.addEventListener('pagehide', stopPreview);
+  });
+
+  const portfolioMenu = document.querySelector('.home-strip-menu');
+  const portfolioSummary = portfolioMenu.querySelector('summary');
+  document.addEventListener('click', event => {
+    if (portfolioMenu.open && !portfolioMenu.contains(event.target)) portfolioMenu.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !portfolioMenu.open) return;
+    portfolioMenu.open = false;
+    portfolioSummary.focus();
+  });
 }
 
 /* ---- 6. The reveal is optional; no content waits for an intro loader. ---- */

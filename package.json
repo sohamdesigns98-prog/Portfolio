@@ -1,0 +1,16 @@
+{
+  "name": "soham-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/float/scene.js --bundle --minify --format=iife --outfile=public/float/scene.js --legal-comments=eof && node src/float/pack-local-media.js",
+    "lint": "node --check site/main.js && node --check site/work-overlay.js && node --check site/lab/veil/sketch.js && node --check site/lab/field-station/sketch.js && find src/float -name \"*.js\" -exec sh -c 'for file do node --check \"$file\" || exit; done' sh {} +"
+  },
+  "dependencies": {
+    "gsap": "3.12.5",
+    "three": "0.134.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

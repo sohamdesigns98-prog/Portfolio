@@ -8,10 +8,11 @@
   <title>Selected work — Soham Mundhe</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23222420'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-size='27' fill='white'%3Esm%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="../assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=full-case-studies">
   <!-- Apply a saved theme before the first paint; storage may be unavailable. -->
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-minimal-theme')||'light'}catch{}</script>
-  <script src="main.js" defer></script>
+  <script src="main.js?v=work-editorial" defer></script>
+  <script src="work-overlay.js?v=full-case-studies" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -28,47 +29,83 @@
     </div>
   </div>
 </header>
-<main id="main-content" class="page-container">
+<main id="main-content" class="page-container work-index">
 <header class="page-heading work-heading">
-  <h1 id="selected-work-title">Selected work</h1>
-  <span class="mono muted" data-project-count>04 projects</span>
+  <h1 id="selected-work-title" tabindex="-1">Selected work</h1>
+  <span class="mono muted" data-project-count>08 projects</span>
 </header>
 <section class="selected-work" id="work" aria-labelledby="selected-work-title">
   <div class="work-toolbar">
-    <div class="filter-group" role="group" aria-label="Filter projects"><button type="button" class="filter-button" data-filter="all" aria-pressed="true">All <span>04</span></button><button type="button" class="filter-button" data-filter="product" aria-pressed="false">Product <span>02</span></button><button type="button" class="filter-button" data-filter="brand" aria-pressed="false">Brand <span>02</span></button></div>
+    <div class="filter-group" role="group" aria-label="Filter projects"><button type="button" class="filter-button" data-filter="all" aria-pressed="true">All</button><button type="button" class="filter-button" data-filter="product" aria-pressed="false">Product</button><button type="button" class="filter-button" data-filter="brand" aria-pressed="false">Brand</button><button type="button" class="filter-button" data-filter="interactive" aria-pressed="false">Interactive</button></div>
     <div class="view-group" role="group" aria-label="Project layout"><button class="icon-button" type="button" data-view="grid" aria-label="Grid view" aria-pressed="true"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="12" y="3" width="5" height="5" rx="1"/><rect x="3" y="12" width="5" height="5" rx="1"/><rect x="12" y="12" width="5" height="5" rx="1"/></svg></button><button class="icon-button" type="button" data-view="list" aria-label="List view" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8 5h9M8 10h9M8 15h9M3 5h1M3 10h1M3 15h1"/></svg></button></div>
   </div>
-  <div class="project-grid" data-project-layout="grid">
-    <a class="project-card reveal" href="koolio-case-study.html" data-category="product" aria-labelledby="koolio-title">
+  <div class="project-grid editorial-grid work-projects" data-project-layout="grid">
+    <a class="project-card reveal" href="koolio-case-study.html" data-category="product" data-case-study="koolio" data-full-case-study aria-labelledby="koolio-title" aria-describedby="koolio-role koolio-description">
       <div class="project-image project-image--koolio"><img src="../assets/editor.png" alt="Koolio transcript editor with a waveform under the spoken text" width="3024" height="1964" fetchpriority="high"></div>
-      <div class="project-info"><p class="project-kicker mono"><span>01</span><span>Product design</span></p>
-        <div class="project-heading"><h3 id="koolio-title">Koolio</h3><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></div>
-        <p class="project-description">A capable audio tool, organised around what someone came to make.</p><p class="project-meta-line mono">Discovery, editing &amp; publishing</p>
+      <div class="project-info">
+        <h2 id="koolio-title">Koolio</h2>
+        <p class="work-role" id="koolio-role">Product design · Discovery, editing &amp; publishing</p>
+        <p class="sr-only" id="koolio-description">A capable audio tool, organised around what someone came to make.</p>
       </div>
     </a>
-    <a class="project-card reveal" href="kiwi-case-study.html" data-category="product" aria-labelledby="kiwi-title">
-      <div class="project-image project-image--kiwi"><img src="../assets/home-02.png" alt="Kiwi mobile onboarding welcome screen" width="640" height="480" fetchpriority="high"></div>
-      <div class="project-info"><p class="project-kicker mono"><span>02</span><span>Product design</span></p>
-        <div class="project-heading"><h3 id="kiwi-title">Kiwi</h3><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></div>
-        <p class="project-description">A clearer path to getting started.</p><p class="project-meta-line mono">Research, strategy &amp; onboarding</p>
+    <a class="project-card reveal" href="kiwi-case-study.html" data-category="product" data-case-study="kiwi" data-full-case-study aria-labelledby="kiwi-title" aria-describedby="kiwi-role kiwi-description">
+      <div class="project-image project-image--kiwi"><img src="../assets/home-02.png" alt="Kiwi mobile onboarding welcome screen" width="1220" height="1440" loading="lazy"></div>
+      <div class="project-info">
+        <h2 id="kiwi-title">Kiwi</h2>
+        <p class="work-role" id="kiwi-role">Product design · Research, strategy &amp; onboarding</p>
+        <p class="sr-only" id="kiwi-description">A clearer path to getting started.</p>
       </div>
     </a>
-    <a class="project-card reveal" href="manthan-case-study.html" data-category="brand" aria-labelledby="manthan-title">
-      <div class="project-image project-image--manthan"><img src="../assets/home-03.png" alt="Manthan students with individual geometric identity symbols" width="640" height="480" loading="lazy"></div>
-      <div class="project-info"><p class="project-kicker mono"><span>03</span><span>Brand identity</span></p>
-        <div class="project-heading"><h3 id="manthan-title">Manthan School</h3><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></div>
-        <p class="project-description">An identity that celebrates being yourself.</p><p class="project-meta-line mono">Identity system &amp; brand building</p>
+    <a class="project-card reveal" href="manthan-case-study.html" data-category="brand" data-case-study="manthan" data-full-case-study aria-labelledby="manthan-title" aria-describedby="manthan-role manthan-description">
+      <div class="project-image project-image--manthan"><img src="../assets/home-03.png" alt="Manthan students with individual geometric identity symbols" width="3116" height="1684" loading="lazy"></div>
+      <div class="project-info">
+        <h2 id="manthan-title">Manthan School</h2>
+        <p class="work-role" id="manthan-role">Brand identity · Identity system &amp; brand building</p>
+        <p class="sr-only" id="manthan-description">An identity that celebrates being yourself.</p>
       </div>
     </a>
-    <a class="project-card reveal" href="tipsy-tiger.html" data-category="brand" aria-labelledby="tipsy-title">
-      <div class="project-image project-image--tipsy"><img src="../assets/tipsy-tiger-13.jpg" alt="Tipsy Tiger cocktail mixers and colourful packaging" width="640" height="480" loading="lazy"></div>
-      <div class="project-info"><p class="project-kicker mono"><span>04</span><span>Brand identity</span></p>
-        <div class="project-heading"><h3 id="tipsy-title">Tipsy Tiger</h3><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></div>
-        <p class="project-description">A mischievous spirit, across every touchpoint.</p><p class="project-meta-line mono">Packaging, print &amp; digital</p>
+    <a class="project-card reveal" href="tipsy-tiger.html" data-category="brand" data-case-study="tipsy-tiger" data-full-case-study aria-labelledby="tipsy-title" aria-describedby="tipsy-role tipsy-description">
+      <div class="project-image project-image--tipsy"><img src="../assets/tipsy-tiger-13.jpg" alt="Tipsy Tiger cocktail mixers and colourful packaging" width="3000" height="2000" loading="lazy"></div>
+      <div class="project-info">
+        <h2 id="tipsy-title">Tipsy Tiger</h2>
+        <p class="work-role" id="tipsy-role">Brand identity · Packaging, print &amp; digital</p>
+        <p class="sr-only" id="tipsy-description">A mischievous spirit, across every touchpoint.</p>
+      </div>
+    </a>
+    <a class="project-card reveal" href="lab/minisynth/index.html" data-category="interactive" data-case-study="minisynth" data-case-action="Open MiniSynth" aria-labelledby="minisynth-title" aria-describedby="minisynth-role minisynth-description">
+      <div class="project-image"><img src="../assets/lab-minisynth.jpg" alt="White MiniSynth instrument with orange keys on an orange background" width="1032" height="800" loading="lazy"></div>
+      <div class="project-info">
+        <h2 id="minisynth-title">MiniSynth</h2>
+        <p class="work-role" id="minisynth-role">Instrument · Key, sound &amp; a looper</p>
+        <p class="sr-only" id="minisynth-description">A mood machine. Press a few buttons and listen.</p>
+      </div>
+    </a>
+    <a class="project-card reveal" href="lab/still-here/index.html" data-category="interactive" data-case-study="still-here" data-case-action="Open Still Here" aria-labelledby="still-here-title" aria-describedby="still-here-role still-here-description">
+      <div class="project-image"><img src="../assets/lab-still-here.jpg" alt="Golden particle garden of the Sydney Opera House" width="1393" height="1080" loading="lazy"></div>
+      <div class="project-info">
+        <h2 id="still-here-title">Still Here</h2>
+        <p class="work-role" id="still-here-role">Place · Sydney Opera House</p>
+        <p class="sr-only" id="still-here-description">Some memories leave with us. Some stay with the place.</p>
+      </div>
+    </a>
+    <a class="project-card reveal" href="lab/veil/index.html" data-category="interactive" data-case-study="veil-colony" data-case-action="Open Veil Colony" aria-labelledby="veil-title" aria-describedby="veil-role veil-description">
+      <div class="project-image"><img src="../assets/lab-veil.jpg" alt="Two glowing veil organisms, one cyan and one pink, on black" width="1290" height="1000" loading="lazy"></div>
+      <div class="project-info">
+        <h2 id="veil-title">Veil Colony</h2>
+        <p class="work-role" id="veil-role">Organism · Click to feed</p>
+        <p class="sr-only" id="veil-description">An ecosystem shaped by food, growth and decay.</p>
+      </div>
+    </a>
+    <a class="project-card reveal" href="lab/field-station/index.html" data-category="interactive" data-case-study="field-station" data-case-action="Open Field Station" aria-labelledby="field-station-title" aria-describedby="field-station-role field-station-description">
+      <div class="project-image"><img src="../assets/lab-field-station.jpg" alt="A green vine with purple procedural blooms on black" width="1290" height="1000" loading="lazy"></div>
+      <div class="project-info">
+        <h2 id="field-station-title">Field Station</h2>
+        <p class="work-role" id="field-station-role">Garden · Click to regrow</p>
+        <p class="sr-only" id="field-station-description">A vine that grows a new garden when you click.</p>
       </div>
     </a>
   </div>
-  <p class="sr-only" role="status" data-filter-status>Showing all 4 projects.</p>
+  <p class="sr-only" role="status" data-filter-status>Showing all 8 projects.</p>
 </section>
 </main>
 <footer class="site-footer">
@@ -76,7 +113,96 @@
     <div class="social-links mono"><a href="mailto:sendtosoham@gmail.com">Email <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a href="https://www.linkedin.com/in/soham-mundhe/" target="_blank" rel="noopener noreferrer">LinkedIn <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a href="https://www.instagram.com/nocontextsoham/" target="_blank" rel="noopener noreferrer">Instagram <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></div>
   <div class="footer-bottom mono"><span>© <span data-year>2026</span> Soham Mundhe</span><a href="../site-framer/index.html">Previous version <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
 </footer>
-<!-- Images open in a native, keyboard-accessible dialog. No external library. -->
-<dialog class="image-dialog" aria-label="Expanded project image"><button class="viewer-close icon-button" type="button" aria-label="Close expanded image">×</button><div class="viewer-content"></div></dialog>
+<dialog class="case-overlay" aria-labelledby="case-overlay-title">
+  <div class="case-overlay-sheet">
+    <div class="case-overlay-bar">
+      <button class="case-overlay-close" type="button" aria-label="Close case study" autofocus>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="case-overlay-hero"></div>
+    <div class="case-overlay-reading">
+      <header class="case-overlay-heading">
+        <p class="case-overlay-kicker eyebrow" hidden></p>
+        <h2 id="case-overlay-title" tabindex="-1"></h2>
+        <p class="case-overlay-subheading" hidden></p>
+        <p class="case-overlay-summary"></p>
+      </header>
+      <div class="case-overlay-details"></div>
+      <p class="case-overlay-status mono" role="status" hidden></p>
+      <div class="case-overlay-story"></div>
+      <footer class="case-overlay-footer">
+        <a class="case-overlay-full mono"><span>Read full case study</span> <span aria-hidden="true">↗</span></a>
+        <a class="case-overlay-next">
+          <span class="mono">Next case study</span>
+          <strong></strong>
+          <span class="case-overlay-next-arrow" aria-hidden="true">→</span>
+        </a>
+      </footer>
+    </div>
+  </div>
+</dialog>
+
+<template id="case-overlay-minisynth">
+  <dl class="case-overlay-meta">
+    <div><dt>Type</dt><dd>Instrument</dd></div>
+    <div><dt>Features</dt><dd>Key, sound &amp; a looper</dd></div>
+  </dl>
+  <section>
+    <h3>Overview</h3>
+    <p>MiniSynth is a browser instrument for playing with sound. Its orange keys and compact panel put the controls up front so you can start by pressing a key and listening.</p>
+  </section>
+  <section>
+    <h3>Interaction</h3>
+    <p>Choose a sound and use the looper to build a short phrase. The instrument is designed for quick experiments with what you can make from a few notes.</p>
+  </section>
+</template>
+
+<template id="case-overlay-still-here">
+  <dl class="case-overlay-meta">
+    <div><dt>Type</dt><dd>Place</dd></div>
+    <div><dt>Setting</dt><dd>Sydney Opera House</dd></div>
+  </dl>
+  <section>
+    <h3>Overview</h3>
+    <p>Still Here is a digital garden of memories set at the Sydney Opera House. It explores how a familiar place can hold different meanings for the people who have spent time there.</p>
+  </section>
+  <section>
+    <h3>Interaction</h3>
+    <p>The Opera House appears as a field of golden particles. Explore the setting, read memories, or leave one of your own in the interactive experience.</p>
+  </section>
+</template>
+
+<template id="case-overlay-veil-colony">
+  <dl class="case-overlay-meta">
+    <div><dt>Type</dt><dd>Organism</dd></div>
+    <div><dt>Interaction</dt><dd>Click to feed</dd></div>
+    <div><dt>Tools</dt><dd>p5.js</dd></div>
+  </dl>
+  <section>
+    <h3>Overview</h3>
+    <p>Veil Colony is a procedural ecosystem shaped by food, growth and decay. Glowing forms make changes in the colony visible as they happen.</p>
+  </section>
+  <section>
+    <h3>Interaction</h3>
+    <p>Click to feed the colony and watch how the organisms respond. The sketch gives you a way to influence the ecosystem as it develops.</p>
+  </section>
+</template>
+
+<template id="case-overlay-field-station">
+  <dl class="case-overlay-meta">
+    <div><dt>Type</dt><dd>Garden</dd></div>
+    <div><dt>Interaction</dt><dd>Click to regrow</dd></div>
+    <div><dt>Tools</dt><dd>p5.js</dd></div>
+  </dl>
+  <section>
+    <h3>Overview</h3>
+    <p>Field Station is a procedural garden. A green vine grows across a dark canvas, with purple blooms marking its path.</p>
+  </section>
+  <section>
+    <h3>Interaction</h3>
+    <p>Click to regrow the vine and see a new arrangement of stems and flowers.</p>
+  </section>
+</template>
 </body>
 </html>

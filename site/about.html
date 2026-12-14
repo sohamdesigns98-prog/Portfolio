@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="about-canvas">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,36 +11,21 @@
   <link rel="stylesheet" href="style.css">
   <!-- Apply a saved theme before the first paint; storage may be unavailable. -->
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-minimal-theme')||'light'}catch{}</script>
-  <script src="main.js" defer></script>
+  <link rel="stylesheet" href="../src/float/styles.css?v=spatial-board">
+  <script defer src="../public/float/scene.js?v=spatial-board"></script>
 </head>
-<body>
-<a class="skip-link" href="#main-content">Skip to content</a>
-<header class="site-header">
-  <div class="header-inner">
-    <a class="identity" href="index.html" aria-label="Soham Mundhe, home">
-      <img src="../assets/about-04.jpeg" alt="Soham Mundhe" width="36" height="36">
-      <span><strong>Soham Mundhe</strong><span class="identity-role">Design Engineer</span></span>
-    </a>
-    <nav class="primary-nav" aria-label="Main navigation"><a href="work.html">Work</a><a href="visual-exploration.html">Lab</a><a href="about.html" aria-current="page">About</a></nav>
-    <div class="header-actions">
-      <a class="resume-link mono" href="resume.html">Résumé</a>
-      <button class="icon-button theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
-    </div>
+<body class="about-page">
+<a class="float-home mono" href="index.html">← Home</a>
+<main class="about-float" aria-labelledby="about-float-title" data-float>
+  <div class="float-stage"><div class="vignette" aria-hidden="true"></div></div>
+  <article class="float-bio" aria-labelledby="about-float-title" aria-description="Press Enter to focus this card or Escape to return to the previous view." tabindex="0">
+    <div class="float-heading"><p class="eyebrow">A little about me</p><h1 id="about-float-title">Many interests.<br><span class="text-muted">One designer.</span></h1></div>
+    <div class="about-story"><h2 id="about-story-title">Hi, I’m Soham.</h2><p>I’ve always felt like a person with many hearts. One isn’t quite enough for everything I want to do, make and take inspiration from.</p><p>With a background in filmmaking and art direction, I bring storytelling into design. My work moves between digital products and visual identities, with an eye for the details that make an experience feel considered.</p><p>Currently studying Interaction Design at UTS Sydney, driven by craft and impact.</p><div class="about-links"><a class="text-link mono" href="resume.html">Read my résumé <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a class="text-link mono" href="mailto:sendtosoham@gmail.com">Say hello <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></div>
+    <figure class="float-portrait"><img src="../assets/about-04.jpeg" alt="Black and white portrait of Soham Mundhe" width="48" height="48"><figcaption class="mono">Soham Mundhe / Sydney, AU</figcaption></figure>
+  </article>
+  <div class="focus-specs-anchor" id="focusSpecsAnchor" aria-hidden="true">
+    <div class="focus-specs" id="focusSpecs"></div>
   </div>
-</header>
-<main id="main-content" class="page-container">
-<header class="page-heading"><p class="eyebrow">A little about me</p><h1>Many interests.<br><span class="text-muted">One designer.</span></h1></header>
-<section class="about-intro" aria-labelledby="about-story-title"><div class="about-story"><h2 id="about-story-title">Hi, I’m Soham.</h2><p>I’ve always felt like a person with many hearts. One isn’t quite enough for everything I want to do, make and take inspiration from.</p><p>With a background in filmmaking and art direction, I bring storytelling into design. My work moves between digital products and visual identities, with an eye for the details that make an experience feel considered.</p><p>Currently studying Interaction Design at UTS Sydney, driven by craft and impact.</p><div class="about-links"><a class="text-link mono" href="resume.html">Read my résumé <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a class="text-link mono" href="mailto:sendtosoham@gmail.com">Say hello <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></div><figure class="portrait"><img src="../assets/about-04.jpeg" alt="Black and white portrait of Soham Mundhe" width="300" height="360"><figcaption class="mono">Soham Mundhe / Sydney, AU</figcaption></figure></section>
-<section class="about-section" aria-labelledby="experience-title"><h2 class="eyebrow" id="experience-title">A few places along the way</h2><ul class="experience-list"><li><div><h3>Kakkoii Strategy</h3><p>Design, research &amp; strategy</p></div><span class="mono">Art Director</span></li><li><div><h3>W.I.F.E</h3><p>Design &amp; social media</p></div><span class="mono">Designer</span></li><li><div><h3>Independent</h3><p>Direction, writing &amp; post-production</p></div><span class="mono">Filmmaker</span></li></ul></section>
-<section class="about-section" aria-labelledby="behind-scenes-title"><div class="section-heading"><h2 class="eyebrow" id="behind-scenes-title">Behind the scenes</h2><a class="text-link mono" href="https://www.youtube.com/watch?v=0kRlg2u9GLs&amp;list=PL3ArZgLGJP2HwIsYzJP6kPWlAVuSJcByS" target="_blank" rel="noopener noreferrer">Film work <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div><div class="gallery"><figure class="full reveal"><img src="../assets/imported/variant-1.png" alt="Creative workspace with laptops, tablets and design materials" loading="lazy"><figcaption>Creative work in progress.</figcaption></figure><figure class="full reveal"><img src="../assets/imported/variant-1-2.jpg" alt="Black and white photograph of a film production crew on set" loading="lazy"><figcaption>A look behind the production.</figcaption></figure></div></section>
-<section class="about-section" aria-labelledby="outside-title"><h2 class="eyebrow" id="outside-title">Outside the studio</h2><div class="landscape-grid"><img src="../assets/about-05.jpg" alt="Mountain lake beneath a clear blue sky" loading="lazy"><img src="../assets/about-06.jpg" alt="Snow-capped mountain beneath wispy clouds" loading="lazy"><img src="../assets/about-07.jpg" alt="Tea fields on a green hillside" loading="lazy"></div></section>
 </main>
-<footer class="site-footer">
-  <div class="footer-top"><div><p class="eyebrow">Have something in mind?</p><a class="contact-link" href="mailto:sendtosoham@gmail.com">Let’s talk. <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
-    <div class="social-links mono"><a href="mailto:sendtosoham@gmail.com">Email <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a href="https://www.linkedin.com/in/soham-mundhe/" target="_blank" rel="noopener noreferrer">LinkedIn <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a href="https://www.instagram.com/nocontextsoham/" target="_blank" rel="noopener noreferrer">Instagram <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></div>
-  <div class="footer-bottom mono"><span>© <span data-year>2026</span> Soham Mundhe</span><a href="../site-framer/index.html">Previous version <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
-</footer>
-<!-- Images open in a native, keyboard-accessible dialog. No external library. -->
-<dialog class="image-dialog" aria-label="Expanded project image"><button class="viewer-close icon-button" type="button" aria-label="Close expanded image">×</button><div class="viewer-content"></div></dialog>
 </body>
 </html>
