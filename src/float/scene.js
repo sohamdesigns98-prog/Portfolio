@@ -4,13 +4,24 @@ import { createScene, resizeRenderer } from "./scene/createScene.js";
 import { createCardLoader } from "./cards/cardLoader.js";
 import { createHoverController } from "./interaction/hoverController.js";
 import { createFocusController } from "./interaction/focusController.js";
-import { createBioCard } from "./scene/bioCard.js";
 
 const hero = document.querySelector("[data-float]");
 const assetBase = new URL("./", document.currentScript.src);
+const aboutMedia = [
+  "about-01.jpg",
+  "about-02.jpg",
+  "about-03.jpg",
+  "about-04.jpg",
+  "about-05.jpg",
+  "about-06.jpg",
+  "about-07.jpg",
+  "about-variant-1.jpg",
+  "about-variant-1-2.jpg"
+];
 const media = [
   ...Array.from({ length: 18 }, (_, i) => ({ name: `photo-${String(i + 1).padStart(2, "0")}.jpg`, type: "image" })),
-  ...[1, 2].map(i => ({ name: `motion-0${i}.mp4`, type: "video" }))
+  ...[1, 2].map(i => ({ name: `motion-0${i}.mp4`, type: "video" })),
+  ...aboutMedia.map(name => ({ name, type: "image" }))
 ];
 
 function localMedia() {
@@ -29,6 +40,90 @@ function localMedia() {
   });
 }
 
+function bindInteractionCopy(stage, controls, focus) {
+  const page = document.body;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return { setHovering() {}, dispose() {} };
+  }
+
+  let pointerDown = false;
+  let dragging = false;
+  let hoveringCard = false;
+  let wheeling = false;
+  let wheelTimer = 0;
+
+  const sync = () => {
+    const active = pointerDown || dragging || hoveringCard || wheeling ||
+      focus.isFocused() || stage.classList.contains("is-dragging");
+    page.classList.toggle("is-interacting-copy", active);
+  };
+
+  const onPointerDown = event => {
+    if (event.target.closest("a")) return;
+    pointerDown = true;
+    sync();
+  };
+  const onPointerUp = () => {
+    pointerDown = false;
+    // OrbitControls can miss `end` on aborted gestures; clear our drag latch here.
+    dragging = false;
+    sync();
+  };
+  const onStart = () => { dragging = true; sync(); };
+  const onEnd = () => { dragging = false; sync(); };
+  const onChange = () => {
+    if (!pointerDown && !dragging) return;
+    sync();
+  };
+  const onWheel = () => {
+    wheeling = true;
+    sync();
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(() => { wheeling = false; sync(); }, 120);
+  };
+  const onKey = event => {
+    if (!["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "+", "-", "="].includes(event.key)) return;
+    wheeling = true;
+    sync();
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(() => { wheeling = false; sync(); }, 120);
+  };
+
+  stage.addEventListener("pointerdown", onPointerDown);
+  window.addEventListener("pointerup", onPointerUp);
+  window.addEventListener("pointercancel", onPointerUp);
+  controls.addEventListener("start", onStart);
+  controls.addEventListener("end", onEnd);
+  controls.addEventListener("change", onChange);
+  stage.addEventListener("wheel", onWheel, { passive: true });
+  stage.addEventListener("keydown", onKey);
+  const focusWatch = new MutationObserver(sync);
+  focusWatch.observe(hero, { attributes: true, attributeFilter: ["class"] });
+  const dragWatch = new MutationObserver(sync);
+  dragWatch.observe(stage, { attributes: true, attributeFilter: ["class"] });
+
+  return {
+    setHovering(active) {
+      hoveringCard = Boolean(active);
+      sync();
+    },
+    dispose() {
+      clearTimeout(wheelTimer);
+      stage.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerUp);
+      controls.removeEventListener("start", onStart);
+      controls.removeEventListener("end", onEnd);
+      controls.removeEventListener("change", onChange);
+      stage.removeEventListener("wheel", onWheel);
+      stage.removeEventListener("keydown", onKey);
+      focusWatch.disconnect();
+      dragWatch.disconnect();
+      page.classList.remove("is-interacting-copy");
+    }
+  };
+}
+
 function mountFloat(files) {
   const stage = hero.querySelector(".float-stage");
   const bio = hero.querySelector(".float-bio");
@@ -40,7 +135,6 @@ function mountFloat(files) {
   controls.listenToKeyEvents(canvas);
   const lifetime = new AbortController();
   const listen = { signal: lifetime.signal };
-  const bioCard = createBioCard({ element: bio, hero, stage, scene, camera, controls, motionEnabled });
   hero.classList.add("is-mounted");
 
   const cards = createCardLoader({
@@ -49,7 +143,7 @@ function mountFloat(files) {
     motionEnabled,
     mediaList: media.map(({ name, type }) => ({ type, url: files[name] ?? new URL(`media/${name}`, assetBase).href })),
     placeCard(point, index) {
-      // Keep the seeded depth and stagger the archive toward the right of the opener.
+      // Keep the seeded depth and leave the left-center opener clear for the bio.
       const halfHeight = (70 - point.z) * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
       const halfWidth = halfHeight * camera.aspect;
       if (stage.clientWidth < 680) {
@@ -62,15 +156,23 @@ function mountFloat(files) {
           maxWidth: halfWidth * 0.34
         };
       }
-      return { ...point, x: point.x * .84 + halfWidth * .17 };
+      return {
+        ...point,
+        x: Math.max(point.x * 0.72 + halfWidth * 0.34, halfWidth * 0.12),
+        y: point.y * 0.9
+      };
     }
   });
   const { allPlanes } = cards;
   const focus = createFocusController({ scene, camera, controls, archiveGroup, allPlanes, hero, bio, motionEnabled });
+  const interactionCopy = bindInteractionCopy(stage, controls, focus);
   const hover = createHoverController({
     camera, canvas, allPlanes,
-    isBlocked: () => focus.isFocused() || bioCard.isTweening() || stage.classList.contains("is-dragging"),
-    onHover: card => focus.showHoverSpecs(card)
+    isBlocked: () => focus.isFocused() || stage.classList.contains("is-dragging"),
+    onHover: card => {
+      interactionCopy.setHovering(card);
+      focus.showHoverSpecs(card);
+    }
   });
 
   const mouse = new THREE.Vector2();
@@ -99,7 +201,7 @@ function mountFloat(files) {
   }, listen);
   stage.addEventListener("pointerdown", event => {
     pointerStart = event.button === 0 && event.isPrimary && !event.target.closest("a")
-      ? { x: event.clientX, y: event.clientY, fromBio: bio.contains(event.target) }
+      ? { x: event.clientX, y: event.clientY }
       : null;
   }, { ...listen, capture: true });
   bio.addEventListener("pointerdown", event => {
@@ -111,42 +213,27 @@ function mountFloat(files) {
     pointerStart = null;
     if (event.defaultPrevented || event.target.closest("a") || !start ||
         Math.hypot(event.clientX - start.x, event.clientY - start.y) > 5) return;
-    if (start.fromBio) {
-      bio.focus({ preventScroll: true });
-      bioCard.toggleFocus();
-      return;
-    }
     canvas.focus({ preventScroll: true });
     hover.onPointerMove(event);
     const selected = hover.getIntersectedPlane();
     if (selected) {
       hover.clear();
-      bioCard.clearFocus();
       focus.focusCard(selected);
     }
     else if (focus.isFocused()) focus.unfocusCard();
   }, listen);
   hero.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-      if (focus.isFocused()) focus.unfocusCard();
-      else bioCard.resetFocus();
-    }
-    if (event.target === bio && (event.key === "Enter" || event.key === " ")) {
-      event.preventDefault();
-      bioCard.toggleFocus();
-    }
+    if (event.key === "Escape" && focus.isFocused()) focus.unfocusCard();
   }, listen);
   controls.addEventListener("start", () => stage.classList.add("is-dragging"));
   controls.addEventListener("end", () => stage.classList.remove("is-dragging"));
 
   const resize = new ResizeObserver(() => {
     resizeRenderer(camera, renderer, stage);
-    bioCard.layout();
     hover.clear();
     cards.relayout();
     focus.onResize();
     renderer.render(scene, camera);
-    bioCard.render();
   });
   resize.observe(stage);
   const theme = new MutationObserver(() => {
@@ -156,7 +243,7 @@ function mountFloat(files) {
   theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
   function animate() {
-    if (!focus.isFocused() && !bioCard.isTweening()) {
+    if (!focus.isFocused()) {
       camera.position.sub(appliedParallax);
       controls.update();
       targetParallax.set(mouse.x * 1.25, mouse.y * 0.8, 0);
@@ -165,9 +252,10 @@ function mountFloat(files) {
       if (motionEnabled) archiveGroup.rotation.y += 0.00012;
       hover.invalidatePointer();
       hover.updateHover();
-    } else if (focus.isFocused()) focus.updateFocusSpecsPosition();
+    } else {
+      focus.updateFocusSpecsPosition();
+    }
     renderer.render(scene, camera);
-    bioCard.render();
     frame = requestAnimationFrame(animate);
   }
 
@@ -198,11 +286,11 @@ function mountFloat(files) {
     gsap.globalTimeline.pause();
     if (event.persisted) return;
     lifetime.abort();
+    interactionCopy.dispose();
     visibility.disconnect();
     resize.disconnect();
     theme.disconnect();
     controls.dispose();
-    bioCard.dispose();
     cards.dispose();
     gsap.globalTimeline.clear();
     scene.traverse(object => {

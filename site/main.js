@@ -294,7 +294,110 @@ if (homeTrack) {
   });
 }
 
-/* ---- 6. The reveal is optional; no content waits for an intro loader. ---- */
+/* ---- 6. Home → sub-page header handoff (sessionStorage + GSAP settle). ---- */
+const HANDOFF_KEY = 'portfolio-nav-handoff';
+const HANDOFF_TTL_MS = 1500;
+
+function clearNavHandoff() {
+  try { sessionStorage.removeItem(HANDOFF_KEY); } catch { /* Private mode. */ }
+  root.classList.remove('nav-handoff');
+}
+
+function isPlainNavClick(event) {
+  return event.button === 0
+    && !event.metaKey
+    && !event.ctrlKey
+    && !event.shiftKey
+    && !event.altKey;
+}
+
+function isInternalPortfolioPage(anchor) {
+  if (!anchor || anchor.target === '_blank') return false;
+  const href = anchor.getAttribute('href');
+  if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return false;
+  try {
+    const url = new URL(anchor.href, location.href);
+    if (url.origin !== location.origin) return false;
+    const file = url.pathname.split('/').pop() || '';
+    if (!file || file === 'index.html') return false;
+    return /\.html?$/i.test(file) || /\/lab\//i.test(url.pathname);
+  } catch {
+    return false;
+  }
+}
+
+const homeStrip = document.querySelector('.home-strip');
+if (homeStrip) {
+  homeStrip.addEventListener('click', event => {
+    const anchor = event.target.closest('a[href]');
+    if (!anchor || !homeStrip.contains(anchor) || !isPlainNavClick(event) || !isInternalPortfolioPage(anchor)) return;
+    const source = document.querySelector('.home-strip-identity') || homeStrip;
+    const rect = source.getBoundingClientRect();
+    try {
+      sessionStorage.setItem(HANDOFF_KEY, JSON.stringify({
+        fromHome: true,
+        sourceRect: {
+          top: rect.top,
+          left: rect.left,
+          width: rect.width,
+          height: rect.height
+        },
+        timestamp: Date.now()
+      }));
+    } catch { /* Storage blocked — navigate without a handoff. */ }
+  });
+}
+
+const liveHeader = document.querySelector('body:not(.home-page) .site-header:not([hidden])');
+const liveHeaderInner = liveHeader?.querySelector('.header-inner');
+if (liveHeaderInner) {
+  let handoff = null;
+  try {
+    const raw = sessionStorage.getItem(HANDOFF_KEY);
+    if (raw) {
+      const data = JSON.parse(raw);
+      if (data?.fromHome && typeof data.timestamp === 'number' && Date.now() - data.timestamp <= HANDOFF_TTL_MS) {
+        handoff = data;
+      }
+    }
+  } catch { /* Ignore bad payloads. */ }
+  try { sessionStorage.removeItem(HANDOFF_KEY); } catch { /* Private mode. */ }
+
+  const canTween = handoff
+    && handoff.sourceRect
+    && window.gsap
+    && !reducedMotion
+    && !document.body.classList.contains('resume-screen');
+
+  if (!canTween) {
+    clearNavHandoff();
+  } else {
+    const from = handoff.sourceRect;
+    const to = liveHeaderInner.getBoundingClientRect();
+    const scale = Math.min(
+      1.02,
+      Math.max(0.88, Math.min(from.width / Math.max(to.width, 1), from.height / Math.max(to.height, 1)))
+    );
+    const fromX = (from.left + from.width / 2) - (to.left + to.width / 2);
+    const fromY = (from.top + from.height / 2) - (to.top + to.height / 2);
+    // Apply the start pose before dropping .nav-handoff so the header never flashes final.
+    gsap.set(liveHeaderInner, { x: fromX, y: fromY, scale, opacity: 0.75, transformOrigin: '50% 0%' });
+    root.classList.remove('nav-handoff');
+    gsap.to(liveHeaderInner, {
+      x: 0,
+      y: 0,
+      scale: 1,
+      opacity: 1,
+      duration: 0.42,
+      ease: 'power3.out',
+      onComplete() {
+        gsap.set(liveHeaderInner, { clearProps: 'transform,opacity' });
+      }
+    });
+  }
+}
+
+/* ---- 7. The reveal is optional; no content waits for an intro loader. ---- */
 if ('IntersectionObserver' in window && !reducedMotion) {
   root.classList.add('js-motion');
   const observer = new IntersectionObserver(entries => {

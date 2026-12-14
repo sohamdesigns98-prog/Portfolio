@@ -8,10 +8,11 @@
   <title>An identity for individuality — Soham Mundhe</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23222420'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-size='27' fill='white'%3Esm%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="../assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=nav-handoff">
   <!-- Apply a saved theme before the first paint; storage may be unavailable. -->
-  <script>try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-minimal-theme')||'light'}catch{}</script>
-  <script src="main.js" defer></script>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-minimal-theme')||'light';var _h=sessionStorage.getItem('portfolio-nav-handoff');if(_h){var _d=JSON.parse(_h);if(_d&&_d.fromHome&&Date.now()-_d.timestamp<1500&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('nav-handoff')}}catch{}</script>
+  <script src="../assets/gsap/gsap.min.js" defer></script>
+  <script src="main.js?v=nav-handoff" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -21,13 +22,10 @@
       <img src="../assets/about-04.jpeg" alt="Soham Mundhe" width="36" height="36">
       <span><strong>Soham Mundhe</strong><span class="identity-role">Design Engineer</span></span>
     </a>
-    <nav class="primary-nav" aria-label="Main navigation"><a href="work.html" aria-current="page">Work</a><a href="visual-exploration.html">Lab</a><a href="about.html">About</a></nav>
-    <div class="header-actions">
-      <a class="resume-link mono" href="resume.html">Résumé</a>
-      <button class="icon-button theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
-    </div>
+    <nav class="primary-nav" aria-label="Main navigation"><a href="work.html" aria-current="page">Work</a><a href="visual-exploration.html">Lab</a><a href="resume.html">Résumé</a></nav>
   </div>
 </header>
+<button class="icon-button theme-toggle theme-dock" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
 <main id="main-content" class="page-container">
 <header class="page-heading case-heading"><a class="back-link mono" href="work.html">← All work</a><p class="eyebrow">Brand identity / Kakkoii / 2022–2023</p><h1>An identity for individuality</h1><p class="page-subtitle">Celebrating every student’s own way of being.</p></header>
 <article class="case-study"><nav class="case-nav" aria-label="Case study sections">

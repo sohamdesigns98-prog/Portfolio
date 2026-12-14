@@ -1,5 +1,32 @@
 # Portfolio status
 
+## 2026-12-14 · Home → header GSAP handoff
+
+- Navigating from `index.html` into any sub-page now records a short-lived `sessionStorage` handoff (`portfolio-nav-handoff`: `fromHome`, `sourceRect` from `.home-strip-identity`, `timestamp`, ~1500ms TTL). Modifier-clicks, mailto, and home itself are skipped.
+- Non-home pages load vendored GSAP once (before `main.js`), boot a `nav-handoff` class before paint when the flag is fresh, then settle `.header-inner` into the pinned Profile / Work / Lab / Résumé header with a ~0.42s `power3.out` fromTo. The fixed `.theme-dock` is never tweened.
+- Direct visits, refreshes, stale flags, `prefers-reduced-motion: reduce`, and the résumé chrome screen skip the tween and render the final pinned header immediately. Storage is cleared on consume.
+- Modified: `site/main.js`, `site/style.css`, `site/index.html`, and all non-home `site/*.html` pages that share the unified header (Work, Lab, Experimentation, About, Résumé, four case studies).
+- Verified in Chromium over HTTP: Home → About and Home → Koolio settle cleanly; direct About/Work loads stay final-state with no jump; stale handoff ignored; theme dock toggles Light/Dark in the top-right; no leftover `nav-handoff` class or storage after settle. Open: physical mobile check and reduced-motion emulation in DevTools.
+
+## 2026-12-14 · Unified nav and fixed theme dock
+
+- Every non-home page in `site/` now shares the same top menu: profile / brand link to Home, plus `Work`, `Lab`, and `Résumé`. About was removed from that pill; theme controls were removed from inside the header.
+- A fixed `.theme-dock` Light/Dark toggle sits in the top-right corner on all pages, including `index.html` and the About Float canvas overlay. Theme still boots from `localStorage` via the early `data-theme` script to avoid a flash.
+- `index.html` keeps its hero and project strip layout. The strip’s ··· menu is now About, Résumé, and Reach out. About uses `site-header--overlay` so the shared nav sits above the 100vw × 100vh canvas without blocking orbit.
+- Verified Work, About, and Home in Chromium: matching dock position, shared nav labels, theme toggle present once per page, Work → Lab and Home dock links resolve. Remaining open: physical mobile check and reduced-motion emulation.
+
+## 2026-12-14 · About interact-hide bio and headline-only serif
+
+- `site/about.html` keeps the full-viewport Float board, minimal header (profile + Work + Lab), zero footer, and no experience list. The bio stays plain left-center type with no card chrome.
+- Instrument Serif italic is limited to the main headline (`Many interests. One designer.`). Eyebrow, greeting, paragraphs, and links use Geist Mono at the smaller size.
+- The bio starts visible and uses pointer pass-through (links stay clickable) so orbit/hover reach the canvas under the copy. It fades out on stage pointer-down, orbit/drag, wheel/keyboard zoom, card hover, or media focus, and returns when that gesture ends—no inactivity timer. `prefers-reduced-motion` keeps the copy readable. Media placement is biased further right of the opener.
+- Float still loads the 18 archive photos, 2 motion loops, and 9 About photographs. Rebuilt `public/float/scene.js` and updated `src/float/styles.css`.
+- Verified over HTTP in Chromium: headline serif vs mono on the rest, bio visible on load, hide on canvas pointer interaction (not only click-to-focus), media resolving, Work/Lab links intact. Node syntax check on `src/float/scene.js` passed. Browser reduced-motion emulation and physical device checks remain open.
+
+## 2026-12-14 · About idle bio and minimal header
+
+- Earlier pass restored the minimal header, borderless bio, About media in Float, and a 3-second idle reveal. That idle timer is superseded by the interact-hide behavior above.
+
 ## 2026-12-14 · About spatial board
 
 - `site/about.html` is a single locked viewport. The floating Home link is the only page navigation. The header, footer, experience list, and trailing About sections were removed to make room for the spatial board.

@@ -69,7 +69,7 @@ svg { width: 18px; height: 18px; flex: none; stroke: currentColor; stroke-width:
 
 /* ---------- A small, consistent header ---------- */
 .site-header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 95%, transparent); backdrop-filter: blur(14px); }
-.header-inner { max-width: calc(var(--content) + 2 * var(--gutter)); padding: 26px var(--gutter) 22px; margin: auto; display: flex; align-items: center; gap: 28px; border-bottom: 1px solid var(--line); transition: border-color .28s ease; }
+.header-inner { max-width: calc(var(--content) + 2 * var(--gutter)); padding: 26px var(--gutter) 22px; margin: auto; display: flex; align-items: center; gap: 28px; border-bottom: 1px solid var(--line); transition: border-color .28s ease; padding-right: calc(var(--gutter) + 48px); }
 .identity { display: flex; align-items: center; gap: 11px; margin-right: auto; }
 .identity img { width: 36px; height: 36px; object-fit: cover; border-radius: 8px; filter: grayscale(1); }
 .identity strong { display: block; font-size: 13px; font-weight: 550; line-height: 1.5; }
@@ -86,6 +86,30 @@ svg { width: 18px; height: 18px; flex: none; stroke: currentColor; stroke-width:
 .icon-button:hover, .icon-button[aria-pressed="true"] { background: var(--soft); color: var(--text); }
 .theme-toggle { border: 1px solid var(--line); }
 .theme-toggle svg { width: 16px; height: 16px; }
+/* Theme stays put in the corner on every page, outside the menu bar. */
+.theme-dock {
+  position: fixed;
+  top: max(22px, env(safe-area-inset-top));
+  right: max(clamp(16px, 3vw, 28px), env(safe-area-inset-right));
+  z-index: 50;
+  background: var(--surface);
+}
+/* Hide the header chrome until the home→page handoff tween starts; theme dock stays put. */
+.nav-handoff .site-header .header-inner { opacity: 0; }
+.site-header--overlay {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 30;
+  background: transparent;
+  backdrop-filter: none;
+  pointer-events: none;
+}
+.site-header--overlay .header-inner {
+  border-bottom-color: transparent;
+  pointer-events: none;
+}
+.site-header--overlay .identity,
+.site-header--overlay .primary-nav { pointer-events: auto; }
 
 /* ---------- Home ---------- */
 .page-container { width: min(100% - 2 * var(--gutter), var(--content)); margin: auto; min-height: 55vh; }
@@ -699,10 +723,11 @@ figcaption, .media-note { font: 10px/1.75 var(--mono); color: var(--muted); marg
 }
 @media (max-width: 680px) {
   html { scroll-padding-top: 140px; }
-  .header-inner { flex-wrap: wrap; gap: 14px; padding-top: 17px; padding-bottom: 14px; }
+  .header-inner { flex-wrap: wrap; gap: 14px; padding-top: 17px; padding-bottom: 14px; padding-right: calc(var(--gutter) + 44px); }
   .identity img { width: 32px; height: 32px; }
   .identity strong { font-size: 12px; }
   .identity-role { font-size: 9px; }
+  .theme-dock { top: max(16px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); }
   .header-actions { gap: 12px; }
   .resume-link { font-size: 10px; }
   .primary-nav { order: 3; width: 100%; justify-content: center; }

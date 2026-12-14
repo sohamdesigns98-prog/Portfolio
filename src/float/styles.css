@@ -20,21 +20,8 @@
 .float-stage { cursor: grab; }
 .float-stage canvas { display: block; width: 100%; height: 100%; }
 .float-stage.is-hovering { cursor: pointer; }
-.float-stage.is-dragging,
-.float-stage.is-dragging .float-bio { cursor: grabbing; }
+.float-stage.is-dragging { cursor: grabbing; }
 .about-float.is-focused .float-stage { cursor: default; }
-
-.float-home {
-  position: fixed;
-  top: max(16px, env(safe-area-inset-top));
-  left: max(16px, env(safe-area-inset-left));
-  z-index: 20;
-  padding: 8px 12px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface);
-}
-.float-home:hover { background: var(--soft); }
 
 .float-stage .vignette {
   position: absolute;
@@ -43,42 +30,76 @@
   pointer-events: none;
   background: radial-gradient(ellipse at center, transparent 64%, color-mix(in srgb, var(--soft), transparent 82%));
 }
-.float-css-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 
 .float-bio {
-  width: min(440px, calc(100vw - 44px));
-  padding: clamp(20px, 4vw, 32px);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: var(--surface);
-  box-shadow: 0 8px 40px rgb(22 24 21 / .11);
-  text-align: left;
-  cursor: pointer;
-  transition: opacity .4s ease, box-shadow .23s ease;
-}
-.about-float:not(.is-mounted) .float-bio {
   position: absolute;
+  z-index: 8;
   top: 50%;
-  left: max(18px, calc(26vw - 220px));
+  left: max(20px, calc(22vw - 180px));
   transform: translateY(-50%);
+  width: min(380px, calc(100vw - 48px));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+  opacity: 1;
+  /* Pass orbit/hover through the copy; only the links catch the pointer. */
+  pointer-events: none;
+  transition: opacity .35s ease;
 }
-.float-bio:hover,
-.float-bio:focus-within { box-shadow: 0 10px 48px rgb(22 24 21 / .17); }
-.about-float.is-focused .float-bio { opacity: .12; }
-.float-heading { margin-bottom: clamp(16px, 3vw, 24px); }
+.float-bio a { pointer-events: auto; }
+.about-page.is-interacting-copy .float-bio,
+.about-float.is-focused .float-bio {
+  opacity: 0;
+}
+.about-page.is-interacting-copy .float-bio a,
+.about-float.is-focused .float-bio a {
+  pointer-events: none;
+}
+.float-heading { margin-bottom: clamp(14px, 2.6vw, 22px); }
+.float-heading .eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: -.02em;
+}
 .float-heading h1 {
-  margin-top: 9px;
-  font-size: clamp(34px, 5vw, 54px);
-  line-height: 1;
-  font-weight: 460;
-  letter-spacing: -.065em;
+  margin-top: 8px;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(28px, 3.6vw, 40px);
+  line-height: 1.08;
+  letter-spacing: -.025em;
 }
-.float-bio .about-story h2 { margin-bottom: 7px; }
-.float-bio .about-story p { margin: 0 0 8px; font-size: 14px; line-height: 1.55; }
-.float-bio .about-links { gap: 16px; margin-top: 14px; }
-.float-portrait { display: flex; align-items: center; gap: 9px; margin-top: 16px; }
-.float-portrait img { width: 32px; height: 32px; object-fit: cover; border-radius: 50%; filter: grayscale(1); }
-.float-portrait figcaption { margin: 0; }
+.float-bio .about-story h2 {
+  margin-bottom: 8px;
+  font-family: var(--mono);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: -.02em;
+}
+.float-bio .about-story p {
+  margin: 0 0 8px;
+  max-width: 42ch;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.55;
+  letter-spacing: -.02em;
+  color: var(--text);
+}
+.float-bio .about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 12px;
+}
+.float-bio .about-links .text-link {
+  font-size: 10px;
+}
 
 .focus-specs-anchor {
   position: absolute;
@@ -102,6 +123,26 @@
   white-space: nowrap;
 }
 
+@media (max-width: 680px) {
+  .about-float-header {
+    width: calc(100% - 2 * var(--gutter));
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .float-bio {
+    top: auto;
+    bottom: max(24px, env(safe-area-inset-bottom));
+    left: var(--gutter);
+    right: var(--gutter);
+    width: auto;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .float-bio { transition: none; }
+  .about-page.is-interacting-copy .float-bio,
+  .about-float.is-focused .float-bio { opacity: 1; }
+  .about-page.is-interacting-copy .float-bio a,
+  .about-float.is-focused .float-bio a { pointer-events: auto; }
 }

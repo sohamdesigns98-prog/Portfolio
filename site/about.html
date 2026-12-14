@@ -8,20 +8,41 @@
   <title>Many interests, one designer — Soham Mundhe</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23222420'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-size='27' fill='white'%3Esm%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="../assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="../assets/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=nav-handoff">
   <!-- Apply a saved theme before the first paint; storage may be unavailable. -->
-  <script>try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-minimal-theme')||'light'}catch{}</script>
-  <link rel="stylesheet" href="../src/float/styles.css?v=spatial-board">
-  <script defer src="../public/float/scene.js?v=spatial-board"></script>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-minimal-theme')||'light';var _h=sessionStorage.getItem('portfolio-nav-handoff');if(_h){var _d=JSON.parse(_h);if(_d&&_d.fromHome&&Date.now()-_d.timestamp<1500&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('nav-handoff')}}catch{}</script>
+  <link rel="stylesheet" href="../src/float/styles.css?v=nav-handoff">
+  <script src="../assets/gsap/gsap.min.js" defer></script>
+  <script src="main.js?v=nav-handoff" defer></script>
+  <script defer src="../public/float/scene.js?v=about-pass"></script>
 </head>
 <body class="about-page">
-<a class="float-home mono" href="index.html">← Home</a>
-<main class="about-float" aria-labelledby="about-float-title" data-float>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header site-header--overlay">
+  <div class="header-inner">
+    <a class="identity" href="index.html" aria-label="Soham Mundhe, home">
+      <img src="../assets/about-04.jpeg" alt="Soham Mundhe" width="36" height="36">
+      <span><strong>Soham Mundhe</strong><span class="identity-role">Design Engineer</span></span>
+    </a>
+    <nav class="primary-nav" aria-label="Main navigation"><a href="work.html">Work</a><a href="visual-exploration.html">Lab</a><a href="resume.html">Résumé</a></nav>
+  </div>
+</header>
+<button class="icon-button theme-toggle theme-dock" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+<main id="main-content" class="about-float" aria-labelledby="about-float-title" data-float>
   <div class="float-stage"><div class="vignette" aria-hidden="true"></div></div>
-  <article class="float-bio" aria-labelledby="about-float-title" aria-description="Press Enter to focus this card or Escape to return to the previous view." tabindex="0">
+  <article class="float-bio" aria-labelledby="about-float-title">
     <div class="float-heading"><p class="eyebrow">A little about me</p><h1 id="about-float-title">Many interests.<br><span class="text-muted">One designer.</span></h1></div>
-    <div class="about-story"><h2 id="about-story-title">Hi, I’m Soham.</h2><p>I’ve always felt like a person with many hearts. One isn’t quite enough for everything I want to do, make and take inspiration from.</p><p>With a background in filmmaking and art direction, I bring storytelling into design. My work moves between digital products and visual identities, with an eye for the details that make an experience feel considered.</p><p>Currently studying Interaction Design at UTS Sydney, driven by craft and impact.</p><div class="about-links"><a class="text-link mono" href="resume.html">Read my résumé <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a class="text-link mono" href="mailto:sendtosoham@gmail.com">Say hello <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></div>
-    <figure class="float-portrait"><img src="../assets/about-04.jpeg" alt="Black and white portrait of Soham Mundhe" width="48" height="48"><figcaption class="mono">Soham Mundhe / Sydney, AU</figcaption></figure>
+    <div class="about-story">
+      <h2 id="about-story-title">Hi, I’m Soham.</h2>
+      <p>I’ve always felt like a person with many hearts. One isn’t quite enough for everything I want to do, make and take inspiration from.</p>
+      <p>With a background in filmmaking and art direction, I bring storytelling into design. My work moves between digital products and visual identities, with an eye for the details that make an experience feel considered.</p>
+      <p>Currently studying Interaction Design at UTS Sydney, driven by craft and impact.</p>
+      <div class="about-links">
+        <a class="text-link mono" href="resume.html">Read my résumé <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+        <a class="text-link mono" href="mailto:sendtosoham@gmail.com">Say hello <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </div>
+    </div>
   </article>
   <div class="focus-specs-anchor" id="focusSpecsAnchor" aria-hidden="true">
     <div class="focus-specs" id="focusSpecs"></div>
