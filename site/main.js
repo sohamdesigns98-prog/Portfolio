@@ -130,7 +130,7 @@ if (viewer && typeof viewer.showModal === 'function') {
   viewer.addEventListener('close', () => content.replaceChildren());
 }
 
-/* ---- 5. On the résumé, chrome stays out of the way until the mouse moves. ---- */
+/* ---- 5. The résumé footer recedes when idle. ---- */
 const resumeScreen = document.querySelector('.resume-screen');
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 if (resumeScreen) {
@@ -139,10 +139,9 @@ if (resumeScreen) {
   } else {
     let hideTimer = 0;
     let overChrome = false;
-    const header = resumeScreen.querySelector('.site-header');
     const footer = resumeScreen.querySelector('.site-footer');
     const hideChrome = () => {
-      if (overChrome || header?.matches(':focus-within') || footer?.matches(':focus-within')) return;
+      if (overChrome || footer.matches(':focus-within')) return;
       resumeScreen.classList.remove('is-chrome');
     };
     const showChrome = () => {
@@ -151,9 +150,14 @@ if (resumeScreen) {
       hideTimer = setTimeout(hideChrome, 3000);
     };
     document.addEventListener('mousemove', showChrome);
-    [header, footer].forEach(region => {
-      region?.addEventListener('pointerenter', () => { overChrome = true; clearTimeout(hideTimer); resumeScreen.classList.add('is-chrome'); });
-      region?.addEventListener('pointerleave', () => { overChrome = false; showChrome(); });
+    footer.addEventListener('pointerenter', () => {
+      overChrome = true;
+      clearTimeout(hideTimer);
+      resumeScreen.classList.add('is-chrome');
+    });
+    footer.addEventListener('pointerleave', () => {
+      overChrome = false;
+      showChrome();
     });
     resumeScreen.addEventListener('focusin', () => resumeScreen.classList.add('is-chrome'));
   }
@@ -251,150 +255,185 @@ if (homeTrack) {
     event.preventDefault();
     wasDragged = false;
   }, { capture: true });
+}
 
-  homeTrack.querySelectorAll('video[data-preview-src]').forEach(video => {
-    const card = video.closest('a');
-    let previewTimer;
-    const stopPreview = () => {
-      clearTimeout(previewTimer);
-      video.pause();
-      card.classList.remove('is-previewing');
-    };
+document.querySelectorAll('video[data-preview-src]').forEach(video => {
+  const card = video.closest('a');
+  let previewTimer;
+  const stopPreview = () => {
+    clearTimeout(previewTimer);
+    video.pause();
+    card.classList.remove('is-previewing');
+  };
 
-    card.addEventListener('pointerenter', event => {
-      if (event.pointerType !== 'mouse' || event.buttons || motionPreference.matches || document.hidden) return;
-      previewTimer = setTimeout(() => {
-        if (!video.hasAttribute('src')) video.src = video.dataset.previewSrc;
-        video.muted = true;
-        video.play().catch(() => { /* Keep the thumbnail visible when playback is unavailable. */ });
-      }, 150);
-    });
-    card.addEventListener('pointerleave', stopPreview);
-    card.addEventListener('pointerdown', stopPreview);
-    video.addEventListener('playing', () => {
-      if (!video.paused) card.classList.add('is-previewing');
-    });
-    video.addEventListener('error', stopPreview);
-    motionPreference.addEventListener('change', stopPreview);
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) stopPreview();
-    });
-    window.addEventListener('pagehide', stopPreview);
+  card.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'mouse' || event.buttons || motionPreference.matches || document.hidden) return;
+    previewTimer = setTimeout(() => {
+      if (!video.hasAttribute('src')) video.src = video.dataset.previewSrc;
+      video.muted = true;
+      video.play().catch(() => { /* Keep the thumbnail visible when playback is unavailable. */ });
+    }, 150);
   });
+  card.addEventListener('pointerleave', stopPreview);
+  card.addEventListener('pointerdown', stopPreview);
+  video.addEventListener('playing', () => {
+    if (!video.paused) card.classList.add('is-previewing');
+  });
+  video.addEventListener('error', stopPreview);
+  motionPreference.addEventListener('change', stopPreview);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopPreview();
+  });
+  window.addEventListener('pagehide', stopPreview);
+});
 
-  const portfolioMenu = document.querySelector('.home-strip-menu');
-  const portfolioSummary = portfolioMenu.querySelector('summary');
+const profile = document.querySelector('.home-strip-profile');
+if (profile) {
+  const pill = profile.closest('.home-strip-identity');
+  const links = document.getElementById(profile.getAttribute('aria-controls'));
+  let hoverTimer;
+
+  function showProfileLinks(open) {
+    clearTimeout(hoverTimer);
+    links.hidden = !open;
+    profile.setAttribute('aria-expanded', String(open));
+  }
+
+  pill.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'mouse') return;
+    clearTimeout(hoverTimer);
+    hoverTimer = setTimeout(() => showProfileLinks(true), 90);
+  });
+  pill.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'mouse') return;
+    clearTimeout(hoverTimer);
+    if (!pill.matches(':focus-within')) hoverTimer = setTimeout(() => showProfileLinks(false), 200);
+  });
+  pill.addEventListener('focusin', event => {
+    if (event.target.matches(':focus-visible')) showProfileLinks(true);
+  });
+  pill.addEventListener('focusout', event => {
+    if (!pill.contains(event.relatedTarget) && !pill.matches(':hover')) showProfileLinks(false);
+  });
+  profile.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowDown') return;
+    event.preventDefault();
+    showProfileLinks(true);
+    links.querySelector('a').focus();
+  });
   document.addEventListener('click', event => {
-    if (portfolioMenu.open && !portfolioMenu.contains(event.target)) portfolioMenu.open = false;
+    if (!pill.contains(event.target)) showProfileLinks(false);
   });
   document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || !portfolioMenu.open) return;
-    portfolioMenu.open = false;
-    portfolioSummary.focus();
+    if (event.key !== 'Escape' || links.hidden) return;
+    if (links.contains(document.activeElement)) profile.focus();
+    showProfileLinks(false);
   });
 }
 
-/* ---- 6. Home → sub-page header handoff (sessionStorage + GSAP settle). ---- */
-const HANDOFF_KEY = 'portfolio-nav-handoff';
-const HANDOFF_TTL_MS = 1500;
+/* ---- 6. Dock the same visual pill between Home and the section header. ---- */
+const menu = document.querySelector('.site-header:not([hidden]) .primary-nav');
+const activeMenuLink = menu?.querySelector('[aria-current="page"]');
+const visiblePill = profile ?? menu;
+const pillHandoffKey = 'portfolio-pill-docking';
 
-function clearNavHandoff() {
-  try { sessionStorage.removeItem(HANDOFF_KEY); } catch { /* Private mode. */ }
-  root.classList.remove('nav-handoff');
-}
+if (visiblePill) {
+  const route = location.pathname;
+  const directory = route.slice(0, route.lastIndexOf('/') + 1);
+  const fromBrowserHistory = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+  let destination;
+  let dockAnimation;
 
-function isPlainNavClick(event) {
-  return event.button === 0
-    && !event.metaKey
-    && !event.ctrlKey
-    && !event.shiftKey
-    && !event.altKey;
-}
-
-function isInternalPortfolioPage(anchor) {
-  if (!anchor || anchor.target === '_blank') return false;
-  const href = anchor.getAttribute('href');
-  if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return false;
-  try {
-    const url = new URL(anchor.href, location.href);
-    if (url.origin !== location.origin) return false;
-    const file = url.pathname.split('/').pop() || '';
-    if (!file || file === 'index.html') return false;
-    return /\.html?$/i.test(file) || /\/lab\//i.test(url.pathname);
-  } catch {
-    return false;
-  }
-}
-
-const homeStrip = document.querySelector('.home-strip');
-if (homeStrip) {
-  homeStrip.addEventListener('click', event => {
-    const anchor = event.target.closest('a[href]');
-    if (!anchor || !homeStrip.contains(anchor) || !isPlainNavClick(event) || !isInternalPortfolioPage(anchor)) return;
-    const source = document.querySelector('.home-strip-identity') || homeStrip;
-    const rect = source.getBoundingClientRect();
+  function savePill() {
     try {
-      sessionStorage.setItem(HANDOFF_KEY, JSON.stringify({
-        fromHome: true,
-        sourceRect: {
-          top: rect.top,
-          left: rect.left,
-          width: rect.width,
-          height: rect.height
-        },
-        timestamp: Date.now()
+      if (motionPreference.matches) {
+        sessionStorage.removeItem(pillHandoffKey);
+        return;
+      }
+      const { left, top, width, height, bottom } = visiblePill.getBoundingClientRect();
+      if (!width || !height || bottom <= 0 || top >= innerHeight) return;
+      sessionStorage.setItem(pillHandoffKey, JSON.stringify({
+        route, destination, directory, time: Date.now(),
+        home: Boolean(profile),
+        active: activeMenuLink?.getAttribute('href'),
+        rect: { left, top, width, height }
       }));
-    } catch { /* Storage blocked — navigate without a handoff. */ }
-  });
-}
+    } catch { /* Navigation works without storage. */ }
+  }
 
-const liveHeader = document.querySelector('body:not(.home-page) .site-header:not([hidden])');
-const liveHeaderInner = liveHeader?.querySelector('.header-inner');
-if (liveHeaderInner) {
-  let handoff = null;
-  try {
-    const raw = sessionStorage.getItem(HANDOFF_KEY);
-    if (raw) {
-      const data = JSON.parse(raw);
-      if (data?.fromHome && typeof data.timestamp === 'number' && Date.now() - data.timestamp <= HANDOFF_TTL_MS) {
-        handoff = data;
+  function slideActiveTab(fromLink, docking) {
+    if (!activeMenuLink || fromLink === activeMenuLink) return;
+    const to = activeMenuLink.getBoundingClientRect();
+    const from = fromLink?.getBoundingClientRect();
+    const offset = from ? from.left + from.width / 2 - to.left - to.width / 2 : 0;
+    activeMenuLink.style.setProperty('--route-offset', `${offset}px`);
+    activeMenuLink.style.setProperty('--route-scale', from ? from.width / to.width : .6);
+    activeMenuLink.style.setProperty('--route-delay', docking ? '130ms' : '0ms');
+    activeMenuLink.classList.remove('is-moving');
+    // Resolve the reset so a history restoration can replay the active tab motion.
+    activeMenuLink.getBoundingClientRect();
+    activeMenuLink.classList.add('is-moving');
+  }
+
+  function restorePill(historyVisit) {
+    let handoff;
+    try {
+      handoff = JSON.parse(sessionStorage.getItem(pillHandoffKey));
+      sessionStorage.removeItem(pillHandoffKey);
+    } catch { /* Ignore unavailable storage or invalid data. */ }
+
+    const age = Date.now() - handoff?.time;
+    if (motionPreference.matches || handoff?.directory !== directory || handoff.route === route ||
+        (!historyVisit && handoff.destination !== route) || age < 0 || age > 4000) return;
+
+    const docking = Boolean(profile) !== handoff.home;
+    if (docking) {
+      dockAnimation?.cancel();
+      const to = visiblePill.getBoundingClientRect();
+      const from = handoff.rect;
+      if (to.width && to.height && from?.width && from.height) {
+        // Convert viewport coordinates to local pixels, accounting for Home's scroll scale.
+        const scaleX = to.width / visiblePill.offsetWidth;
+        const scaleY = to.height / visiblePill.offsetHeight;
+        const x = (from.left - to.left) / scaleX;
+        const y = (from.top - to.top) / scaleY;
+        dockAnimation = visiblePill.animate([
+          { transform: `translate(${x}px, ${y}px) scale(${from.width / to.width}, ${from.height / to.height})` },
+          { transform: 'none' }
+        ], { duration: 540, easing: 'cubic-bezier(.2,.78,.24,1)' });
       }
     }
-  } catch { /* Ignore bad payloads. */ }
-  try { sessionStorage.removeItem(HANDOFF_KEY); } catch { /* Private mode. */ }
 
-  const canTween = handoff
-    && handoff.sourceRect
-    && window.gsap
-    && !reducedMotion
-    && !document.body.classList.contains('resume-screen');
-
-  if (!canTween) {
-    clearNavHandoff();
-  } else {
-    const from = handoff.sourceRect;
-    const to = liveHeaderInner.getBoundingClientRect();
-    const scale = Math.min(
-      1.02,
-      Math.max(0.88, Math.min(from.width / Math.max(to.width, 1), from.height / Math.max(to.height, 1)))
-    );
-    const fromX = (from.left + from.width / 2) - (to.left + to.width / 2);
-    const fromY = (from.top + from.height / 2) - (to.top + to.height / 2);
-    // Apply the start pose before dropping .nav-handoff so the header never flashes final.
-    gsap.set(liveHeaderInner, { x: fromX, y: fromY, scale, opacity: 0.75, transformOrigin: '50% 0%' });
-    root.classList.remove('nav-handoff');
-    gsap.to(liveHeaderInner, {
-      x: 0,
-      y: 0,
-      scale: 1,
-      opacity: 1,
-      duration: 0.42,
-      ease: 'power3.out',
-      onComplete() {
-        gsap.set(liveHeaderInner, { clearProps: 'transform,opacity' });
-      }
-    });
+    const fromLink = [...(menu?.querySelectorAll('a') ?? [])]
+      .find(link => link.getAttribute('href') === handoff.active);
+    if (fromLink || (docking && menu)) slideActiveTab(fromLink, docking);
   }
+
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const anchor = event.target.closest('a[href]');
+    if (!anchor || anchor.hasAttribute('download') || (anchor.target && anchor.target !== '_self')) return;
+    const url = new URL(anchor.href);
+    if (url.origin !== location.origin || url.pathname === route || !url.pathname.startsWith(directory) ||
+        !/^[^/]+\.html$/.test(url.pathname.slice(directory.length))) return;
+
+    destination = url.pathname;
+    savePill();
+  });
+  window.addEventListener('pagehide', () => {
+    savePill();
+    destination = undefined;
+    dockAnimation?.cancel();
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted || fromBrowserHistory) restorePill(true);
+  });
+  motionPreference.addEventListener('change', event => {
+    if (event.matches) dockAnimation?.cancel();
+  });
+  activeMenuLink?.addEventListener('animationend', () => activeMenuLink.classList.remove('is-moving'));
+  if (!fromBrowserHistory) restorePill(false);
 }
 
 /* ---- 7. The reveal is optional; no content waits for an intro loader. ---- */

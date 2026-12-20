@@ -8,11 +8,11 @@
   <title>Lab — Soham Mundhe</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23222420'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-size='27' fill='white'%3Esm%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="../assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=nav-handoff">
+  <link rel="stylesheet" href="style.css?v=pill-docking">
   <!-- Apply a saved theme before the first paint; storage may be unavailable. -->
-  <script>try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-minimal-theme')||'light';var _h=sessionStorage.getItem('portfolio-nav-handoff');if(_h){var _d=JSON.parse(_h);if(_d&&_d.fromHome&&Date.now()-_d.timestamp<1500&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('nav-handoff')}}catch{}</script>
-  <script src="../assets/gsap/gsap.min.js" defer></script>
-  <script src="main.js?v=nav-handoff" defer></script>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-minimal-theme')||'light'}catch{}</script>
+  <script src="main.js?v=pill-docking" defer></script>
+  <script type="module" src="lab-overlay.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -22,102 +22,102 @@
       <img src="../assets/about-04.jpeg" alt="Soham Mundhe" width="36" height="36">
       <span><strong>Soham Mundhe</strong><span class="identity-role">Design Engineer</span></span>
     </a>
-    <nav class="primary-nav" aria-label="Main navigation"><a href="work.html">Work</a><a href="visual-exploration.html" aria-current="page">Lab</a><a href="resume.html">Résumé</a></nav>
+    <nav class="primary-nav" aria-label="Main navigation"><a href="work.html">Work</a><a href="visual-exploration.html" aria-current="page">Lab</a><a href="about.html">About</a><a href="resume.html">Résumé</a></nav>
   </div>
 </header>
 <button class="icon-button theme-toggle theme-dock" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
 <main id="main-content" class="page-container art-collection" aria-label="Art direction">
   <div id="lab" class="collection-content">
     <div id="art-direction" class="editorial-grid">
-      <figure class="artwork-card reveal">
+      <figure class="artwork-card reveal" data-artwork="visual-exploration-01">
         <img src="../assets/visual-exploration-01.png" alt="Illustrated travel poster with a figure on a rocky peak" width="1080" height="1350" fetchpriority="high">
       </figure>
-      <figure class="artwork-card reveal">
+      <figure class="artwork-card reveal" data-artwork="visual-exploration-02">
         <video aria-label="Motion design exploration" src="../assets/visual-exploration-02.mp4" controls muted loop playsinline width="1920" height="1080" preload="metadata"></video>
       </figure>
-      <figure class="artwork-card reveal">
+      <figure class="artwork-card reveal" data-artwork="visual-exploration-03">
         <img src="../assets/visual-exploration-03.png" alt="White illustrated takeaway carton on a yellow background" width="5000" height="4000" loading="lazy">
       </figure>
-      <figure class="artwork-card reveal">
+      <figure class="artwork-card reveal" data-artwork="visual-exploration-04">
         <img src="../assets/visual-exploration-04.jpg" alt="Colourful packaging and print arranged on a blue tiled surface" width="2743" height="2065" loading="lazy">
       </figure>
-      <figure class="artwork-card reveal">
+      <figure class="artwork-card reveal" data-artwork="visual-exploration-05">
         <img src="../assets/visual-exploration-05.png" alt="Black and white editorial spread with architectural photography" width="3750" height="2500" loading="lazy">
       </figure>
-      <figure class="artwork-card reveal">
+      <figure class="artwork-card reveal" data-artwork="visual-exploration-06">
         <img src="../assets/visual-exploration-06.jpg" alt="Kanika Patawari music artwork with dark flowing lines" width="8001" height="4501" loading="lazy">
       </figure>
-      <figure class="artwork-card reveal">
+      <figure class="artwork-card reveal" data-artwork="visual-exploration-07">
         <img src="../assets/visual-exploration-07.jpg" alt="Japan travel poster featuring pink cherry blossoms" width="2479" height="3501" loading="lazy">
       </figure>
-      <figure class="artwork-card reveal">
-        <img src="../assets/visual-exploration-08.jpg" alt="Cinematic scene of a woman in a warmly lit restaurant" width="9504" height="6336" loading="lazy">
+      <figure class="artwork-card reveal" data-artwork="visual-exploration-08">
+        <img src="../site/assets/framerusercontent.com/images/4cpqt3xtnSL9s7an4aq2zpdEc.18ncb3m.jpg" alt="Cinematic scene of a woman in a warmly lit restaurant" width="9504" height="6336" loading="lazy">
       </figure>
-      <figure class="artwork-card reveal">
+      <figure class="artwork-card reveal" data-artwork="visual-exploration-09">
         <img src="../assets/visual-exploration-09.jpg" alt="Brightly coloured cocktail packaging on a blue background" width="3384" height="2544" loading="lazy">
       </figure>
-      <figure class="artwork-card reveal">
+      <figure class="artwork-card reveal" data-artwork="visual-exploration-10">
         <img src="../assets/visual-exploration-10.jpg" alt="Cocktail product photograph with a person pouring a drink" width="2569" height="2591" loading="lazy">
       </figure>
-      <figure class="artwork-card reveal">
+      <figure class="artwork-card reveal" data-artwork="visual-exploration-11">
         <video aria-label="Animated visual design study" src="../assets/visual-exploration-11.mp4" controls muted loop playsinline width="1920" height="1080" preload="metadata"></video>
       </figure>
-      <figure class="artwork-card reveal">
+      <figure class="artwork-card reveal" data-artwork="visual-exploration-12">
         <img src="../assets/visual-exploration-12.jpg" alt="Japan travel poster featuring Tokyo Tower" width="2479" height="3501" loading="lazy">
       </figure>
-      <figure class="artwork-card reveal">
+      <figure class="artwork-card reveal" data-artwork="visual-exploration-13">
         <img src="../assets/visual-exploration-13.png" alt="Travel poster with figures beside a tall ladder" width="1080" height="1350" loading="lazy">
       </figure>
-      <figure class="artwork-card reveal">
+      <figure class="artwork-card reveal" data-artwork="visual-exploration-14">
         <img src="../assets/visual-exploration-14.png" alt="Black and white book spread with landscape photography" width="3750" height="2500" loading="lazy">
       </figure>
-      <figure class="artwork-card reveal">
+      <figure class="artwork-card reveal" data-artwork="visual-exploration-15">
         <img src="../assets/visual-exploration-15.jpg" alt="Kanika Patawari music artwork against a cloudy sky" width="8000" height="4500" loading="lazy">
       </figure>
-      <figure class="artwork-card reveal">
+      <figure class="artwork-card reveal" data-artwork="visual-exploration-16">
         <img src="../assets/visual-exploration-16.jpg" alt="Portrait of a woman inside an ornate warmly lit venue" width="6336" height="9504" loading="lazy">
       </figure>
-      <figure class="artwork-card reveal">
+      <figure class="artwork-card reveal" data-artwork="visual-exploration-17">
         <img src="../assets/visual-exploration-17.png" alt="Open editorial spread combining sculpture photography and text" width="3750" height="2500" loading="lazy">
       </figure>
-      <figure class="artwork-card reveal">
+      <figure class="artwork-card reveal" data-artwork="visual-exploration-18">
         <img src="../assets/visual-exploration-18.jpg" alt="Woman standing beneath an ornate chandelier" width="6336" height="9504" loading="lazy">
       </figure>
-      <figure class="artwork-card reveal">
+      <figure class="artwork-card reveal" data-artwork="visual-exploration-19">
         <img src="../assets/visual-exploration-19.png" alt="Illustrated publication cover on a yellow background" width="2500" height="1800" loading="lazy">
       </figure>
-      <figure class="artwork-card reveal">
+      <figure class="artwork-card reveal" data-artwork="visual-exploration-20">
         <img src="../assets/visual-exploration-20.jpg" alt="Cocktail mixer bottles arranged with fresh ingredients" width="2566" height="2665" loading="lazy">
       </figure>
-      <figure class="artwork-card reveal">
+      <figure class="artwork-card reveal" data-artwork="visual-exploration-21">
         <img src="../assets/visual-exploration-21.png" alt="Green cocktail mixer packaging on an orange backdrop" width="970" height="600" loading="lazy">
       </figure>
-      <figure class="artwork-card reveal">
+      <figure class="artwork-card reveal" data-artwork="visual-exploration-22">
         <img src="../assets/visual-exploration-22.png" alt="Illustrated yellow takeaway carton with chopsticks" width="4000" height="3000" loading="lazy">
       </figure>
-      <figure class="artwork-card reveal">
+      <figure class="artwork-card reveal" data-artwork="visual-exploration-23">
         <img src="../assets/visual-exploration-23.jpg" alt="Cocktail glasses and mixers photographed from above" width="2636" height="2713" loading="lazy">
       </figure>
-      <figure class="artwork-card reveal">
+      <figure class="artwork-card reveal" data-artwork="visual-exploration-24">
         <img src="../assets/visual-exploration-24.png" alt="Open publication with red typography on a coral background" width="3000" height="2250" loading="lazy">
       </figure>
-      <figure class="artwork-card reveal">
+      <figure class="artwork-card reveal" data-artwork="visual-exploration-25">
         <img src="../assets/visual-exploration-25.png" alt="Red poster with a white line drawing of dumplings" width="4501" height="4501" loading="lazy">
       </figure>
-      <figure class="artwork-card reveal">
+      <figure class="artwork-card reveal" data-artwork="visual-exploration-26">
         <img src="../assets/visual-exploration-26.png" alt="Red poster with a white line drawing of a prawn" width="4500" height="4501" loading="lazy">
       </figure>
-      <figure class="artwork-card reveal">
+      <figure class="artwork-card reveal" data-artwork="visual-exploration-27">
         <img src="../assets/visual-exploration-27.png" alt="Travel poster with a colourful building and camel" width="1080" height="1080" loading="lazy">
       </figure>
-      <figure class="artwork-card reveal">
+      <figure class="artwork-card reveal" data-artwork="visual-exploration-28">
         <img src="../assets/visual-exploration-28.png" alt="Open yellow takeaway carton with illustrated branding" width="4000" height="3000" loading="lazy">
       </figure>
-      <figure class="artwork-card reveal">
+      <figure class="artwork-card reveal" data-artwork="social-feed">
         <img src="../assets/imported/home-image.jpg" alt="Desktop social feed interface with a central timeline and side navigation on a blue background" width="2377" height="1677" loading="lazy">
         <figcaption>Social feed interface exploration.</figcaption>
       </figure>
-      <figure class="artwork-card reveal">
+      <figure class="artwork-card reveal" data-artwork="fintech-landing">
         <img src="../assets/imported/home-image-5.png" alt="Dark fintech landing page with a bright green background and a central call to action" width="2452" height="1308" loading="lazy">
         <figcaption>Fintech landing page exploration.</figcaption>
       </figure>
@@ -125,11 +125,19 @@
   </div>
 </main>
 <footer class="site-footer">
-  <div class="footer-top"><div><p class="eyebrow">Have something in mind?</p><a class="contact-link" href="mailto:sendtosoham@gmail.com">Let’s talk. <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
-    <div class="social-links mono"><a href="mailto:sendtosoham@gmail.com">Email <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a href="https://www.linkedin.com/in/soham-mundhe/" target="_blank" rel="noopener noreferrer">LinkedIn <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a href="https://www.instagram.com/nocontextsoham/" target="_blank" rel="noopener noreferrer">Instagram <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></div>
-  <div class="footer-bottom mono"><span>© <span data-year>2026</span> Soham Mundhe</span><a href="../site-framer/index.html">Previous version <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
+  <div class="footer-top"><div><p class="eyebrow">Have something in mind?</p><a class="contact-link cta cta--primary" href="mailto:sendtosoham@gmail.com">Let’s talk. <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
+    <div class="social-links mono"><a class="cta" href="mailto:sendtosoham@gmail.com">Email <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a class="cta" href="https://www.linkedin.com/in/soham-mundhe/" target="_blank" rel="noopener noreferrer">LinkedIn <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a class="cta" href="https://www.instagram.com/nocontextsoham/" target="_blank" rel="noopener noreferrer">Instagram <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></div>
+  <div class="footer-bottom mono"><span>© <span data-year>2026</span> Soham Mundhe</span><a class="cta" href="../site-framer/index.html">Previous version <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
 </footer>
-<!-- Images open in a native, keyboard-accessible dialog. No external library. -->
-<dialog class="image-dialog" aria-label="Expanded project image"><button class="viewer-close icon-button" type="button" aria-label="Close expanded image">×</button><div class="viewer-content"></div></dialog>
+<dialog class="case-overlay art-preview" aria-label="Artwork preview">
+  <div class="case-overlay-sheet">
+    <div class="case-overlay-bar">
+      <button class="case-overlay-close" type="button" aria-label="Close artwork preview" autofocus>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="case-overlay-media"></div>
+  </div>
+</dialog>
 </body>
 </html>

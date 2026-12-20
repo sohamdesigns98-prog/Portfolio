@@ -1,5 +1,154 @@
 # Portfolio status
 
+## 2026-12-20 · Vercel pre-deployment audit
+
+- Added `site/vercel.json` and `site/build-static.mjs` to publish a static `site/dist` from Vercel’s `site` project root. Added a themed 404 and repointed five missing gallery images to byte-identical archived copies. The archive and shared media ship at their required paths. Source MOV files and the unused Float bundles stay outside the deployment output.
+- Expanded `.gitignore` and removed both tracked Finder metadata files from Git tracking. Pattern checks across 1,299 working-tree paths and 1,236 reachable Git blobs found no credential matches or private configuration filenames. The HTML, CSS, and script scan found no absolute local filesystem paths.
+- Audited 3,256 local HTML, CSS, and JS references for exact path casing. Verified 24 HTTP 200 responses, MP4 HTTP 206 range playback support, and a branded nested HTTP 404 in a local deployment-shaped preview. All portfolio video tags declare muted inline looping. The output contains 1,210 files totalling approximately 330 MB. Its largest file is 20.7 MB, and the repository scan found no media larger than 50 MB.
+- All 26 standalone Lab files are byte-identical in the deployment output. The four demo pages have titles and lack explicit descriptions and favicons. Still Here’s optional Apple Wallet action requires a separate backend at `POST /api/wallet-pass`. Vercel project and DNS setup remain manual. See `site/README.md`. Lint and Git diff checks passed. The audit is available for review.
+
+## 2026-12-15 · Homepage URL repair
+
+- Fixed the unstyled homepage at the slashless `/site` URL. The root entry in `index.html` opens `/site/` over HTTP and uses the explicit HTML file for direct file previews. `site/index.html` canonicalizes the slashless route while preserving its query and anchor, and its stylesheet and script paths also resolve during local speculative loading.
+- Verified `/`, `/site`, `/site/index.html`, and `/site` with a query and anchor in an isolated Chromium preview at 1440 px and 390 px. The tree, heading, theme toggle, and all eight thumbnails rendered, with no horizontal overflow, page exceptions, or failed HTTP requests. The Procedural Growth Organism hover clip advanced frames, then paused and restored the still on mouse leave. Lint and `git diff --check` passed. Standalone Lab files were untouched.
+
+## 2026-12-15 · Koolio and Kiwi covers and Procedural Growth Organism
+
+- The supplied `Koolio_casestudy Display.png` and `Kiwi_casestudy Display.png` now open their case studies and appear on Home, Work, and the Work preview sheets. About also uses the Koolio cover. Encoded URLs handle the spaces, thumbnails preserve the full 16:9 artwork, and the original interface screenshots remain in the case studies.
+- Renamed the former Veil Colony listing, card, and preview action to Procedural Growth Organism. New Work preview links use `#project/procedural-growth-organism`; the old share hash still opens the same preview. The standalone demo path and every file under `site/lab/` remain intact.
+- Created `assets/procedural-growth-organism-preview.mp4` from the supplied MOV. The 960 × 540 H.264 clip loads on mouse hover on Home and Work, plays muted and inline, loops, and returns to the still thumbnail on leave, error, or reduced motion.
+- Updated `site/index.html`, `site/work.html`, `site/about.html`, both case study pages, `site/style.css`, `site/main.js`, `site/work-overlay.js`, and the Work preview registry and affected records. Build, lint, hover logic, video decoding, `git diff --check`, and the Lab Git comparison passed. All 50 unique local asset requests checked on the five affected pages returned HTTP 200. The desktop browser helper could not start, so visual hover playback and the browser console remain unverified.
+
+## 2026-12-14 · Compact About chapter layout
+
+- Tightened the chapter layout in `site/about-story.css` and simplified the chapter markup in `site/about.html`. Desktop uses a compact side-by-side composition with square media, smaller Instrument Serif titles, and 12 px Geist Mono copy and captions. Mobile stacks a smaller image and its copy. The opening greeting and larger serif numerals retain their hierarchy.
+- The complete chapter, including its photo or video, rotates around the numbered dial’s center under the same fractional scroll progress. The outgoing chapter fades to zero at the handoff and is hidden when the next chapter takes over, so the two chapters never appear together. Reduced motion switches chapters immediately. The shared header and theme toggle remain in place. Individual Lab project files were untouched.
+- Compared proportions against the attached screenshot because the live reference could not be opened. Verified all five chapters in Chromium at 1440 × 900 and 390 × 844 via `npx serve` from the repository root. At those widths media measured 166 × 166 and 158 × 119, respectively. Confirmed shared rotation in transit, one visible chapter at each stop, reverse navigation, no overflow, and zero console errors. Build, lint, About script syntax, reduced-motion checks, and `git diff --check` passed.
+
+## 2026-12-14 · About scroll rotation and typography
+
+- Refined `site/about.html`, `site/about-story.css`, and `site/about-story.js` so chapter headings and paragraphs arc together with the numbered wheel. They share damped fractional scroll progress, fade gently through the handoff, and settle with the active number on the guide. Mobile text stays within its own reading area during the transition. Reduced motion docks each chapter immediately.
+- Set “Hi, I'm Soham.” to the homepage’s Instrument Serif scale. Chapter numerals use larger Instrument Serif, and the narrative, captions, and controls use 13 px Geist Mono. Labeled chapter 05 “Design Engineering” while preserving its prose, media, and existing anchor. The shared header and theme toggle remain in place. Individual Lab files were untouched.
+- Previewed from the repository root with `npx serve`. Verified all five stops in Chromium at 1440 × 900 and 390 × 844, measured nonzero wheel and text rotation in transit and alignment at rest, checked that mobile copy fits when settled, and played the last chapter’s clip. The browser console was clear. Build, lint, About script syntax, reduced-motion behavior, local paths, and `git diff --check` passed. The live reference URL was unavailable during this pass.
+
+## 2026-12-14 · About curiosity story
+
+- Replaced the About entry point with the supplied introduction and five numbered chapters, from Photography through Interaction Design. The sticky story stage reveals one chapter at a time and rotates the left arc into a fixed horizontal guide. Wheel links, arrow keys, and previous/next controls all follow the same scroll position. Short screens and JavaScript-free visits show the complete story in normal document flow.
+- Updated `site/about.html` and added `site/about-story.css` and `site/about-story.js`. The story uses local Instrument Serif and Geist Mono, frames existing portfolio media, and lets readers play the final motion study on demand. The unified header, theme toggle, and résumé/contact links remain available. About no longer loads the Float engine. Its source, bundle, and media remain in the repository, and individual Lab files were untouched.
+- Used the supplied recording to review the wheel and axis because the live reference could not be opened. Previewed via `npx serve` from the repository root. Chromium confirmed all five chapters and aligned stop positions at 1440 × 900, mobile controls and dark mode at 390 × 844, and a readable stacked fallback at 320 × 580. The browser loaded the images, poster, and video and reported zero console errors. Build, lint, new-script syntax, reduced-motion logic, and `git diff --check` passed.
+
+## 2026-12-14 · Centered About and orbital Float archive
+
+- Centered the continuously visible About bio and links over a full-viewport Float canvas. The 27 photographs and two video loops travel on staggered, tilted 3D orbits. Projected card bounds drive a soft opacity falloff around the live bio bounds and viewport edges. The bio and scene have no visible frame or divider.
+- Kept drag/orbit, pan, wheel zoom, hover specs, and click-to-focus. Focus fits a clear space beside or below the bio, and Escape returns the item to its current place in orbit. Reduced motion freezes orbital and video playback, renders on demand, and uses immediate focus changes. The shared navigation and theme toggle remain in place.
+- Updated `site/about.html`, `src/float/styles.css`, `src/float/scene.js`, `src/float/scene/createScene.js`, `src/float/cards/cardLoader.js`, `src/float/cards/cardLayout.js`, and both controllers in `src/float/interaction/`. Added `src/float/cards/orbitLayout.js`, retired the superseded drift and tween helpers, and rebuilt `public/float/scene.js`. Individual Lab files were untouched.
+- Checked Chromium at 1440 × 900 and 390 × 844 using `npx serve` from the repository root. Confirmed all 29 media loaded, the borderless bio stayed centered through zoom and drag, and focused media and the specs label fit below the bio on mobile. The console was clear. Build, lint, orbital continuity, projected clearance, reduced-motion focus logic, and `git diff --check` passed.
+
+## 2026-12-14 · Kiwi and Koolio case study baseline
+
+- All four active case studies now use Kiwi and Koolio’s 920 px editorial grid. The masthead aligns with the story, section links sit in a sticky left rail on desktop, and the rail becomes a compact left-aligned list on mobile. Section labels and Overview credit labels share a column, while credit values align with the prose. Media spans the article, captions use Geist Mono, and links darken on hover or selection. All four use the same header and compact contact footer.
+- Updated `site/case-editorial.css`, `site/kiwi-case-study.html`, `site/koolio-case-study.html`, `site/manthan-case-study.html`, and `site/tipsy-tiger.html`. Manthan retains its identity explorations and applications. Tipsy Tiger retains its packaging, recipe card, and campaign galleries. The source comparison confirmed all four retained their case study copy, links, section IDs, and media attributes. The standalone Lab tree matches `HEAD`.
+- Checked all four in Chromium at 1440 px and 390 px via `npx serve` from the repository root. Confirmed aligned columns, no page overflow or console errors, and visible content after quick mobile navigation. Checked Koolio’s active Research link at 889 px and confirmed that the selected text darkens without an underline. Build, lint, reduced-motion logic, and `git diff --check` passed.
+
+## 2026-12-14 · Shared case study layout
+
+- Koolio, Kiwi, Manthan, and Tipsy Tiger now share the Manthan and Tipsy Tiger editorial baseline in `site/case-editorial.css`. The pages use the same 1120 px maximum width, opening title and credits grid, light-surface section notes, media spacing, Geist Mono captions, header, and footer. Koolio and Kiwi keep their section links in a left rail on wide screens and a compact list at narrower widths. Active links darken without an underline.
+- Updated `site/koolio-case-study.html`, `site/kiwi-case-study.html`, `site/manthan-case-study.html`, and `site/tipsy-tiger.html`. Removed the superseded `site/case-resume.css`. All four now load the existing `site/case-editorial-motion.js` and vendored GSAP. The source comparison confirmed all case study text, section IDs, media attributes, and original link destinations were preserved. The standalone Lab tree matches `HEAD`.
+- Previewed all four in Chromium via `npx serve` from the repository root. At 1440 px and 390 px, the lead media and Overview headings shared the same left edge across pages, with no horizontal page overflow. A short mobile viewport confirmed reveals across all four during rapid scrolling, with no fully hidden content or console errors. Koolio’s Research link darkens without an underline, and Kiwi’s diagrams scroll independently and its videos load. Build, lint, motion script syntax, the reduced-motion logic check, and `git diff --check` passed.
+
+## 2026-12-14 · Case study Overview alignment
+
+- Role and Team labels share the Overview heading’s left column, and their values align with the Overview prose. Updated `site/case-resume.css` and the stylesheet links on Koolio and Kiwi.
+- Verified matching column edges in Chromium at 889 px on Koolio and 390 px on Kiwi, with no horizontal overflow. `git diff --check` passed.
+
+## 2026-12-14 · Active case study links
+
+- Active and hovered section links in Koolio and Kiwi use darker text without an underline. Updated `site/case-resume.css` and the stylesheet links on both pages.
+- Verified the active and inactive colors and no underline in Chromium on desktop Koolio and 390 px Kiwi. `git diff --check` passed.
+
+## 2026-12-14 · Case study section rails, captions, and GSAP reveals
+
+- `site/case-resume.css`, `site/koolio-case-study.html`, and `site/kiwi-case-study.html` restore the left section rail and widen the desktop shell to 920 px. The title and article align on the same left edge, and `Product design / Ownpath` fits on one line. At narrow widths, section links form a left-aligned list and the metadata sits above the summary.
+- `site/case-editorial.css`, `site/manthan-case-study.html`, and `site/tipsy-tiger.html` place the existing notes on the page surface and set captions in Geist Mono. `site/case-editorial-motion.js` uses the vendored GSAP and IntersectionObserver for one-shot reveals. It leaves content visible until a reveal starts, clears inline styles when it settles, and disables motion through the reduced-motion media query. These pages keep their visual-first layout.
+- Checked all four pages in Chromium at desktop and mobile widths. Confirmed no horizontal overflow, the Koolio Reflection link, visible notes after fast scrolling, cleared GSAP styles, and no console errors. Build, lint, syntax and reduced-motion logic checks, and `git diff --check` passed. The standalone Lab tree matches `HEAD`.
+
+## 2026-12-14 · Visual-first Manthan and Tipsy Tiger layouts
+
+- Removed the in-page sidebars in `site/manthan-case-study.html` and `site/tipsy-tiger.html`. Each opens with a short introduction and compact role and team details, followed by the lead image. Manthan’s timeline remains in the opening credits.
+- `site/case-editorial.css` now uses a single centered column, 14–24 px note padding, smaller caption blocks, and wider gaps between visual groups. Manthan groups identity studies and applications around full-width images. Tipsy Tiger groups packaging, recipe cards, and social campaign artwork. Existing reveals move 8 px and respect reduced motion.
+- Compared all text, image sources, alt text, and dimensions with the previous pages. Manthan retained all prose and 13 figures. Tipsy Tiger retained its copy and 15 figures. The shared header and theme control match the previous versions. No standalone Lab files changed.
+- Verified both pages in Chromium at 1280 px and 390 px via `npx serve` from the repository root so shared assets resolve. The desktop lead figures measured 1120 px wide and the opening notes 131 px tall for Manthan and 106 px for Tipsy Tiger, with the same dimensions before and after reveal. Confirmed the Tipsy Tiger packaging pair uses equal frames, the image viewer works, and the browser console was clear. Build, lint, and `git diff --check` passed.
+
+## 2026-12-14 · Résumé layout for Koolio and Kiwi
+
+- `site/koolio-case-study.html` and `site/kiwi-case-study.html` now use the Résumé shell, 680 px maximum container, masthead, section-label grid, detail markers, text hover colors, and compact contact footer. Existing in-page section links and previous and next project links remain accessible. The fixed theme control and Work’s active navigation state remain available.
+- `site/case-resume.css` aligns text to the content column and lets figures, galleries, and videos span both columns. It presents metrics and metadata in right-aligned rows and uses the existing reduced-motion-aware reveals. `site/style.css` shares the Résumé label and detail-marker styles with the case studies.
+- Compared all article text, IDs, link destinations, and media attributes against the versions before the refactor. Verified Résumé, Koolio, and Kiwi in Chromium at 1280 px and 390 px, including matching column widths, text hover, full-width media, Kiwi’s scrollable diagrams and video sources, case navigation, and zero console errors. Manthan and Tipsy Tiger still use their editorial layout. Build, lint, `git diff --check`, and the standalone Lab Git comparison passed.
+
+## 2026-12-14 · Manthan, Tipsy Tiger, and Koolio case studies
+
+- Reworked `site/manthan-case-study.html` and `site/tipsy-tiger.html` with short introductions, role and team details, dark note and caption panels, and alternating visual layouts inspired by [Amy Martino’s JBF case study](https://www.amymartino.com/jbf). Preserved Manthan’s existing prose, headings, credits, captions, and images. Tightened Tipsy Tiger’s write-up and kept all 15 images.
+- Added `site/case-editorial.css` for the two redesigned pages. It uses the existing IntersectionObserver reveal with opacity and a 14 px transform and disables the editorial motion for reduced-motion preferences. Shared navigation, theme toggle, and image viewer remain available.
+- Updated `site/koolio-case-study.html` from the supplied `koolio.md`, including the seven numbered solution sections, revised research and reflection, and the distinction between target metrics and verified outcomes. Kept all 11 screenshots, original section anchors, and links.
+- Previewed the three pages in Chromium with `serve` running from the repository root so shared media resolve. Checked the two editorial layouts at 1280 px and 390 px, verified the note’s layout dimensions before and after reveal, checked Koolio’s links and metrics, and confirmed the Tipsy Tiger image-viewer caption. Browser console, build, lint, `git diff --check`, reduced-motion logic check, and `site/lab/` Git comparison passed.
+
+## 2026-12-14 · Text-only case study extraction
+
+- Added Markdown for Koolio, Kiwi, Manthan School, and Tipsy Tiger under `extracted-case-studies/`. Distinct versions from the active site, earlier HTML, archived Framer pages, and the archived Markdown transcript appear under their source labels. The files preserve wording, section order, figures’ captions and alt text, metrics, and text links.
+- The folder also contains the Work listing and JavaScript preview copy for MiniSynth, Still Here, Veil Colony, and Field Station. Each full case study includes its JavaScript preview copy. Kiwi, Manthan School, and Tipsy Tiger identify their archived Framer components and search indexes.
+- Checked 596 HTML text blocks and alt-text entries against the extracts, cross-checked the archived component and search-index copy, and verified the Markdown’s local links and absence of media embeds. `git diff --check` passed.
+
+## 2026-12-14 · Local preview restarted
+
+- Started the repository-root preview at `http://127.0.0.1:8765/`. Home and About returned HTTP 200. Build and lint passed.
+
+## 2026-12-14 · Menu pill docking and return
+
+- `site/main.js` saves the visible pill’s viewport bounds and uses them to animate the destination pill into place over 540 ms. Home ↔ section navigation moves the pill between the project strip and the header. The current-tab background slides between section links, and browser Back and Forward use the same position handoff. Reduced motion skips the glide and cancels it if the preference changes mid-animation.
+- `site/style.css` removes backdrop blur from the shared header and keeps the theme toggle fixed outside the pill. The transition animates only the pill’s position and size and the active marker. Updated shared script and stylesheet versions in the ten top-level `site/*.html` pages. `site/lab/` remains identical to `HEAD`.
+- Used the attached recording to review the motion because the live reference could not be fetched. Verified Home → About → Lab, Work, return by the brand link, and browser Back in Chromium at desktop and 390 px widths. Measured the pill in motion, confirmed the header stayed at full opacity, and checked that pill and header filters computed to `none`. The browser console was clear. A focused reduced-motion script check, build, lint, and `git diff --check` passed.
+
+## 2026-12-14 · About Float media boundary
+
+- Float renders and receives input inside a clipped viewport to the right of the bio, with a responsive gap between them. On narrow or short screens, the stage stacks above the bio with its own gap and the page can scroll if the stack exceeds the viewport.
+- Orbit angles, pan target, and zoom distance are bounded. Photo and video positions fit the stage’s own frustum, and archive drift oscillates within a fixed angle. Focus and its camera-specs label stay inside the stage and refit on resize. Reduced motion disables drift, hover and focus tweening, damping, and autoplay.
+- Updated `site/about.html`, `src/float/styles.css`, `src/float/scene.js`, `src/float/scene/createScene.js`, `src/float/cards/cardLoader.js`, `src/float/interaction/focusController.js`, `src/float/interaction/hoverController.js`, and the rebuilt `public/float/scene.js`. Build, lint, and `git diff --check` passed. `site/lab/` matches `HEAD`.
+- Checked the desktop exclusion boundary in Chromium while dragging across the bio, zooming in and out, panning by keyboard, and focusing two different photos. At 390 px checked the stacked gap, a photo reframing across resize, and a focused video with its label above the bio. No console errors. Physical touch and reduced-motion browser emulation remain open.
+
+## 2026-12-14 · Geist body copy, wider case studies, and subtle menu states
+
+- Restored the original Geist body treatment at 15 px with 1.65 line-height across portfolio pages, case study prose, and modal summaries. Monospaced navigation and interface labels keep their existing typography.
+- Widened the four standalone case study containers to a 1320 px maximum and gave the article column more room beside the section navigation. Paragraphs keep their 72-character measure and the mobile layout still stacks.
+- Restored the top menu’s text-only hover and soft active fill. The homepage profile pill keeps a slight tint and its dropdown uses the original soft hover surface. Reduced-motion rules still apply.
+- Modified `site/style.css`, `site/portfolio-ui.css`, `site/koolio-case-study.html`, `site/kiwi-case-study.html`, `site/manthan-case-study.html`, and `site/tipsy-tiger.html`. `site/lab/` still matches `HEAD` and has no working-tree changes.
+- Build, lint, and `git diff --check` passed. Chromium confirmed Geist across all four case studies, the Work modal, About, and Résumé. Kiwi’s article column measured 1135 px at a 1440 px viewport and fit at 390 px without horizontal page overflow. The menu hover and active states rendered with zero console errors. Physical touch testing remains open.
+
+## 2026-12-14 · Lab protection, text CTAs, and continuous navigation
+
+- Restored `site/lab/minisynth/index.html` and `site/lab/still-here/index.html` to their original contents. The entire `site/lab/` tree matches `HEAD`, with no staged or unstaged changes. `AGENTS.md` now records the boundary around standalone Lab files.
+- The four primary Work preview modules (`koolio.js`, `kiwi.js`, `manthan.js`, and `tipsy-tiger.js`) in `site/data/case-studies/work/` now give two sentences of project context alongside their full case study links. Lab and Art Direction previews still show the media only.
+- `site/portfolio-ui.css` and `site/style.css` share résumé-style text colors with CTA links. Hover darkens the text without a background or border. The transition respects reduced motion.
+- All ten top-level pages under `site/` include About in their navigation markup. Home keeps its current profile pill and dropdown in the project strip. On navigation, `site/main.js` settles the Home or subpage pill over a few pixels, or slides the active background between subpage links. The header itself stays visible and the theme toggle stays fixed outside it. Résumé keeps its sticky header in the page flow so it clears the mobile content.
+- Build, lint, `git diff --check`, the all-page menu audit, and the Lab Git comparison passed. Chromium verified Home → About → Work, the return to Home, the active slide at 320 px, the fixed theme toggle, the boxless CTA color shift, Work write-up, Lab’s empty visible text, and the mobile Résumé header clearance. Physical touch and browser reduced-motion emulation remain open.
+
+## 2026-12-14 · Profile pill, CTA styling, and body copy
+
+- The homepage’s `Soham Mundhe` pill links to About. Hover opens About, Résumé, and Reach out with a 90 ms entry delay and 200 ms exit grace period. Keyboard focus and Arrow Down expose the links, and Escape dismisses the dropdown.
+- `site/portfolio-ui.css` sets body copy in 13 px Geist Mono with 1.7 line-height and defines shared CTA colors, borders, and darkening transitions for both themes. Page headings retain their own typography. Portfolio dialogs, case study actions, page links, contact actions, MiniSynth, and Still Here use the shared styles. Reduced motion skips the CTA transitions.
+- Updated `site/index.html`, `site/main.js`, `site/style.css`, `site/portfolio-ui.css`, `src/float/styles.css`, `site/about.html`, `site/work.html`, `site/work-overlay.js`, `site/visual-exploration.html`, `site/resume.html`, `site/experimentation.html`, all four standalone case-study pages, and the MiniSynth and Still Here `index.html` files.
+- Chromium checks covered profile hover and pointer travel, keyboard opening and Escape, direct About navigation, darker CTA backgrounds in About and the Work dialog, matching computed type in About, the Work gist, a full case study, Résumé, and both interactive demos, plus 390 px Home and Résumé layouts. Build, lint, and `git diff --check` passed. Physical touch and reduced-motion browser emulation remain open.
+
+## 2026-12-14 · Work and Lab project previews
+
+- `site/data/case-studies/work/` contains `koolio.js`, `kiwi.js`, `manthan.js`, `tipsy-tiger.js`, `minisynth.js`, `still-here.js`, `veil-colony.js`, and `field-station.js`. Its `index.js` maps project slugs to individual previews.
+- `site/data/case-studies/lab/` contains `visual-exploration-01.js` through `visual-exploration-28.js`, `social-feed.js`, and `fintech-landing.js`, indexed by its own `index.js`. Each file lists the media to show, with accessible labels and intrinsic dimensions.
+- Work opens a role, short gist, top case study or demo link, and cover. Lab opens the artwork with an accessible close button and playback controls for video. The full articles stay on their existing routes. Preview modules use the documented HTTP server. Work’s regular card links still reach the original case studies and demos when opened directly from disk.
+- Updated `site/work.html`, `site/work-overlay.js`, `site/visual-exploration.html`, `site/lab-overlay.js`, `site/project-preview-dialog.js`, `site/style.css`, and `package.json`. Build, lint, and `git diff --check` passed. Chromium checks at 1280px and 390px covered all eight Work previews, the Koolio full route, the Interactive count, a Lab still and motion piece with empty visible text, backdrop and Escape close, browser Back, focus return, and mobile fit. Browser reduced-motion emulation and physical touch testing remain open.
+
+## 2026-12-14 · Local preview
+
+- `npm run build`, `npm run lint`, and `git diff --check` passed. The repository-root preview is running at `http://127.0.0.1:8765/`. Home and About both returned HTTP 200.
+
 ## 2026-12-14 · Home → header GSAP handoff
 
 - Navigating from `index.html` into any sub-page now records a short-lived `sessionStorage` handoff (`portfolio-nav-handoff`: `fromHome`, `sourceRect` from `.home-strip-identity`, `timestamp`, ~1500ms TTL). Modifier-clicks, mailto, and home itself are skipped.

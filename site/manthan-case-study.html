@@ -8,11 +8,13 @@
   <title>An identity for individuality — Soham Mundhe</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23222420'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-size='27' fill='white'%3Esm%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="../assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=nav-handoff">
+  <link rel="stylesheet" href="style.css?v=pill-docking">
+  <link rel="stylesheet" href="case-editorial.css?v=shared-case-grid">
   <!-- Apply a saved theme before the first paint; storage may be unavailable. -->
-  <script>try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-minimal-theme')||'light';var _h=sessionStorage.getItem('portfolio-nav-handoff');if(_h){var _d=JSON.parse(_h);if(_d&&_d.fromHome&&Date.now()-_d.timestamp<1500&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('nav-handoff')}}catch{}</script>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-minimal-theme')||'light'}catch{}</script>
   <script src="../assets/gsap/gsap.min.js" defer></script>
-  <script src="main.js?v=nav-handoff" defer></script>
+  <script src="main.js?v=pill-docking" defer></script>
+  <script src="case-editorial-motion.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -22,125 +24,152 @@
       <img src="../assets/about-04.jpeg" alt="Soham Mundhe" width="36" height="36">
       <span><strong>Soham Mundhe</strong><span class="identity-role">Design Engineer</span></span>
     </a>
-    <nav class="primary-nav" aria-label="Main navigation"><a href="work.html" aria-current="page">Work</a><a href="visual-exploration.html">Lab</a><a href="resume.html">Résumé</a></nav>
+    <nav class="primary-nav" aria-label="Main navigation"><a href="work.html" aria-current="page">Work</a><a href="visual-exploration.html">Lab</a><a href="about.html">About</a><a href="resume.html">Résumé</a></nav>
   </div>
 </header>
 <button class="icon-button theme-toggle theme-dock" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
-<main id="main-content" class="page-container">
-<header class="page-heading case-heading"><a class="back-link mono" href="work.html">← All work</a><p class="eyebrow">Brand identity / Kakkoii / 2022–2023</p><h1>An identity for individuality</h1><p class="page-subtitle">Celebrating every student’s own way of being.</p></header>
-<article class="case-study"><nav class="case-nav" aria-label="Case study sections">
-          <a href="#overview">Overview</a>
-          <a href="#problem">Problem</a>
-          <a href="#research">Research</a>
-          <a href="#solution">Solution</a>
-          <a href="#impact">Impact</a>
-          <a href="#links">Links</a>
-        </nav><div class="case-body"><!-- Overview: edit the story here; keep this ID in sync with the section links. -->
-        <section class="case-section" id="overview" aria-labelledby="overview-title">
-          <h2 id="overview-title">Overview</h2>
+<main id="main-content" class="page-container case-page editorial-case">
+  <header class="case-heading">
+    <a class="back-link cta" href="work.html">← All work</a>
+    <div class="resume-mast">
+      <h1 class="resume-person">An identity for individuality</h1>
+      <span class="resume-rule" aria-hidden="true"></span>
+    </div>
+    <div class="editorial-intro">
+      <p class="resume-label">Brand identity / Kakkoii / 2022–2023</p>
+      <div class="editorial-deck">
+        <p>A visual identity for Manthan School.</p>
+        <p class="page-subtitle">Celebrating every student’s own way of being.</p>
+      </div>
+    </div>
+  </header>
+  <div class="editorial-layout">
+    <nav class="case-nav editorial-contents" aria-label="Case study sections">
+      <a href="#overview">Overview</a>
+      <a href="#problem">Problem</a>
+      <a href="#research">Research</a>
+      <a href="#solution">Solution</a>
+      <a href="#impact">Impact</a>
+      <a href="#links">Links</a>
+    </nav>
+    <article class="case-body editorial-story">
+      <section class="case-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title">Overview</h2>
+        <div class="editorial-note" data-case-reveal>
           <p class="lead">A visual identity for Manthan School that celebrates inclusivity, character building and authenticity. A symbol of being our true selves.</p>
-          <dl class="project-meta">
-            <div>
-              <dt>My role</dt>
-              <dd>Senior Designer at Kakkoii, creating the brand expression with internal interdisciplinary teams.</dd>
-            </div>
-            <div>
-              <dt>Team</dt>
-              <dd>With Johny, under the guidance of Lateesh Laxman, as part of Kakkoii’s partnership with Manthan School.</dd>
-            </div>
-            <div>
-              <dt>Timeline</dt>
-              <dd>2022–2023</dd>
-            </div>
-          </dl>
-          <figure class="full fade">
-            <img src="../assets/manthan-case-study-01.png" width="3822" height="2064" alt="Manthan students with individual geometric symbols over their faces" loading="lazy">
-            <figcaption>Celebrating individuality through Manthan’s “Symbol of Self” identity.</figcaption>
-          </figure>
-        </section>
-        <!-- Problem: edit the story here; keep this ID in sync with the section links. -->
-        <section class="case-section" id="problem" aria-labelledby="problem-title">
-          <h2 id="problem-title">Problem</h2>
+        </div>
+        <dl class="project-meta editorial-credits">
+          <div>
+            <dt>My role</dt>
+            <dd>Senior Designer at Kakkoii, creating the brand expression with internal interdisciplinary teams.</dd>
+          </div>
+          <div>
+            <dt>Team</dt>
+            <dd>With Johny, under the guidance of Lateesh Laxman, as part of Kakkoii’s partnership with Manthan School.</dd>
+          </div>
+          <div>
+            <dt>Timeline</dt>
+            <dd>2022–2023</dd>
+          </div>
+        </dl>
+        <figure class="full editorial-lead-image" data-case-reveal>
+          <img src="../assets/manthan-case-study-01.png" width="3822" height="2064" alt="Manthan students with individual geometric symbols over their faces" fetchpriority="high">
+          <figcaption>Celebrating individuality through Manthan’s “Symbol of Self” identity.</figcaption>
+        </figure>
+      </section>
+      <section class="case-section" id="problem" aria-labelledby="problem-title">
+        <h2 id="problem-title">Problem</h2>
+        <div class="editorial-note" data-case-reveal>
           <p>Traditional education in India can centre on academics, ranks and exam results, while contemporary or international education can remain limited to the privileged.</p>
           <p>The challenge was to shape how people perceive Manthan School and communicate its ethos beyond the emblem-based identity commonly used by schools to express their stature and vision.</p>
-        </section>
-        <!-- Research: edit the story here; keep this ID in sync with the section links. -->
-        <section class="case-section" id="research" aria-labelledby="research-title">
-          <h2 id="research-title">Research</h2>
-          <h3>A place to be your authentic self</h3>
+        </div>
+      </section>
+      <section class="case-section" id="research" aria-labelledby="research-title">
+        <h2 id="research-title">Research</h2>
+        <div class="editorial-note" data-case-reveal>
+          <h3 class="resume-detail">A place to be your authentic self</h3>
           <p>The central insight in the project was a school where children are not afraid to be themselves and learn to make a positive impact on their community.</p>
           <p>This became the foundation for an open-minded identity that welcomes experimentation and supports students when they fall or want to achieve more.</p>
-          <figure class="full fade">
-            <img src="../assets/manthan-case-study-03.png" width="1360" height="908" alt="Manthan School campus and open sports field" loading="lazy">
-            <figcaption>The school setting behind the identity.</figcaption>
-          </figure>
-        </section>
-        <!-- Solution: edit the story here; keep this ID in sync with the section links. -->
-        <section class="case-section" id="solution" aria-labelledby="solution-title">
-          <h2 id="solution-title">Solution</h2>
-          <h3>Symbol of Self</h3>
+        </div>
+        <figure class="full" data-case-reveal>
+          <img src="../assets/manthan-case-study-03.png" width="1360" height="908" alt="Manthan School campus and open sports field" loading="lazy">
+          <figcaption>The school setting behind the identity.</figcaption>
+        </figure>
+      </section>
+      <section class="case-section" id="solution" aria-labelledby="solution-title">
+        <h2 id="solution-title">Solution</h2>
+        <div class="editorial-note" data-case-reveal>
+          <h3 class="resume-detail">Symbol of Self</h3>
           <p>A visual language built around individuality, inclusivity and authenticity, applied across the school’s everyday touchpoints.</p>
-          <figure class="full fade">
-            <img src="../assets/manthan-case-study-02.svg" width="1092" height="607" alt="Manthan School identity mark" loading="lazy">
+        </div>
+        <figure class="full editorial-framed editorial-artwork" data-case-reveal>
+          <img src="../assets/manthan-case-study-02.svg" width="1092" height="607" alt="Manthan School identity mark" loading="lazy">
+        </figure>
+        <div class="gallery" role="group" aria-label="Identity explorations">
+          <figure class="full editorial-framed" data-case-reveal>
+            <img src="../assets/manthan-case-study-04.svg" width="1092" height="358" alt="Manthan identity symbol exploration" loading="lazy">
           </figure>
-          <div class="gallery">
-            <figure class="full fade">
-              <img src="../assets/manthan-case-study-04.svg" width="1092" height="358" alt="Manthan identity symbol exploration" loading="lazy">
-            </figure>
-            <figure class="full fade">
-              <img src="../assets/manthan-case-study-05.svg" width="1092" height="594" alt="Manthan visual identity graphic" loading="lazy">
-            </figure>
-            <figure class="full fade">
-              <img src="../assets/manthan-case-study-06.png" width="3872" height="1292" alt="Illustrated Manthan house identities: Prithvi, Vayu, Agni and Ambar" loading="lazy">
-            </figure>
-            <figure class="full fade">
-              <img src="../assets/manthan-case-study-07.png" width="3225" height="1221" alt="Colourful Manthan school stationery and badges" loading="lazy">
-            </figure>
-            <figure class="full fade">
-              <img src="../assets/manthan-case-study-08.png" width="3968" height="1964" alt="Manthan student lanyard and identity cards" loading="lazy">
-            </figure>
-            <figure class="full fade">
-              <img src="../assets/manthan-case-study-09.png" width="2250" height="1261" alt="Yellow school bus with Manthan identity graphics" loading="lazy">
-            </figure>
-            <figure class="full fade">
-              <img src="../assets/manthan-case-study-10.png" width="2250" height="1261" alt="Manthan printed materials in the identity colour palette" loading="lazy">
-            </figure>
-            <figure class="full fade">
-              <img src="../assets/manthan-case-study-11.svg" width="1092" height="503" alt="Manthan identity system graphic" loading="lazy">
-            </figure>
-          </div>
-        </section>
-        <!-- Impact: edit the story here; keep this ID in sync with the section links. -->
-        <section class="case-section" id="impact" aria-labelledby="impact-title">
-          <h2 id="impact-title">Impact</h2>
+          <figure class="full editorial-framed" data-case-reveal>
+            <img src="../assets/manthan-case-study-05.svg" width="1092" height="594" alt="Manthan visual identity graphic" loading="lazy">
+          </figure>
+        </div>
+        <figure class="full" data-case-reveal>
+          <img src="../assets/manthan-case-study-06.png" width="3872" height="1292" alt="Illustrated Manthan house identities: Prithvi, Vayu, Agni and Ambar" loading="lazy">
+        </figure>
+        <figure class="full" data-case-reveal>
+          <img src="../assets/manthan-case-study-07.png" width="3225" height="1221" alt="Colourful Manthan school stationery and badges" loading="lazy">
+        </figure>
+        <div class="gallery" role="group" aria-label="Identity in use">
+          <figure class="full editorial-framed" data-case-reveal>
+            <img src="../assets/manthan-case-study-08.png" width="3968" height="1964" alt="Manthan student lanyard and identity cards" loading="lazy">
+          </figure>
+          <figure class="full editorial-framed" data-case-reveal>
+            <img src="../assets/manthan-case-study-09.png" width="2250" height="1261" alt="Yellow school bus with Manthan identity graphics" loading="lazy">
+          </figure>
+          <figure class="full editorial-framed" data-case-reveal>
+            <img src="../assets/manthan-case-study-10.png" width="2250" height="1261" alt="Manthan printed materials in the identity colour palette" loading="lazy">
+          </figure>
+          <figure class="full editorial-framed" data-case-reveal>
+            <img src="../assets/manthan-case-study-11.svg" width="1092" height="503" alt="Manthan identity system graphic" loading="lazy">
+          </figure>
+        </div>
+      </section>
+      <section class="case-section" id="impact" aria-labelledby="impact-title">
+        <h2 id="impact-title">Impact</h2>
+        <div class="editorial-note" data-case-reveal>
           <p>The resulting identity expresses the school’s ethos across student identification, transport, printed materials and certificates. The original project documents these applications without reporting measured outcomes.</p>
-          <div class="gallery">
-            <figure class="full fade">
-              <img src="../assets/manthan-case-study-12.png" width="3340" height="2356" alt="Manthan printed admission and information layouts" loading="lazy">
-              <figcaption>School information designed within the identity system.</figcaption>
-            </figure>
-            <figure class="full fade">
-              <img src="../assets/manthan-case-study-13.png" width="3872" height="1756" alt="Manthan graduation and valediction certificates in green, purple and red" loading="lazy">
-              <figcaption>Certificates that carry the visual language into student milestones.</figcaption>
-            </figure>
-          </div>
-        </section>
-        <!-- Links: edit the story here; keep this ID in sync with the section links. -->
-        <section class="case-section" id="links" aria-labelledby="links-title">
-          <h2 id="links-title">Links</h2>
+        </div>
+        <div class="gallery">
+          <figure class="full" data-case-reveal>
+            <img src="../assets/manthan-case-study-12.png" width="3340" height="2356" alt="Manthan printed admission and information layouts" loading="lazy">
+            <figcaption>School information designed within the identity system.</figcaption>
+          </figure>
+          <figure class="full" data-case-reveal>
+            <img src="../assets/manthan-case-study-13.png" width="3872" height="1756" alt="Manthan graduation and valediction certificates in green, purple and red" loading="lazy">
+            <figcaption>Certificates that carry the visual language into student milestones.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="case-section" id="links" aria-labelledby="links-title">
+        <h2 id="links-title">Links</h2>
+        <div class="editorial-note" data-case-reveal>
           <p>
-            <a class="arrow" href="tipsy-tiger.html">Next: Tipsy Tiger</a>
+            <a class="cta" href="tipsy-tiger.html">Next: Tipsy Tiger</a>
           </p>
           <p>
-            <a class="arrow label" href="work.html">Back to all work</a>
+            <a class="cta" href="work.html">Back to all work</a>
           </p>
-        </section>
-      </div></article>
+        </div>
+      </section>
+    </article>
+  </div>
 </main>
-<footer class="site-footer">
-  <div class="footer-top"><div><p class="eyebrow">Have something in mind?</p><a class="contact-link" href="mailto:sendtosoham@gmail.com">Let’s talk. <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
-    <div class="social-links mono"><a href="mailto:sendtosoham@gmail.com">Email <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a href="https://www.linkedin.com/in/soham-mundhe/" target="_blank" rel="noopener noreferrer">LinkedIn <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a href="https://www.instagram.com/nocontextsoham/" target="_blank" rel="noopener noreferrer">Instagram <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></div>
-  <div class="footer-bottom mono"><span>© <span data-year>2026</span> Soham Mundhe</span><a href="../site-framer/index.html">Previous version <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
+<footer class="site-footer home-footer">
+  <div class="footer-bottom mono">
+    <div class="social-links mono"><a class="cta" href="mailto:sendtosoham@gmail.com">Email <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a class="cta" href="https://www.linkedin.com/in/soham-mundhe/" target="_blank" rel="noopener noreferrer">LinkedIn <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a class="cta" href="https://www.instagram.com/nocontextsoham/" target="_blank" rel="noopener noreferrer">Instagram <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
+    <span>© <span data-year>2026</span> Soham Mundhe</span>
+    <a class="cta" href="../site-framer/index.html">Previous version <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+  </div>
 </footer>
 <!-- Images open in a native, keyboard-accessible dialog. No external library. -->
 <dialog class="image-dialog" aria-label="Expanded project image"><button class="viewer-close icon-button" type="button" aria-label="Close expanded image">×</button><div class="viewer-content"></div></dialog>

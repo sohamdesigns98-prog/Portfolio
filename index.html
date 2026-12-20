@@ -1,2 +1,17 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="0; url=site/index.html"><title>Soham Mundhe</title></head><body><a href="site/index.html">Open Soham’s portfolio</a></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soham Mundhe</title>
+  <link rel="icon" href="data:,">
+  <script>
+    const homeUrl = new URL(location.protocol === 'file:' ? 'site/index.html' : 'site/', location.href);
+    homeUrl.search = location.search;
+    homeUrl.hash = location.hash;
+    location.replace(homeUrl);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=site/index.html"></noscript>
+</head>
+<body><a href="site/index.html">Open Soham’s portfolio</a></body>
+</html>

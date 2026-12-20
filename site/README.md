@@ -1,6 +1,15 @@
 # Soham’s minimal portfolio
 
-Open the project root in VS Code and start Live Server on `site/index.html`. The root `index.html` redirects there too. Everything is plain HTML, CSS and JavaScript; no build step or package install is required.
+Open the project root in VS Code and start Live Server on `site/index.html`. The root `index.html` redirects there too. Everything is plain HTML, CSS and JavaScript. Local source previews require no build or package install.
+
+## Vercel deployment
+
+1. Import the Git repository and set the project **Root Directory** to `site`. Enable **Include source files outside of the Root Directory in the Build Step** so the build can read shared media and the Framer archive.
+2. Use the **Other** preset and the settings from `vercel.json`. The build runs `node build-static.mjs`, publishes `dist`, and needs no package installation.
+3. After reviewing the Git diff and deploying a preview, test the homepage, Work, a case study, and an unknown nested URL. The unknown URL should show the branded 404 and return HTTP 404.
+4. Add the custom domain in **Settings → Domains** and apply the DNS records shown for that domain.
+
+For a local deployment-shaped preview, run `node site/build-static.mjs` at the repository root, then serve `site/dist` as the web root. The optional Still Here Apple Wallet action requires a pass-signing backend at `POST /api/wallet-pass`.
 
 ## Editing
 

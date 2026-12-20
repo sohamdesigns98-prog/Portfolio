@@ -39,6 +39,8 @@ The lint command runs Node.js syntax checks on the handwritten portfolio, Float,
 
 For affected pages, verify local links and media and check the changed behavior in the browser at mobile and desktop widths. Keep duplicated navigation and footer markup in sync when editing shared UI. When editing Work cards, check the category filters and displayed counts. When editing case-study sections, keep their IDs in sync with the section navigation.
 
+Keep the standalone Lab projects in `site/lab/` untouched. Make portfolio navigation, preview, and styling changes in the surrounding site without changing those project files.
+
 ## Handoff after every task
 
 Before marking a task complete, update the root `STATUS.md`, including for documentation-only tasks. Record the date, what changed, which checks ran and their outcomes, and any remaining work or blockers. Keep the current state easy for the next contributor to find.
