@@ -1,0 +1,35 @@
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../assets/fonts/geist-mono-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --mono: "Geist Mono", ui-monospace, monospace;
+  --action-hover: #dde2d5;
+  --action-ink: #252722;
+  --cta-text: #60655c;
+  --cta-hover: #252722;
+}
+:root[data-theme="dark"] {
+  --action-hover: #272f26;
+  --action-ink: #edf2e9;
+  --cta-text: #e7eae3;
+  --cta-hover: #a9b1a4;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--cta-text);
+  font: 13px/1.7 var(--mono);
+  transition: color .18s ease;
+}
+.cta--primary { font-weight: 550; }
+.cta:is(:hover, :focus-visible) { color: var(--cta-hover); }
+@media (prefers-reduced-motion: reduce) {
+  .cta { transition: none; }
+}

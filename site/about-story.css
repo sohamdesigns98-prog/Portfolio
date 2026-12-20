@@ -1,0 +1,242 @@
+.about-story-page { --about-header: 95px; }
+
+.about-narrative {
+  --about-rule: color-mix(in srgb, var(--text) 20%, transparent);
+  --about-muted: color-mix(in srgb, var(--text) 73%, var(--bg));
+  font: 400 13px/1.7 var(--mono);
+}
+
+.about-narrative h1,
+.about-narrative h2,
+.about-dial a {
+  margin: 0;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  line-height: .94;
+  letter-spacing: -.018em;
+}
+
+.about-opening {
+  width: min(calc(100% - 2 * var(--gutter)), var(--content));
+  min-height: min(520px, 65svh);
+  margin-inline: auto;
+  padding-block: clamp(58px, 10vh, 120px);
+  display: grid;
+  grid-template-columns: .9fr 1fr;
+  align-items: center;
+  gap: clamp(32px, 8vw, 120px);
+}
+
+.about-opening h1 { font-size: clamp(34px, 3.4vw, 44px); line-height: 1.08; }
+.about-label { margin: 0 0 14px; color: var(--about-muted); }
+.about-opening-copy p { max-width: 40ch; margin: 0 0 20px; }
+.about-opening-copy .cta span { margin-inline-start: 6px; }
+
+.about-journey { border-bottom: 1px solid var(--about-rule); }
+.about-stage { padding: 28px var(--gutter); }
+
+.about-dial {
+  display: flex;
+  gap: 6px;
+  width: fit-content;
+}
+
+.about-dial a {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  font-size: clamp(33px, 3vw, 43px);
+  line-height: 1;
+  color: var(--about-muted);
+  border-radius: 50%;
+  transition: color .2s ease, background-color .2s ease;
+}
+.about-dial a:is(:hover, :focus-visible, [aria-current="step"]) {
+  color: var(--text);
+  background: var(--bg);
+}
+.about-dial a:focus-visible, .about-step-controls button:focus-visible { outline: 1px solid var(--accent); }
+
+.about-chapter {
+  display: grid;
+  grid-template-columns: clamp(124px, 11.5vw, 180px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(16px, 2vw, 30px);
+  width: min(100%, 500px);
+  margin-inline: auto;
+  padding-block: 42px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.about-chapter + .about-chapter { border-top: 1px solid var(--about-rule); }
+.about-chapter h2 { font-size: clamp(27px, 2.35vw, 35px);; }
+.about-chapter p { max-width: 42ch; margin: 8px 0 0; }
+.about-chapter figure { margin: 0; min-width: 0; }
+
+.about-visual {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 4px;
+  object-fit: cover;
+  background: var(--soft);
+}
+.about-visual--artwork { object-fit: contain; background: #f7f7f4; }
+video.about-visual { object-fit: contain; }
+.about-chapter figcaption { margin-top: 6px; color: var(--about-muted); font: inherit; }
+.about-motion-caption { display: flex; justify-content: space-between; gap: 12px; }
+.about-motion-caption button { padding: 0; font: inherit; cursor: pointer; }
+
+.about-outro {
+  width: min(calc(100% - 2 * var(--gutter)), var(--content));
+  margin: 0 auto;
+  padding-block: 28px 38px;
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+/* The wheel is a real circle with its center positioned outside the reading column. */
+.about-journey.is-scroll-story {
+  --about-stage-height: calc(100svh - var(--about-header));
+  --about-radius: clamp(260px, 34vw, 490px);
+  --about-axis-end: clamp(88px, 11vw, 170px);
+  --about-story-left: clamp(160px, 19vw, 282px);
+  --about-step-angle: 25deg;
+  height: calc(var(--about-stage-height) + var(--about-travel));
+}
+
+.is-scroll-story .about-stage {
+  position: sticky;
+  top: var(--about-header);
+  height: var(--about-stage-height);
+  padding: 0;
+  overflow: clip;
+}
+
+.is-scroll-story .about-index {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--about-axis-end) + 54px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.is-scroll-story .about-index::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: calc(var(--about-story-left) + 290px);
+  height: 1px;
+  background: linear-gradient(to right, var(--about-rule) 38%, transparent);
+}
+
+.is-scroll-story .about-dial {
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--about-axis-end) - var(--about-radius) * 2);
+  top: calc(50% - var(--about-radius));
+  display: block;
+  width: calc(var(--about-radius) * 2);
+  height: calc(var(--about-radius) * 2);
+  border: 1px solid var(--about-rule);
+  border-radius: 50%;
+  transform: rotate(calc(-1 * var(--about-progress, 0) * var(--about-step-angle)));
+}
+
+.is-scroll-story .about-dial a {
+  position: absolute;
+  top: calc(50% - 24px);
+  left: calc(50% - 24px);
+  transform: rotate(calc(var(--slot) * var(--about-step-angle))) translateX(calc(var(--about-radius) + 25px));
+  pointer-events: auto;
+}
+
+.is-scroll-story .about-chapters {
+  display: grid;
+  align-content: center;
+  height: 100%;
+  margin-inline: var(--about-story-left) var(--gutter);
+}
+
+/* The chapter turns as a single panel around the same center as the numbered dial. */
+.is-scroll-story .about-chapter {
+  --about-offset: calc(var(--slot) - var(--about-progress, 0));
+  --about-distance: max(var(--about-offset), calc(-1 * var(--about-offset)));
+  --about-fade: clamp(0, calc((.5 - var(--about-distance)) * 7), 1);
+  grid-area: 1 / 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: calc(var(--about-fade) * var(--about-fade) * (3 - 2 * var(--about-fade)));
+  visibility: hidden;
+  pointer-events: none;
+  transform-origin: calc(var(--about-axis-end) - var(--about-radius) - var(--about-story-left)) var(--about-pivot-y, 50%);
+  transform: rotate(calc(var(--about-offset) * var(--about-step-angle)));
+}
+
+.is-scroll-story .about-chapter.is-current {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+@media (min-width: 761px) and (min-height: 690px) {
+  .is-scroll-story .about-chapters {
+    --about-pivot-y: -14px;
+    align-content: start;
+    padding-top: calc(var(--about-stage-height) / 2 + 14px);
+  }
+}
+
+.about-step-controls:not([hidden]) {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(14px, 3vh, 28px);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.about-counter { margin-right: 8px; color: var(--about-muted); font-variant-numeric: tabular-nums; }
+.about-step-controls button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--about-rule);
+  border-radius: 50%;
+  font: inherit;
+  cursor: pointer;
+}
+.about-step-controls button:not([aria-disabled="true"]):hover { background: var(--soft); }
+.about-step-controls button[aria-disabled="true"] { opacity: .38; cursor: default; }
+
+@media (max-width: 760px) {
+  .about-opening { min-height: 67svh; grid-template-columns: 1fr; align-content: center; gap: 24px; padding-block: 42px; }
+  .about-chapter { grid-template-columns: 1fr; gap: 10px; padding-block: 30px; }
+  .about-chapter figure { width: min(158px, 66%); }
+  .about-visual { aspect-ratio: 4 / 3; }
+  .about-chapter h2 { font-size: clamp(27px, 7.55vw, 34px); }
+  .about-journey.is-scroll-story {
+    --about-radius: 212px;
+    --about-axis-end: 17px;
+    --about-step-angle: 23deg;
+    --about-story-left: 76px;
+  }
+  .is-scroll-story .about-index::after { width: calc(100% - 10px); }
+  .is-scroll-story .about-chapters { padding-bottom: 42px; }
+  .is-scroll-story .about-dial a { font-size: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-dial a { transition: none; }
+  .is-scroll-story .about-chapter { transform: none; opacity: 0; }
+  .is-scroll-story .about-chapter.is-current { opacity: 1; }
+}

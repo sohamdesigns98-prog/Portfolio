@@ -1,9 +1,8 @@
 import * as THREE from "three";
 
 import { seededRandom, randomBetween } from "../utils/random.js";
-import { getArchivePosition, generateCameraSpecs } from "./cardLayout.js";
+import { generateCameraSpecs } from "./cardLayout.js";
 import { applyRoundedCorners } from "./cardShader.js";
-import { pauseCardFloat, startCardFloat } from "./cardAnimation.js";
 
 const textureLoader = new THREE.TextureLoader();
 
@@ -13,13 +12,15 @@ function loadImageTexture(url) {
   });
 }
 
-function loadVideoTexture(url) {
+function loadVideoTexture(url, onFrame) {
   return new Promise((resolve, reject) => {
     const video = document.createElement("video");
     video.loop = true;
     video.muted = true;
     video.playsInline = true;
+    video.preload = "auto";
     video.src = url;
+    video.addEventListener("loadeddata", onFrame, { once: true });
     video.addEventListener("loadedmetadata", () => {
       const texture = new THREE.VideoTexture(video);
       texture.minFilter = THREE.LinearFilter;
@@ -32,8 +33,8 @@ function loadVideoTexture(url) {
   });
 }
 
-function loadMediaTexture(media) {
-  if (media.type === "video") return loadVideoTexture(media.url);
+function loadMediaTexture(media, onFrame) {
+  if (media.type === "video") return loadVideoTexture(media.url, onFrame);
   return loadImageTexture(media.url).then((texture) => ({
     texture,
     width: texture.image.width,
@@ -41,16 +42,15 @@ function loadMediaTexture(media) {
   }));
 }
 
-export function createCardLoader({ renderer, archiveGroup, mediaList, placeCard, onCardLoaded, motionEnabled }) {
+export function createCardLoader({ renderer, archiveGroup, mediaList, requestRender }) {
   const allPlanes = [];
   let disposed = false;
   let playing = false;
-  let loadedCount = 0;
 
   function loadMediaPlane(media, index) {
     const random = seededRandom(19000 + index * 97);
 
-    loadMediaTexture(media).then((mediaTexture) => {
+    loadMediaTexture(media, requestRender).then((mediaTexture) => {
       const texture = mediaTexture.texture;
       if (disposed) {
         texture.dispose();
@@ -63,7 +63,6 @@ export function createCardLoader({ renderer, archiveGroup, mediaList, placeCard,
 
       const aspect = mediaTexture.width / mediaTexture.height;
       const baseHeight = randomBetween(random, 8, 22);
-      const displayScale = randomBetween(random, 0.42, 0.68);
       const width = baseHeight * aspect;
       const geometry = new THREE.PlaneBufferGeometry(width, baseHeight);
       const material = new THREE.MeshBasicMaterial({
@@ -72,70 +71,44 @@ export function createCardLoader({ renderer, archiveGroup, mediaList, placeCard,
         color: "#ffffff",
         side: THREE.DoubleSide,
         toneMapped: false,
-        alphaTest: 0.001
+        alphaTest: 0.001,
+        depthWrite: false
       });
 
       applyRoundedCorners(material, width, baseHeight);
 
       const plane = new THREE.Mesh(geometry, material);
-      const archivePosition = getArchivePosition(random, index, mediaList.length);
-      const position = placeCard(archivePosition, index);
-      const scale = Math.min(displayScale, (position.maxWidth ?? Infinity) / width);
-
-      plane.scale.setScalar(scale);
-      plane.position.set(position.x, position.y, position.z);
-      plane.rotation.set(
-        randomBetween(random, -0.045, 0.045),
-        randomBetween(random, -0.18, 0.18),
-        randomBetween(random, -0.35, 0.35)
-      );
-
+      const outer = index % 2 === 0;
+      const laneCount = Math.floor((mediaList.length + Number(outer)) / 2);
+      const slot = Math.floor(index / 2);
       plane.userData = {
-        title: `Archive ${String(index + 1).padStart(3, "0")} · ${media.type}`,
-        archivePosition,
-        archiveScale: displayScale,
-        index,
-        baseScale: scale,
-        baseY: plane.position.y,
-        baseZ: plane.position.z,
-        homePosition: { x: position.x, y: position.y, z: position.z },
-        homeRotation: { x: plane.rotation.x, y: plane.rotation.y, z: plane.rotation.z },
-        hoverTarget: 0,
-        stackHighlight: 0,
+        orbit: {
+          phase: ((slot + (outer ? 0 : .45)) / laneCount) * Math.PI * 2 + randomBetween(random, -.055, .055),
+          radius: (outer ? .87 : .70) + randomBetween(random, -.025, .025),
+          speed: outer ? .116 : .148,
+          inclination: (outer ? .85 : 2.25) + randomBetween(random, -.38, .38),
+          depth: randomBetween(random, 11, 19),
+          layer: outer ? 3 : -6,
+          size: randomBetween(random, .61, .99),
+          roll: randomBetween(random, -.16, .16)
+        },
+        hover: 0,
         video: mediaTexture.video,
         specs: generateCameraSpecs(random)
       };
-
+      // The first layout pass assigns a world pose before the card can be selected.
+      material.opacity = 0;
       archiveGroup.add(plane);
       allPlanes.push(plane);
-      if (motionEnabled) startCardFloat(plane, random);
       if (playing) mediaTexture.video?.play().catch(() => {});
-      loadedCount += 1;
-      onCardLoaded?.(loadedCount, mediaList.length);
-    }).catch(() => {
-      loadedCount += 1;
-      onCardLoaded?.(loadedCount, mediaList.length);
-    });
+      requestRender();
+    }).catch(() => {});
   }
 
   mediaList.forEach((media, index) => loadMediaPlane(media, index));
 
   return {
     allPlanes,
-    relayout() {
-      for (const plane of allPlanes) {
-        const { userData: data } = plane;
-        const position = placeCard(data.archivePosition, data.index);
-        data.homePosition = position;
-        data.baseZ = position.z;
-        data.baseScale = Math.min(data.archiveScale, (position.maxWidth ?? Infinity) / plane.geometry.parameters.width);
-        if (plane.parent !== archiveGroup) continue;
-        pauseCardFloat(plane);
-        plane.position.set(position.x, position.y, position.z);
-        plane.scale.setScalar(data.baseScale);
-        if (motionEnabled) startCardFloat(plane, seededRandom(19000 + data.index * 97));
-      }
-    },
     setPlaying(value) {
       playing = value;
       allPlanes.forEach(({ userData: { video } }) => {
