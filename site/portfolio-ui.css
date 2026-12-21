@@ -7,6 +7,10 @@
 }
 
 :root {
+  --radius-control: 14px;
+  --radius-pill: 999px;
+  --pill-ease: cubic-bezier(.22, 1, .36, 1);
+  --pill-active: var(--soft);
   --mono: "Geist Mono", ui-monospace, monospace;
   --action-hover: #dde2d5;
   --action-ink: #252722;

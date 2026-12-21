@@ -51,7 +51,7 @@ h1, h2, h3, h4, .identity strong { font-family: var(--sans); }
 a { color: inherit; text-decoration: none; }
 button { color: inherit; font: inherit; cursor: pointer; }
 button, a { -webkit-tap-highlight-color: transparent; }
-button { border: 0; }
+button { border: 0; border-radius: var(--radius-control); }
 img, video { display: block; max-width: 100%; height: auto; }
 svg { width: 18px; height: 18px; flex: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
@@ -70,30 +70,36 @@ svg { width: 18px; height: 18px; flex: none; stroke: currentColor; stroke-width:
 .identity img { width: 36px; height: 36px; object-fit: cover; border-radius: 8px; filter: grayscale(1); }
 .identity strong { display: block; font-size: 13px; font-weight: 550; line-height: 1.5; }
 .identity-role { display: block; color: var(--muted); font: 10px/1.6 var(--mono); }
-.primary-nav { display: flex; gap: 3px; padding: 4px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
-.primary-nav, .home-strip-profile { transform-origin: top left; }
-.primary-nav a { color: var(--muted); padding: 6px 14px; border-radius: 5px; font: 11px/1.7 var(--mono); transition: color .2s, background .2s; }
-.primary-nav a:is(:hover, :focus-visible) { color: var(--text); }
-.primary-nav a[aria-current="page"] { position: relative; isolation: isolate; color: var(--text); }
-.primary-nav a[aria-current="page"]::before {
+.primary-nav { display: flex; gap: 3px; padding: 4px; border: 0; border-radius: var(--radius-pill); background: transparent; }
+[data-portfolio-dock] { transform-origin: center; }
+.primary-nav a { color: var(--muted); padding: 6px 14px; border-radius: var(--radius-control); font: 11px/1.7 var(--mono); transition: color .2s var(--pill-ease); }
+.primary-nav a:is(:hover, :focus-visible, [aria-current="page"]) { color: var(--text); }
+:is(.primary-nav a[aria-current="page"], .work-filters .filter-button[aria-pressed="true"]) {
+  position: relative;
+  isolation: isolate;
+}
+:is(.primary-nav a[aria-current="page"], .work-filters .filter-button[aria-pressed="true"])::before {
   content: "";
   position: absolute;
   z-index: -1;
   inset: 0;
   border-radius: inherit;
-  background: var(--soft);
+  background: var(--pill-active);
+  pointer-events: none;
 }
-.primary-nav a.is-moving::before {
-  animation: menu-active-slide .28s cubic-bezier(.22,.75,.25,1) var(--route-delay) backwards;
+@media (prefers-reduced-motion: no-preference) {
+  .is-moving::before {
+    animation: menu-active-slide .32s var(--pill-ease) var(--route-delay, 0ms) backwards;
+  }
 }
 @keyframes menu-active-slide {
-  from { transform: translateX(var(--route-offset)) scaleX(var(--route-scale)); }
+  from { transform: translate(var(--route-offset, 0px), var(--route-offset-y, 0px)) scaleX(var(--route-scale, 1)); }
   to { transform: none; }
 }
-.icon-button { width: 32px; height: 32px; display: inline-grid; place-items: center; border-radius: 6px; background: transparent; color: var(--muted); transition: color .2s, background .2s; }
+
+.icon-button { width: 32px; height: 32px; display: inline-grid; place-items: center; border-radius: var(--radius-pill); background: transparent; color: var(--muted); transition: color .2s, background .2s; }
 .icon-button[aria-pressed="true"] { background: var(--soft); color: var(--text); }
 .icon-button:is(:hover, :focus-visible) { background-color: var(--action-hover); color: var(--action-ink); }
-.theme-toggle { border: 1px solid var(--line); }
 .theme-toggle:is(:hover, :focus-visible) { background-color: var(--soft); color: var(--text); }
 .theme-toggle svg { width: 16px; height: 16px; }
 /* Theme stays put in the corner on every page, outside the menu bar. */
@@ -168,9 +174,8 @@ svg { width: 18px; height: 18px; flex: none; stroke: currentColor; stroke-width:
   gap: 8px;
   min-height: 44px;
   padding: 6px 11px 6px 7px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: var(--soft);
+  border-radius: var(--radius-pill);
+  background: var(--pill-active);
   transition: background-color .18s ease;
 }
 .home-strip-profile:is(:hover, :focus-visible, [aria-expanded="true"]) {
@@ -184,8 +189,8 @@ svg { width: 18px; height: 18px; flex: none; stroke: currentColor; stroke-width:
   min-width: max(100%, 124px);
   display: grid;
   padding: 4px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
+  border: 0;
+  border-radius: var(--radius-control);
   background: var(--surface);
   box-shadow: 0 4px 16px rgb(0 0 0 / .08);
 }
@@ -197,7 +202,7 @@ svg { width: 18px; height: 18px; flex: none; stroke: currentColor; stroke-width:
 }
 .home-strip-links a {
   padding: 8px 9px;
-  border-radius: 5px;
+  border-radius: var(--radius-control);
   transition: background-color .18s ease;
 }
 .home-strip-links a:is(:hover, :focus-visible) { background-color: var(--soft); }
@@ -290,7 +295,7 @@ h1 { font-size: clamp(30px, 3.2vw, 44px); font-weight: 460; line-height: 1.16; l
 .section-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
 .work-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; margin-bottom: 23px; border-block: 1px solid var(--line); }
 .filter-group, .view-group { display: flex; align-items: center; gap: 4px; }
-.filter-button { padding: 6px 11px; border-radius: 5px; background: transparent; font: 11px/1.7 var(--mono); color: var(--muted); transition: color .2s, background .2s; white-space: nowrap; }
+.filter-button { padding: 6px 11px; border-radius: var(--radius-control); background: transparent; font: 11px/1.7 var(--mono); color: var(--muted); transition: color .2s, background .2s; white-space: nowrap; }
 .filter-button > span { margin-left: 5px; font-size: 10px; opacity: .65; }
 .filter-button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
 .filter-button:is(:hover, :focus-visible) { background-color: var(--action-hover); color: var(--action-ink); }
@@ -451,9 +456,8 @@ h1 { font-size: clamp(30px, 3.2vw, 44px); font-weight: 460; line-height: 1.16; l
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--surface);
+  border-radius: var(--radius-pill);
+  background: var(--pill-active);
   transition: background .18s ease;
 }
 .case-overlay-close:is(:hover, :focus-visible) { background-color: var(--action-hover); }
@@ -733,3 +737,73 @@ figcaption, .media-note { font: var(--body-copy); color: var(--muted); margin-to
 /* Keep portrait mock-ups from dominating the case-study reading flow.
    The image viewer still opens the full original artwork. */
 .case-section > .full img { max-height: 560px; object-fit: contain; }
+
+/* One shared top dock, centered independently of the theme control. */
+.header-inner:has(.portfolio-dock) {
+  justify-content: center;
+  padding-inline: var(--gutter);
+}
+
+.primary-nav.portfolio-dock {
+  align-items: stretch;
+  inline-size: max-content;
+  max-inline-size: 100%;
+  white-space: nowrap;
+}
+
+.portfolio-dock > a {
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.dock-profile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-inline-end: 3px;
+}
+
+.primary-nav .dock-home { display: grid; padding: 3px; }
+.dock-home img { border-radius: 6px; filter: grayscale(1); }
+
+.dock-role {
+  position: absolute;
+  inset-block-start: calc(100% + 6px);
+  inset-inline-start: 50%;
+  z-index: 1;
+  padding: 5px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--pill-active);
+  color: var(--text);
+  font: 10px/1.5 var(--mono);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -3px);
+  pointer-events: none;
+  transition: opacity .18s var(--pill-ease), transform .18s var(--pill-ease),
+    visibility 0s linear .18s;
+}
+
+.dock-home:focus-visible + .dock-role {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition-delay: 0s;
+}
+
+@media (hover: hover) {
+  .dock-home:hover + .dock-role {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+    transition-delay: 0s;
+  }
+}
+
+@media (max-width: 680px) {
+  .portfolio-dock > a { padding-inline: clamp(6px, 2.3vw, 12px); }
+}
+@media (max-width: 390px) {
+  .header-inner:has(.portfolio-dock) { padding-block-start: 54px; }
+}

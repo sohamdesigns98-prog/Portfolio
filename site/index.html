@@ -17,37 +17,67 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23222420'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-size='27' fill='white'%3Esm%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="../assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=project-covers">
+  <link rel="stylesheet" href="./style.css?v=avatar-dock">
+  <link rel="stylesheet" href="home-archipelago.css">
   <!-- Apply a saved theme before the first paint; storage may be unavailable. -->
-  <script>try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-minimal-theme')||'light';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('hero-intro')}catch{}</script>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-minimal-theme')||'light'}catch{}</script>
+  <script src="./main.js?v=project-covers" defer></script>
   <script src="../assets/pixel-play/pixel-play.js?v=hero6" defer></script>
   <script src="../assets/gsap/gsap.min.js" defer></script>
-  <script src="./main.js?v=project-covers" defer></script>
+  <script type="module" src="home-archipelago.js"></script>
 </head>
 <body class="home-page">
+<noscript><style>.archipelago-stage + .home-strip { --dock-opacity: 1; }</style></noscript>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <button class="icon-button theme-toggle theme-dock" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
 <header class="site-header" hidden>
   <div class="header-inner">
-    <a class="identity" href="index.html" aria-label="Soham Mundhe, home">
-      <img src="../assets/about-04.jpeg" alt="Soham Mundhe" width="36" height="36">
-      <span><strong>Soham Mundhe</strong><span class="identity-role">Design Engineer</span></span>
-    </a>
-    <nav class="primary-nav" aria-label="Main navigation"><a href="work.html">Work</a><a href="visual-exploration.html">Lab</a><a href="about.html">About</a><a href="resume.html">Résumé</a></nav>
+    <nav class="primary-nav portfolio-dock" data-portfolio-dock aria-label="Main navigation">
+      <div class="dock-profile">
+        <a class="dock-home" href="index.html" aria-label="Soham Mundhe, home" aria-describedby="dock-role"><img src="../assets/about-04.jpeg" width="24" height="24" alt=""></a>
+        <span class="dock-role" id="dock-role" role="tooltip">Design Engineer</span>
+      </div>
+      <a href="work.html">Work</a><a href="visual-exploration.html">Lab</a><a href="about.html" aria-current="page">About</a><a href="resume.html">Résumé</a>
+    </nav>
   </div>
 </header>
-<main id="main-content" class="page-container">
-<section class="home-hero">
-  <h1><span class="hero-line">Go by the looks,</span><span class="hero-line">I make them say a lot.</span></h1>
-  <div class="hero-tree"><pixel-play trees="maple" wind="breezy" aria-label="A green pixel tree. Tap it, or drag a branch."></pixel-play></div>
+<main id="main-content">
+<div class="archipelago-stage">
+<section class="archipelago-hero" aria-labelledby="archipelago-title">
+  <h1 class="sr-only" id="archipelago-title" tabindex="-1">Soham Mundhe — Interaction &amp; Product Designer</h1>
+  <div class="archipelago-scene" data-archipelago-scene></div>
+  <div class="archipelago-intro" data-archipelago-intro>
+    <div class="archipelago-lockup">
+      <div class="archipelago-tree"><img src="../assets/home-opening-maple.png" width="228" height="191" alt=""></div>
+      <p class="archipelago-quote"><span>Go by the looks</span> <span>I make them say a lot</span></p>
+      <p class="archipelago-signature">©sohammundhe</p>
+    </div>
+    <button class="archipelago-scroll" type="button" hidden>Explore ↓</button>
+  </div>
+  <div class="archipelago-fallback" data-archipelago-fallback hidden>
+    <p class="archipelago-quote">Four places, one practice</p>
+    <p>Filmmaking, advertising in Mumbai, product design in Bangalore, and interaction design in Sydney.</p>
+    <a href="#home-projects">Explore projects ↓</a>
+  </div>
+  <aside class="archipelago-detail" id="archipelago-detail" aria-labelledby="archipelago-detail-title" hidden>
+    <button class="archipelago-close" type="button" aria-label="Close chapter">×</button>
+    <h2 id="archipelago-detail-title" tabindex="-1"></h2>
+    <dl>
+      <div><dt>Role</dt><dd data-detail-role></dd></div>
+      <div><dt>Timeframe</dt><dd data-detail-time></dd></div>
+    </dl>
+    <p data-detail-summary></p>
+    <a data-detail-link></a>
+  </aside>
 </section>
-<nav class="home-strip" aria-label="Portfolio and projects">
+</div>
+<nav class="home-strip" data-portfolio-dock id="home-projects" aria-label="Portfolio and projects">
   <div class="home-strip-identity">
     <a class="home-strip-profile" href="about.html" aria-controls="home-profile-links" aria-expanded="false">
       <img src="../assets/about-04.jpeg" alt="" width="24" height="24">
-      <span>Soham Mundhe</span>
+      <span class="home-profile-name">Soham Mundhe</span><span class="home-profile-short" aria-hidden="true">Soham</span>
     </a>
-    <div class="home-strip-links" id="home-profile-links" hidden><a href="about.html">About</a><a href="resume.html">Résumé</a><a href="mailto:sendtosoham@gmail.com">Reach out</a></div>
+    <div class="home-strip-links" id="home-profile-links" hidden><a href="work.html">Work</a><a href="about.html">About</a><a href="visual-exploration.html">Lab</a><a href="resume.html">Résumé</a><a href="mailto:sendtosoham@gmail.com">Reach out</a></div>
   </div>
   <div class="home-strip-projects">
     <ul class="home-strip-track" aria-label="Selected projects">
@@ -55,7 +85,7 @@
         <a href="koolio-case-study.html">
           <span class="home-strip-title">Koolio</span>
           <span class="home-strip-thumb project-cover--koolio">
-            <img src="../assets/Koolio_casestudy%20Display.png" alt="" draggable="false">
+            <img src="../assets/Koolio_casestudy%20Display.png" alt="" draggable="false" loading="lazy" decoding="async">
           </span>
         </a>
       </li>
@@ -63,7 +93,7 @@
         <a href="kiwi-case-study.html">
           <span class="home-strip-title">Kiwi</span>
           <span class="home-strip-thumb project-cover--kiwi">
-            <img src="../assets/Kiwi_casestudy%20Display.png" alt="" draggable="false">
+            <img src="../assets/Kiwi_casestudy%20Display.png" alt="" draggable="false" loading="lazy" decoding="async">
             <video data-preview-src="../assets/kiwi-case-study-22.mp4" preload="none" muted loop playsinline aria-hidden="true"></video>
           </span>
         </a>
@@ -72,7 +102,7 @@
         <a href="manthan-case-study.html">
           <span class="home-strip-title">Manthan School</span>
           <span class="home-strip-thumb">
-            <img src="../assets/home-03.png" alt="" draggable="false">
+            <img src="../assets/home-03.png" alt="" draggable="false" loading="lazy" decoding="async">
           </span>
         </a>
       </li>
@@ -80,7 +110,7 @@
         <a href="tipsy-tiger.html">
           <span class="home-strip-title">Tipsy Tiger</span>
           <span class="home-strip-thumb">
-            <img src="../assets/tipsy-tiger-13.jpg" alt="" draggable="false">
+            <img src="../assets/tipsy-tiger-13.jpg" alt="" draggable="false" loading="lazy" decoding="async">
           </span>
         </a>
       </li>
@@ -88,7 +118,7 @@
         <a href="lab/minisynth/index.html">
           <span class="home-strip-title">MiniSynth</span>
           <span class="home-strip-thumb">
-            <img src="../assets/lab-minisynth.jpg" alt="" draggable="false">
+            <img src="../assets/lab-minisynth.jpg" alt="" draggable="false" loading="lazy" decoding="async">
           </span>
         </a>
       </li>
@@ -96,7 +126,7 @@
         <a href="lab/still-here/index.html">
           <span class="home-strip-title">Still Here</span>
           <span class="home-strip-thumb">
-            <img src="../assets/lab-still-here.jpg" alt="" draggable="false">
+            <img src="../assets/lab-still-here.jpg" alt="" draggable="false" loading="lazy" decoding="async">
           </span>
         </a>
       </li>
@@ -104,7 +134,7 @@
         <a href="lab/veil/index.html">
           <span class="home-strip-title">Procedural Growth Organism</span>
           <span class="home-strip-thumb">
-            <img src="../assets/lab-veil.jpg" alt="" draggable="false">
+            <img src="../assets/lab-veil.jpg" alt="" draggable="false" loading="lazy" decoding="async">
             <video data-preview-src="../assets/procedural-growth-organism-preview.mp4" preload="none" muted loop playsinline aria-hidden="true"></video>
           </span>
         </a>
@@ -113,7 +143,7 @@
         <a href="lab/field-station/index.html">
           <span class="home-strip-title">Field Station</span>
           <span class="home-strip-thumb">
-            <img src="../assets/lab-field-station.jpg" alt="" draggable="false">
+            <img src="../assets/lab-field-station.jpg" alt="" draggable="false" loading="lazy" decoding="async">
           </span>
         </a>
       </li>

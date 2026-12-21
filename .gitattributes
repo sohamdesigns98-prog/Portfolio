@@ -1,0 +1,2 @@
+# Three.js ships upstream GLSL whitespace in the generated bundle.
+site/archipelago-scene.js whitespace=-blank-at-eol,-space-before-tab

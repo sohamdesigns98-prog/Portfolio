@@ -33,9 +33,5 @@ await copy(join(root, "assets"), join(dist, "assets"));
 await copy(join(site, "assets"), join(dist, "site", "assets"));
 await copy(join(root, "site-framer"), join(dist, "site-framer"));
 
-const aboutMedia = ["photo-10.jpg", "about-03.jpg", "about-02.jpg", "motion-02.mp4", "motion-02.jpg"];
 const mediaPath = join("public", "float", "media");
-await mkdir(join(dist, mediaPath), { recursive: true });
-for (const file of aboutMedia) {
-  await copy(join(root, mediaPath, file), join(dist, mediaPath, file));
-}
+await copy(join(root, mediaPath), join(dist, mediaPath));

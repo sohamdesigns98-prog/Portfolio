@@ -1,5 +1,146 @@
 # Portfolio status
 
+## 2026-12-21 · Main release commit
+
+- Prepared the verified Vercel release for `main` using the audited file set below. The commit excludes the local source MOVs, scratch JPEGs, and extracted case study drafts. Added a narrow Git whitespace exception for the generated Three.js bundle to preserve its upstream shader text. All 26 standalone Lab files remain unchanged.
+
+## 2026-12-21 · Final Vercel pre-push verification
+
+- Tested an isolated candidate from the existing tracked changes, seven new top-level site scripts/styles, `src/archipelago/`, and the six new runtime assets `assets/cat sprite.png`, `assets/home-opening-maple.png`, `assets/filmmaking-set.jpg`, `assets/kiwi-ui.png`, `assets/koolio-ui.png`, and `assets/uts-mark.png`. Include those new paths with the reviewed tracked changes. The candidate excluded the local MOVs, four scratch JPEGs, and `extracted-case-studies/`. The eight pending tracked image deletions leave no unresolved published references. No Git paths were staged, committed, or pushed during verification.
+- Password/token/private-key patterns and absolute local-file path checks on 1,394 tracked and non-ignored working files returned no matches. The Git index had no tracked ignore files, `.DS_Store`, or `.env` files. All 26 standalone Lab files match HEAD in source and published output.
+- Build, lint, supplemental script syntax and diff checks passed. Scanned 3,265 HTML/CSS/JS references for exact-case local targets. A Vercel-shaped local Chromium/HTTP run verified Home, Mini-Island, About, Work, all four case studies, Résumé, Lab and Experimentation. The four standalone demo routes and archive returned HTTP 200, and a nested missing URL served the branded 404 with working root links and HTTP 404. The only unresolved local endpoint is Still Here’s optional `POST /api/wallet-pass`, which has no static backend.
+- Verified both encoded case-study cover paths and all six Mini-Island texture paths. `Procedural Growth Organism.mov` has the exact expected local source filename. The build excludes MOV source files and serves `procedural-growth-organism-preview.mp4`, which passed an HTTP 206 range request. The release contains 1,245 files, totaling 334.5 MB, with a largest file of 20.7 MB.
+- Vercel needs Root Directory `site` and access to files outside it for `assets/`, `site-framer/`, and `public/float/media/`. Keep **Include source files outside of the Root Directory in the Build Step** enabled. Git deployments use the checked-in scene bundle, `node build-static.mjs`, and `dist`. Vercel project settings, deployment, and the GoDaddy DNS records shown in Vercel Domains still need verification on the live project.
+
+## 2026-12-21 · About dates removed
+
+- Removed the calendar years from the About prose in `site/about.html` and retained the education and work details. Verified the generated About page matches the source. Static packaging, lint, and diff checks passed. The standalone Lab files remain unchanged.
+
+## 2026-12-21 · About sans typography and wider jumper offset
+
+- Updated `site/about-story.css` and its reference in `site/about.html`. All About content uses the shared Geist sans stack, keeping the titleless 55ch prose at 1.95 line height. The desktop grid allows a 64 px gap between the jumpers and prose, with a wider centered frame to preserve page margins. Small screens keep the existing horizontal jump strip.
+- Verified computed font, width, spacing, active-section tracking, sticky-header clearance, and responsive collapse in both themes at desktop and mobile widths in Chromium. Build, packaging, lint, and diff checks passed with zero console or request errors. All 26 standalone Lab files match HEAD in source and build.
+
+## 2026-12-21 · Avatar Home link and airier About prose
+
+- Updated the shared header templates in `site/index.html`, `site/about.html`, `site/work.html`, `site/visual-exploration.html`, `site/resume.html`, the four case studies, Experimentation, and 404, plus `site/style.css`. The avatar links Home and reveals Design Engineer only on pointer hover or visible keyboard focus, without affecting dock width. The centered text tabs read Work, Lab, About, Résumé. The homepage’s animated preview uses the same labels and the theme control remains separate.
+- Removed visible section headings from `site/about.html` and adjusted `site/about-story.css` for 55ch Geist Mono prose and 1.95 line height, with more space between paragraphs. The text and dates remain intact. The separate chapter jumpers still link to the corresponding paragraphs and track the active section.
+- Verified hover and keyboard reveal, stable dock geometry, the avatar Home link and animated About handoff, both themes, and mobile jumpers in Chromium. Build, static packaging, lint, and diff checks passed with zero console or request errors. All 26 standalone Lab files match HEAD in source and build.
+
+## 2026-12-21 · Borderless pills and softer docking motion
+
+- Updated `site/portfolio-ui.css`, `site/style.css`, `site/work-cards.css`, and `site/home-archipelago.css`. Work category tabs and shared navigation sit on a transparent, borderless base with a theme-aware active tint. Portrait and like pills, theme and close controls, and menu items use shared 14 px or full-pill corner tokens. Keyboard focus rings remain visible.
+- Updated `site/main.js` and `site/home-archipelago.js`. Work tabs and active routes use the same ease-out indicator slide. The cross-page glide uses the shared CSS ease-out, and Home uses GSAP ease-outs for collapse, rise, and elongation. Reduced motion bypasses animated movement.
+- Verified Work filters and likes, active nav styling on Lab, About, Résumé, and Koolio, the Home collapse and return glide, both themes, keyboard focus, and mobile reduced motion in Chromium. Build, static packaging, lint, and diff checks passed with zero browser console or request errors. All 26 standalone Lab files match HEAD in source and build.
+
+## 2026-12-21 · About type parity and case-study covers
+
+- Updated `site/about.html`, `site/about-story.css`, and `site/about-story.js`. About uses the résumé’s shared body and heading styles while preserving the prose and dates. Added a sticky six-link section index with active tracking and a measured offset for the dock and mobile jump strip.
+- Moved each existing lead figure directly below its title in `site/koolio-case-study.html`, `site/kiwi-case-study.html`, `site/manthan-case-study.html`, and `site/tipsy-tiger.html`. Updated `site/case-editorial.css` for natural-ratio hero framing and `site/main.js` to preserve image zoom in the new position. All four original asset names and capitalizations resolve in the static build.
+- Verified identical computed family, size, weight, letter spacing, and line height for matching résumé and About roles. Tested all section jumps and active states, mobile and reduced motion, all four title-to-cover placements and image zoom, and both themes in Chromium. Build, packaging, lint, and diff checks passed with zero console or request errors. All 26 standalone Lab files match HEAD in source and build.
+
+## 2026-12-21 · Centered Profile dock and click choreography
+
+- Updated `site/index.html`, `site/main.js`, `site/home-archipelago.js`, and `site/home-archipelago.css`. The homepage Profile click locks interaction, retracts the thumbnails, and shrinks the label to Soham. The compact pill glides up as the hero moves slightly, then expands into the centered header before navigation. About uses the settled session handoff. Reduced motion follows the link immediately.
+- Updated `site/style.css` and the About, Work, Visual Exploration (Lab), Résumé, four case study, Experimentation, and 404 header templates. The unified top pill contains Profile with the Design Engineer subtitle, Work, Lab, and Résumé. Its avatar links to Home, and the theme control stays separate in the top-right.
+- Recorded the three beats and interaction lock in Chromium. Verified settled About navigation, centered active tabs, dark mode, reduced-motion mobile, and zero console or request errors. Build, static packaging, lint, and diff checks passed. All 26 standalone Lab files match HEAD in source and build.
+
+## 2026-12-21 · Mini-Island input during construction
+
+- Updated `site/home-archipelago.css` and `site/home-archipelago.js` so the canvas accepts pointer and keyboard input as soon as the opener fades. Users can orbit, zoom on hover, and select islands once their shore emerges, while the build clock and actor animations continue. R works during construction and after settling.
+- Updated `src/archipelago/config/camera.ts` and `src/archipelago/embed/mountArchipelago.ts`, then regenerated `site/archipelago-scene.js`. Manual input permanently cancels the current chapter glide, the next explicit selection can start a new glide, and resize preserves the glide’s zoom scale. Kept the overview zoom floor, browser zoom shortcuts, and reduced-motion behavior.
+- Verified actual mid-build orbit, hover zoom, a Filmmaking raycast/selection, glide cancellation, unchanged camera pose on settle, and R replay in local desktop Chromium. Also checked the mobile reduced-motion path. Build, packaging, lint, and diff checks passed with zero console or request errors. All 26 standalone Lab files match HEAD in source and build.
+
+## 2026-12-21 · Plain-prose About
+
+- Simplified `site/about.html` and `site/about-story.css` to an unadorned Geist Mono reading column. The introduction and five curiosity paragraphs keep their original narrative, with selected résumé dates folded into the prose. Removed displayed headings, the chapter rail and numbered labels, links, footer, media, captions, and content dividers. Removed the unused `site/about-story.js`. The shared header and theme toggle remain in place.
+- Verified six paragraphs and no links, media, rules, or display fonts in the About content, plus the shared header, both themes, and reduced motion at desktop and mobile widths in Chromium. Build, static packaging, lint, and diff checks passed with zero browser console or request errors. All 26 standalone Lab files match HEAD in source and build.
+
+## 2026-12-21 · Editorial About timeline
+
+- Rebuilt `site/about.html` around the full five-part curiosity story and its original photo, artwork, and motion previews. Updated `site/about-story.css` and `site/about-story.js` with the résumé’s three-column cadence, Instrument Serif headings, Geist Mono body text, hairlines, and right-aligned résumé dates. Photography remains undated. The shared dock and theme control are intact, with a compact social footer.
+- Added a sticky numbered chapter rail on desktop and a horizontally scrollable chapter strip on mobile. Native anchors handle direct links and reduced motion, while scroll position updates the current chapter.
+- Verified all five anchor jumps, active chapter tracking, direct links, year alignment, both themes, reduced motion, and video playback in the local Chromium preview at 1440 and 390 px. Build, static packaging, lint, script syntax, and diff checks passed with zero browser console or request errors. All 26 standalone Lab files match HEAD in source and build.
+
+## 2026-12-21 · One-shot landing choreography
+
+- Updated `site/index.html`, `site/home-archipelago.css`, and `site/home-archipelago.js`. The maple, two Instrument Serif lines, and mono signature enter with a slower stagger and hold at rest. One downward wheel tick, swipe, keyboard trigger, or Explore activation starts a smooth fade. Subsequent gestures have no effect on the timeline.
+- Updated `src/archipelago/embed/mountArchipelago.ts`, `src/archipelago/effects/buildTimeline.ts`, and `src/archipelago/scene/ArchipelagoScene.ts`, and regenerated `site/archipelago-scene.js`. The renderer warms during the opener and starts its clock after the fade. Clouds and islands keep moving without further input. Once the map settles, a GSAP timeline brings in the compact pill, holds briefly, and expands the strip. R replays the build without replaying the opener or retracting the dock. Cross-page docking still runs independently and reduced motion skips the motion.
+- Verified a single 12 px wheel tick in Chromium, the compact hold and full elongation, repeated wheel input, R replay, About return, mobile reduced motion, and the WebGL fallback. Zero browser console or request errors. Build, static packaging, lint, and diff checks passed. All 26 standalone Lab files match HEAD in source and build.
+
+## 2026-12-21 · Scroll-scrubbed landing and expanding dock
+
+- Updated `site/index.html`, `site/home-archipelago.js`, and `site/home-archipelago.css`. Home stays viewport-locked while wheel, swipe, or keyboard input scrubs a reversible sequence. The maple and quote fade, clouds move outward, islands build to the current position, and the compact Soham Mundhe pill appears before expanding to show the project tiles. Explore and reduced motion can advance the full sequence. Project links and the About destination remain native links.
+- Updated `src/archipelago/effects/buildTimeline.ts`, `src/archipelago/scene/ArchipelagoScene.ts`, and `src/archipelago/world/clouds.ts`, and rebuilt `site/archipelago-scene.js`. The initial build accepts scroll progress, while R replays construction on its own clock and keeps the existing camera framing and limits.
+- Updated `site/main.js` so the shared dock interpolates its source and destination widths while moving between the bottom of Home and the subpage header. Return navigation restores the expanded dock. Reduced motion skips the glide.
+- Verified desktop and mobile Chromium previews, partial build hold, backwards scrubbing, compact-to-expanded width, R replay, About/case study/Lab links and the return glide, with zero console or request errors. Build, static packaging, lint, and diff checks passed. All 26 standalone Lab files match HEAD in source and build.
+
+## 2026-12-21 · One-viewport home and shared navigation dock
+
+- Updated `site/index.html`, `site/home-archipelago.css`, and `site/home-archipelago.js`. The homepage fits within 100dvh and the project strip stays at the bottom. The opener reads “Go by the looks” / “I make them say a lot.” Wheel-down, swipe-up, keyboard or the Explore control reveal the island without scrolling the document. Removed the top-left identity and Chapters launcher. Island selection can still open a detail drawer, and the theme control stays top-right.
+- Updated `site/main.js`, `site/style.css`, and the top-level portfolio headers to use a shared navigation dock. Home shows the portrait pill and thumbnails and includes Work in the pill menu. The subpage dock uses the existing navigation links and active states. The full dock glides between bottom and top across standard and clean URLs, without blur. Reduced motion skips the animation.
+- Verified the 1280 × 800 desktop and 390 × 844 mobile previews in Chromium. The homepage had zero vertical scroll, Home ↔ Work/Lab/Résumé animated in both directions, and reduced motion switched immediately. No browser console or request errors. Build, static packaging, lint, and diff checks passed. All 26 standalone Lab files match HEAD in source and build.
+
+## 2026-12-21 · Three-stage homepage
+
+- Updated `site/index.html`, `site/home-archipelago.css`, and `site/home-archipelago.js`. Restored the larger interactive Pixel Play maple above the scroll-held quote, using the existing still for reduced motion and loading. The opener, Mini-Island, and the eight-thumbnail strip are the three visible stages. Removed Selected Work, About, and Contact sections from the landing page while retaining navigation in the strip.
+- Collapsed the Chapters control by default and reserved separate canvas and drawer space on desktop and mobile. Limited zoom-out to the overview and progressively limited camera panning near that floor. Feathered the ocean rim and canvas edges to the same paper color. The pixel pass uses integer grid samples from the device-pixel-sized render target.
+- Updated `src/archipelago/config/camera.ts`, `src/archipelago/effects/pixelPass.ts`, and `src/archipelago/engine/render/shaders/composite.ts`, and regenerated `site/archipelago-scene.js`. Build, static packaging, lint, and diff checks passed. Verified the local Chromium preview at 1440 and 390 px, including tree interaction, scroll reveal, drawer/strip clearance, captured ocean edges, DPR 1 and 2 buffer sizing, repeated zoom-out, and reduced motion. Zero browser errors or failed requests. All 26 standalone Lab files match HEAD in source and build.
+
+## 2026-12-21 · Scroll-held homepage opener
+
+- Updated `site/index.html`, `site/home-archipelago.css`, and `site/home-archipelago.js`. The smaller two-line Instrument Serif quote and mono signature sit below the original Pixel Play maple, exported as the transparent `assets/home-opening-maple.png`. The bitmap preserves the original artwork with a lightweight, still pose.
+- Removed the timed dismissal. The opener stays visible until native page scroll or activation of the Scroll to explore control. A short sticky runway keeps the stage in view while the lockup fades into Mini-Island. Reduced motion keeps the same scroll trigger and removes the entrance and exit motion. The existing project strip remains directly below the stage.
+- Verified the desktop light and mobile dark previews in Chromium, including the idle hold beyond the old timer, graphic proportions, scroll release, reduced motion, Mini-Island readiness, and eight project tiles. No browser console or request errors. Build, static packaging, lint, and diff checks passed. All 26 standalone Lab files match the tracked originals in source and build.
+
+## 2026-12-21 · Project strip below Mini-Island
+
+- Restored the single horizontal strip immediately below the homepage hero in `site/index.html` and `site/home-archipelago.css`. The Soham Mundhe portrait pill, hairline divider, and eight rounded tiles share one row. The strip is centered on desktop and the tiles scroll horizontally next to the fixed pill on narrow screens. The pill keeps its About destination and hover menu, which now includes Lab.
+- Reused the existing project links, title reveals, hover videos, lift, and scroll handlers. Selected Work, About, and Contact remain below the strip.
+- Verified the local Chromium build in both themes, the thumbnail order and alignment, portrait dropdown, video start and pause, project navigation, mobile scrolling, and reduced motion. Build, static packaging, lint, and diff checks passed with zero browser console or request errors. All 26 standalone Lab files match the tracked originals in source and build.
+
+## 2026-12-21 · Homepage Mini-Island archipelago
+
+- Replaced the homepage tree with a full-bleed paper stage. The Instrument Serif quote and tiny mono signature animate in and fade over the start of the archipelago build. Skip and reduced-motion entry are available. The four-island scene keeps its ocean, taxis, boats, clouds, Sydney dolphins, and R construction replay. Enabled Mini-Island’s zoom-aware pixel pass. The initial overview retains the upstream framing on desktop and mobile.
+- The identity and toggleable chapter controls appear after construction. Explicit chapter selection glides the camera and opens the role, timeframe, summary, and related link. Overview and drawer dismissal return to the map. The Work, Lab, Résumé, and Profile menu sits below the hero, followed by semantic Selected Work, About, and Contact sections. The scene pauses offscreen after construction, disposes on pagehide, remounts from browser history, and falls back to paper and text if WebGL or the scene fails.
+- Updated `site/index.html`, `package.json`, and `package-lock.json`. Added `site/home-archipelago.css`, `site/home-archipelago.js`, and the generated `site/archipelago-scene.js`. Vendored the licensed scene from Mini-Island at `a8592f5252c6af88fc0dc67a111b1689eada49f9` under `src/archipelago/`. Use `npm run build:archipelago` to regenerate the approximately 821 KiB module. Its Three.js version is isolated from Float's existing dependency. The Vercel build copies the checked-in module and installs no dependencies.
+- Added the four upstream assets `assets/uts-mark.png`, `assets/kiwi-ui.png`, `assets/koolio-ui.png`, and `assets/filmmaking-set.jpg`. Reused the byte-identical `assets/manthan-case-study-02.svg` and `assets/tipsy-tiger-13.jpg`. All six inputs match the upstream files and the production output, including exact case. Preview with `node site/build-static.mjs` followed by `npx serve site/dist` so the asset URLs match Vercel’s root layout.
+- Verified Chromium desktop and 390 px mobile framing, intro and skip, all four chapter controls, drawer dismissal and camera reset, pixel-pass zoom, replay, resource disposal/remount, reduced motion, and fallback without WebGL. The live build made no failed requests and logged no console errors. TypeScript, build, static packaging, lint, and 13 upstream scene checks passed. All 26 standalone Lab files match the tracked originals in source and build.
+
+## 2026-12-21 · Résumé pixel cat
+
+- Added a 36 × 32 px canvas on the divider beside Soham Mundhe in `site/resume.html`, with scoped `site/resume-cat.css` and `site/resume-cat.js`. It uses the existing transparency in `assets/cat sprite.png` and samples each pose with a common foot baseline. The cat walks the available rule at 140 ms per frame, sits, crouches and curls up, then wakes and walks back. Reduced motion shows the first frame and hidden tabs pause the loop.
+- Verified grounded pixels and transparent edges in the local Chromium preview, including desktop dark mode, mobile light and dark, all eight poses, the nap hold, the return pass, and the reduced-motion freeze. Zero console or request errors. Build, static packaging, lint, and the new script syntax checks passed. All 26 standalone Lab files match the tracked originals in source and build.
+
+## 2026-12-20 · Work card spacing
+
+- Updated `site/work-cards.css` with symmetrical 16–24 px outer padding and a 12–18 px internal gap. The wide feature slots receive up to 24 px, narrower slots use 16–20 px, and mobile uses 16 px. Images now set their frame height at their native ratios, so Kiwi and the other covers have no extra space inside the frame. The media, title, description, and like pill share a left edge. The stagger, borderless hover tint, filters, and GSAP likes remain in place.
+- Measured every card in Chromium at 390, 768, 1440, and 1600 px in both themes, including Koolio, Kiwi, Procedural Growth Organism, and Field Station. Equal insets, all category filters, like persistence, keyboard focus, and reduced motion passed with zero console or request errors. Build, static packaging, lint, and diff checks passed. All 26 standalone Lab files match the tracked originals in source and build.
+
+## 2026-12-20 · Borderless Work cards
+
+- Updated `site/work-cards.css` so cards and their media wells are transparent and borderless at rest. Kept the rounded padding and uncropped media, with a soft darkening in light mode and a faint lifted tint in dark mode on pointer hover or keyboard focus. The keyboard focus ring stays visible and the surface changes immediately with reduced motion.
+- Verified both themes in the local Chromium preview, including the Field Station media edge, keyboard focus, desktop and mobile layout, centered filters, and GSAP heart animation and persistence. Zero console or request errors. Build, static packaging, lint, and diff checks passed. All 26 standalone Lab files match the tracked originals in source and build.
+
+## 2026-12-20 · Staggered Work index
+
+- Replaced the uniform Work grid with repeating wide/narrow and inset/wide editorial pairings inspired by Visual Exploration. Desktop uses varied card widths, media ratios, corner radii, vertical offsets, and generous gaps. At 680px and below, cards stack in one column. The centered tabs, uncropped media, project titles, short descriptions, and preview links stay in place.
+- Filters reassign slots based on the visible cards. Cards that stay on-screen glide to their new positions, while returning cards fade in. Rapid filter changes cancel superseded motion and reduced motion updates the layout immediately. Likes still animate with GSAP and persist per browser. The button now stops click propagation.
+- Updated `site/work-cards.css`, `site/main.js`, `site/work-likes.js`, and `site/work.html`. Verified all four filters at 1440 × 900 and 390 × 844 in the local `serve` preview, including filter motion, likes, reduced motion, project preview dismissal, hover video, and no console or request errors. Build, static packaging, lint, and diff checks passed. All 26 standalone Lab files match the tracked originals in the source and build.
+
+## 2026-12-20 · Work index cards and likes
+
+- Centered All, Product, Brand, and Interactive directly below the shared header. Removed the visible Work heading, project count, divider, and grid/list switch. Filter results are still announced to screen readers.
+- Rebuilt all eight cards with a rounded media frame that preserves image and video proportions, a slash-prefixed title, and a short description. Each project link still opens its existing preview, and the Procedural Growth Organism hover video still plays and pauses on hover.
+- Added independent GSAP heart buttons. They fill red on like, show a local 0 or 1 count, and remember reactions in the visitor’s browser. Buttons work for the current visit if storage is blocked and switch instantly under reduced motion.
+- Changed `site/work.html` and `site/main.js`, and added `site/work-cards.css` and `site/work-likes.js`. Verified the deployment-shaped local preview with `serve` in Chromium at desktop and mobile widths, including all four filters, all eight covers, hover video, like animation, persistence, storage fallback, dark mode, reduced motion, and modal keyboard dismissal and focus return. Zero console or request errors. Build, static packaging, lint, new-script syntax, and diff checks passed. The 26 standalone Lab files match the tracked originals.
+
+## 2026-12-20 · About moodboard canvas
+
+- Rebuilt About as a flat, pannable moodboard centered on the black-and-white `assets/about-04.jpeg` portrait. The board restores the distinct archive photos and both motion studies, with draggable story notes, photos, and hand-drawn SVG callouts. The paper grid uses 30% opacity in both themes. Zoom controls, touch pinch, keyboard movement, photo tooltips, and Reset layout are available. Reset restores each piece’s position, stacking order, and the camera. Reduced motion displays the handwriting immediately and resets without tweening.
+- Updated `site/about.html`, `site/about-story.css`, `site/about-story.js`, and `site/build-static.mjs`. The Vercel build now copies the existing Float media directory for the moodboard. The photos and sketches still use the existing project assets.
+- Verified the deployment-shaped local preview in Chromium at desktop and mobile widths. Tested panning, wheel scrolling, pinch zoom, keyboard movement, dragging photos, notes and annotations, photo tooltips, both themes, stroke animation, and reset. All About media returned HTTP 200, and the browser reported no page exceptions or failed local requests. The static build, lint, and diff checks passed. All 26 standalone Lab files match byte for byte.
+
 ## 2026-12-20 · Vercel pre-deployment audit
 
 - Added `site/vercel.json` and `site/build-static.mjs` to publish a static `site/dist` from Vercel’s `site` project root. Added a themed 404 and repointed five missing gallery images to byte-identical archived copies. The archive and shared media ship at their required paths. Source MOV files and the unused Float bundles stay outside the deployment output.

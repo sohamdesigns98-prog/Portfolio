@@ -3,119 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Soham Mundhe’s path through photography, filmmaking, advertising, product design, and design engineering.">
+  <meta name="description" content="Soham Mundhe’s path through photography, filmmaking, advertising, product design, and interaction design.">
   <meta name="color-scheme" content="light dark">
-  <title>Chasing curiosities — Soham Mundhe</title>
+  <title>About — Soham Mundhe</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23222420'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-size='27' fill='white'%3Esm%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="../assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=pill-docking">
+  <link rel="stylesheet" href="style.css?v=avatar-dock">
   <!-- Apply a saved theme before the first paint; storage may be unavailable. -->
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-minimal-theme')||'light'}catch{}</script>
-  <link rel="stylesheet" href="about-story.css?v=compact-orbit">
-  <script src="main.js?v=pill-docking" defer></script>
-  <script defer src="about-story.js?v=chapter-arc"></script>
+  <link rel="stylesheet" href="about-story.css?v=sans-prose">
+  <script src="main.js?v=clubbed-dock" defer></script>
+  <script src="about-story.js" defer></script>
 </head>
-<body class="about-story-page">
+<body class="about-prose-page">
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header">
   <div class="header-inner">
-    <a class="identity" href="index.html" aria-label="Soham Mundhe, home">
-      <img src="../assets/about-04.jpeg" alt="Soham Mundhe" width="36" height="36">
-      <span><strong>Soham Mundhe</strong><span class="identity-role">Design Engineer</span></span>
-    </a>
-    <nav class="primary-nav" aria-label="Main navigation"><a href="work.html">Work</a><a href="visual-exploration.html">Lab</a><a href="about.html" aria-current="page">About</a><a href="resume.html">Résumé</a></nav>
+    <nav class="primary-nav portfolio-dock" data-portfolio-dock aria-label="Main navigation">
+      <div class="dock-profile">
+        <a class="dock-home" href="index.html" aria-label="Soham Mundhe, home" aria-describedby="dock-role"><img src="../assets/about-04.jpeg" width="24" height="24" alt=""></a>
+        <span class="dock-role" id="dock-role" role="tooltip">Design Engineer</span>
+      </div>
+      <a href="work.html">Work</a><a href="visual-exploration.html">Lab</a><a href="about.html" aria-current="page">About</a><a href="resume.html">Résumé</a>
+    </nav>
   </div>
 </header>
 <button class="icon-button theme-toggle theme-dock" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
-<main id="main-content" class="about-narrative">
-  <section class="about-opening" aria-labelledby="about-title">
-    <div>
-      <p class="about-label">About</p>
-      <h1 id="about-title">Hi, I'm Soham.</h1>
-    </div>
-    <div class="about-opening-copy">
-      <p>I have a terrible habit of chasing curiosities until they turn into careers. Honestly, I didn't plan any of this—I just kept asking "wait, what happens if I push this further?" until one thing bled into the next.</p>
-      <a class="cta" href="#photography">Read the story <span aria-hidden="true">↓</span></a>
-    </div>
-  </section>
-
-  <section class="about-journey" data-about-journey aria-label="Five chapters">
-    <div class="about-stage">
-      <nav class="about-index" aria-label="Chapters">
-        <div class="about-dial">
-          <a href="#photography" aria-label="01 Photography" style="--slot: 0"><span>01</span></a>
-          <a href="#filmmaking" aria-label="02 Filmmaking" style="--slot: 1"><span>02</span></a>
-          <a href="#design-and-advertising" aria-label="03 Design and Advertising" style="--slot: 2"><span>03</span></a>
-          <a href="#product-design" aria-label="04 Product Design" style="--slot: 3"><span>04</span></a>
-          <a href="#interaction-design" aria-label="05 Design Engineering" style="--slot: 4"><span>05</span></a>
-        </div>
-      </nav>
-      <div class="about-chapters">
-        <article class="about-chapter" id="photography" aria-labelledby="photography-title">
-          <figure>
-            <img class="about-visual" src="../public/float/media/photo-10.jpg" alt="Sunset seen through trees in a park by the water" loading="lazy">
-            <figcaption>From the photo archive</figcaption>
-          </figure>
-          <div class="about-chapter-copy">
-            <h2 id="photography-title">Photography</h2>
-            <p>It started with photography, I was obsessed with trapping a whole mood inside four rigid edges. Why does 5 PM light hit differently? Why does an off-center frame feel strangely comforting? I spent hours staring through a viewfinder, trying to make stillness loud.</p>
-          </div>
-        </article>
-        <article class="about-chapter" id="filmmaking" aria-labelledby="filmmaking-title">
-          <figure>
-            <img class="about-visual" src="../public/float/media/about-03.jpg" alt="A camera monitor frames an actor while the crew works around the set" loading="lazy">
-            <figcaption>Behind the camera</figcaption>
-          </figure>
-          <div class="about-chapter-copy">
-            <h2 id="filmmaking-title">Filmmaking</h2>
-            <p>Until stillness wasn't enough. I wanted a pulse. I wanted sound, tension, and that tiny gut-punch when a scene cuts at the exact right millisecond. Filmmaking taught me how to hold someone’s attention hostage—bore them for three seconds, and they’re gone.</p>
-          </div>
-        </article>
-        <article class="about-chapter" id="design-and-advertising" aria-labelledby="design-and-advertising-title">
-          <figure>
-            <img class="about-visual about-visual--artwork" src="../public/float/media/about-02.jpg" alt="The WIFE wordmark with a multicolored border and the tagline Your Better Half" loading="lazy">
-            <figcaption>WIFE wordmark</figcaption>
-          </figure>
-          <div class="about-chapter-copy">
-            <h2 id="design-and-advertising-title">Design &amp; Advertising</h2>
-            <p>Then I wanted to know why people care. Making pretty frames was fun, until I realized aesthetics mean nothing if they don't move the needle. Design and advertising pulled me into the messy world of human psychology. Why do we ignore 99% of billboards and randomly fall in love with one? How do you hook a distracted brain in two seconds flat?</p>
-          </div>
-        </article>
-        <article class="about-chapter" id="product-design" aria-labelledby="product-design-title">
-          <figure>
-            <img class="about-visual about-visual--artwork" src="../assets/Koolio_casestudy%20Display.png" alt="White Koolio.ai wordmark on a purple background" loading="lazy">
-            <figcaption>Koolio.ai</figcaption>
-          </figure>
-          <div class="about-chapter-copy">
-            <h2 id="product-design-title">Product Design</h2>
-            <p>So I stopped making people watch, and started making things work. Eventually, I got tired of screaming at clunky apps and bad interfaces. Product design flipped my brain from "look at this" to "how does this actually help you?" Who hid this button? Why does this checkout feel like a maze? Less ego, more empathy.</p>
-          </div>
-        </article>
-        <article class="about-chapter" id="interaction-design" aria-labelledby="interaction-design-title">
-          <figure>
-            <video class="about-visual" src="../public/float/media/motion-02.mp4" poster="../public/float/media/motion-02.jpg" aria-label="Play the motion study" controls muted loop playsinline preload="none"></video>
-            <figcaption class="about-motion-caption">
-              <span>Motion study</span>
-              <button class="cta" type="button" data-motion-toggle hidden>Play clip</button>
-            </figcaption>
-          </figure>
-          <div class="about-chapter-copy">
-            <h2 id="interaction-design-title">Design Engineering</h2>
-            <p>Now, I just make screens feel alive. Interaction design is where every version of me finally shakes hands. The photographer’s eye, the director’s timing, the advertiser’s hook, the problem-solver’s brain. Making technology human one interaction at a time.</p>
-          </div>
-        </article>
-      </div>
-      <nav class="about-step-controls" aria-label="Step navigation" hidden>
-        <span class="about-counter" aria-hidden="true">01 / 05</span>
-        <button type="button" data-direction="-1" aria-label="Previous chapter"><span aria-hidden="true">↑</span></button>
-        <button type="button" data-direction="1" aria-label="Next chapter"><span aria-hidden="true">↓</span></button>
-      </nav>
-    </div>
-  </section>
-  <div class="about-outro">
-    <a class="cta" href="resume.html">Read my résumé ↗</a>
-    <a class="cta" href="mailto:sendtosoham@gmail.com">Say hello ↗</a>
+<main id="main-content" class="about-prose page-container" aria-label="About Soham Mundhe">
+  <nav class="case-nav about-jumpers" aria-label="About sections">
+    <a href="#overview">About</a>
+    <a href="#photography">Photography</a>
+    <a href="#filmmaking">Filmmaking</a>
+    <a href="#design-and-advertising">Design &amp; Advertising</a>
+    <a href="#product-design">Product Design</a>
+    <a href="#interaction-design">Interaction Design</a>
+  </nav>
+  <div class="about-copy">
+    <p class="about-section-jump" id="overview">Hi, I’m Soham. I have a terrible habit of chasing curiosities until they turn into careers. Honestly, I didn't plan any of this—I just kept asking "wait, what happens if I push this further?" until one thing bled into the next.</p>
+    <p class="about-section-jump" id="photography">It started with photography, I was obsessed with trapping a whole mood inside four rigid edges. Why does 5 PM light hit differently? Why does an off-center frame feel strangely comforting? I spent hours staring through a viewfinder, trying to make stillness loud.</p>
+    <p class="about-section-jump" id="filmmaking">Until stillness wasn't enough. I wanted a pulse. I wanted sound, tension, and that tiny gut-punch when a scene cuts at the exact right millisecond. Filmmaking taught me how to hold someone’s attention hostage—bore them for three seconds, and they’re gone. I studied Mass Media at the University of Mumbai.</p>
+    <p class="about-section-jump" id="design-and-advertising">Then I wanted to know why people care. Making pretty frames was fun, until I realized aesthetics mean nothing if they don't move the needle. Design and advertising pulled me into the messy world of human psychology. Why do we ignore 99% of billboards and randomly fall in love with one? How do you hook a distracted brain in two seconds flat? I studied advertising, design and communication at École Intuit Lab, then worked as an art director at Kakkoii.</p>
+    <p class="about-section-jump" id="product-design">So I stopped making people watch, and started making things work. Eventually, I got tired of screaming at clunky apps and bad interfaces. Product design flipped my brain from "look at this" to "how does this actually help you?" Who hid this button? Why does this checkout feel like a maze? Less ego, more empathy. I worked as a product designer at Ownpath.</p>
+    <p class="about-section-jump" id="interaction-design">Now, I just make screens feel alive. Interaction design is where every version of me finally shakes hands. The photographer’s eye, the director’s timing, the advertiser’s hook, the problem-solver’s brain. Making technology human one interaction at a time. I’m studying interaction design at the University of Technology Sydney.</p>
   </div>
 </main>
 </body>

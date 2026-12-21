@@ -204,3 +204,7 @@
   .editorial-case .editorial-contents a,
   .editorial-case .case-section a:not(.cta) { transition: none; }
 }
+
+.editorial-case .case-heading .resume-mast:has(+ .editorial-hero) { margin-bottom: 12px; }
+.editorial-case .editorial-hero { margin: 0 0 clamp(16px, 3vw, 30px); }
+.editorial-case .editorial-hero img { width: 100%; height: auto; object-fit: contain; }

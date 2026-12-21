@@ -1,0 +1,193 @@
+.work-index {
+  --work-card-radius: 22px;
+  --work-card-pad: clamp(16px, 1.25vw, 20px);
+  --work-card-gap: clamp(12px, 1.2vw, 18px);
+  --work-card-highlight: rgb(0 0 0 / .035);
+  --work-like-active: #b82e45;
+}
+
+:root[data-theme="dark"] .work-index {
+  --work-card-highlight: rgb(255 255 255 / .045);
+  --work-like-active: #ff879a;
+}
+
+.work-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin: clamp(16px, 2.4vw, 26px) auto clamp(22px, 3vw, 38px);
+}
+
+.work-filters .filter-button {
+  padding: 8px clamp(8px, 1.4vw, 16px);
+  border-radius: var(--radius-control);
+  font-size: 12px;
+}
+
+.work-filters .filter-button:is([aria-pressed="true"], :hover, :focus-visible) {
+  background: transparent;
+  color: var(--text);
+}
+
+.work-projects {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(24px, 5vw, 76px) clamp(10px, 1.7vw, 24px);
+}
+
+.work-card {
+  --work-card-inner-radius: max(10px, calc(var(--card-radius, var(--work-card-radius)) - var(--work-card-pad)));
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--work-card-gap);
+  min-width: 0;
+  padding: var(--work-card-pad);
+  border: 0;
+  border-radius: var(--card-radius, var(--work-card-radius));
+  background: transparent;
+  transition: background-color .2s ease;
+}
+
+@media (hover: hover) {
+  .work-card:hover { background-color: var(--work-card-highlight); }
+}
+
+.work-card:has(:focus-visible) {
+  background-color: var(--work-card-highlight);
+}
+
+.work-card-link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--work-card-gap);
+  width: 100%;
+  border-radius: var(--work-card-inner-radius);
+}
+
+.work-card .project-image {
+  aspect-ratio: auto;
+  background: transparent;
+  border: 0;
+  border-radius: var(--work-card-inner-radius);
+}
+
+.work-card .project-image img {
+  height: auto;
+  object-fit: contain;
+}
+
+.work-card:hover .project-image img {
+  transform: none;
+}
+
+.work-card-copy {
+  display: grid;
+  gap: var(--work-card-gap);
+}
+
+.work-card-copy h2 {
+  color: var(--text);
+  font-size: clamp(17px, 1.8vw, 21px);
+  font-weight: 530;
+  line-height: 1.2;
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+
+.work-card-copy h2::before {
+  content: "/";
+  content: "/" / "";
+  margin-right: .1em;
+  color: color-mix(in srgb, var(--muted), transparent 32%);
+  font-weight: 400;
+}
+
+.work-card-description {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.work-like {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--pill-active);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+.work-like:hover {
+  background: var(--action-hover);
+  color: var(--text);
+}
+
+.work-like svg {
+  width: 16px;
+  height: 16px;
+  fill: transparent;
+  transition: fill .2s ease, color .2s ease;
+}
+
+.work-like[aria-pressed="true"] svg {
+  fill: currentColor;
+  color: var(--work-like-active);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js-motion .work-card.reveal {
+    transition: background-color .2s ease, opacity .45s, transform .45s;
+  }
+
+  .js-motion .work-card.reveal:focus-within {
+    opacity: 1;
+    transform: none;
+    transition: background-color .2s ease;
+  }
+}
+
+@media (min-width: 681px) {
+  .work-projects {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  /* Repeat the wide/narrow and inset/wide pairings over the visible cards. */
+  .work-projects > :nth-child(4n + 1 of :not([hidden])) {
+    grid-column: 1 / span 7;
+    --card-radius: 24px;
+    --work-card-pad: clamp(20px, 1.6vw, 24px);
+  }
+
+  .work-projects > :nth-child(4n + 2 of :not([hidden])) {
+    grid-column: 9 / -1;
+    margin-block-start: clamp(42px, 7vw, 102px);
+    --card-radius: 18px;
+  }
+
+  .work-projects > :nth-child(4n + 3 of :not([hidden])) {
+    grid-column: 2 / span 4;
+    --card-radius: 20px;
+  }
+
+  .work-projects > :nth-child(4n of :not([hidden])) {
+    grid-column: 8 / -1;
+    margin-block-start: clamp(32px, 5vw, 72px);
+    --card-radius: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-filters .filter-button,
+  .work-card,
+  .work-like,
+  .work-like svg { transition: none; }
+}

@@ -60,24 +60,83 @@ if (heroLines.length && heroTreeFrame && window.gsap && !reducedMotion) {
   }
 }
 
-/* ---- 2. Filter and layout controls share the same project links. ---- */
-const projects = [...document.querySelectorAll('.project-card')];
-const filterButtons = [...document.querySelectorAll('[data-filter]')];
-filterButtons.forEach(button => button.addEventListener('click', () => {
-  const filter = button.dataset.filter;
-  filterButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-  projects.forEach(project => {
-    project.hidden = filter !== 'all' && project.dataset.category !== filter;
+function slidePillIndicator(active, previous, delay = 0) {
+  if (!active || active === previous || motionPreference.matches) return;
+  const to = active.getBoundingClientRect();
+  const from = previous?.getBoundingClientRect();
+  const x = from ? from.left + (from.width - to.width) / 2 - to.left : 0;
+  const y = from ? from.top + (from.height - to.height) / 2 - to.top : 0;
+  active.style.setProperty('--route-offset', `${x}px`);
+  active.style.setProperty('--route-offset-y', `${y}px`);
+  active.style.setProperty('--route-scale', from && to.width ? from.width / to.width : .85);
+  active.style.setProperty('--route-delay', `${delay}ms`);
+  active.classList.remove('is-moving');
+  active.getBoundingClientRect();
+  active.classList.add('is-moving');
+  active.addEventListener('animationend', () => active.classList.remove('is-moving'), { once: true });
+}
+
+/* ---- 2. Restagger the Work cards after filtering. ---- */
+const workProjects = [...document.querySelectorAll('.work-projects .work-card')];
+const filterButtons = [...document.querySelectorAll('.work-filters [data-filter]')];
+const filterStatus = document.querySelector('[data-filter-status]');
+
+if (filterButtons.length) {
+  let filterAnimations = [];
+  const stopFilterMotion = () => {
+    filterAnimations.forEach(animation => animation.cancel());
+    filterAnimations = [];
+  };
+
+  filterButtons.forEach(button => button.addEventListener('click', () => {
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    const filter = button.dataset.filter;
+    const animate = !motionPreference.matches && typeof Element.prototype.animate === 'function';
+    const first = new Map(animate
+      ? workProjects.filter(card => !card.hidden).map(card => [card, card.getBoundingClientRect()])
+      : []);
+    stopFilterMotion();
+
+    const previousButton = filterButtons.find(item => item.getAttribute('aria-pressed') === 'true');
+    filterButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    slidePillIndicator(button, previousButton);
+    workProjects.forEach(card => {
+      card.hidden = filter !== 'all' && card.dataset.category !== filter;
+    });
+
+    const visible = workProjects.filter(card => !card.hidden);
+    const count = visible.length;
+    filterStatus.textContent = `Showing ${count} ${filter === 'all' ? '' : filter + ' '}${count === 1 ? 'project' : 'projects'}.`;
+    if (!animate) return;
+
+    const positions = visible.map(card => [card, card.getBoundingClientRect()]);
+    positions.forEach(([card, last]) => {
+      const previous = first.get(card);
+      if (!previous) {
+        if (card.classList.contains('is-visible') || !root.classList.contains('js-motion')) {
+          filterAnimations.push(card.animate(
+            { opacity: [.35, 1] },
+            { duration: 220, easing: 'ease-out' },
+          ));
+        }
+        return;
+      }
+
+      // Translate independently of the reveal so text and media keep their proportions.
+      const x = previous.left - last.left;
+      const y = previous.top - last.top;
+      if (Math.abs(x) < 1 && Math.abs(y) < 1) return;
+      filterAnimations.push(card.animate(
+        { translate: [`${x}px ${y}px`, '0px 0px'] },
+        { duration: 340, easing: 'cubic-bezier(.2,.75,.25,1)' },
+      ));
+    });
+  }));
+
+  motionPreference.addEventListener('change', event => {
+    if (event.matches) stopFilterMotion();
   });
-  const count = projects.filter(project => !project.hidden).length;
-  document.querySelector('[data-project-count]').textContent = `${String(count).padStart(2, '0')} ${count === 1 ? 'project' : 'projects'}`;
-  document.querySelector('[data-filter-status]').textContent = `Showing ${count} ${filter === 'all' ? '' : filter + ' '}projects.`;
-}));
-const layoutButtons = [...document.querySelectorAll('[data-view]')];
-layoutButtons.forEach(button => button.addEventListener('click', () => {
-  document.querySelector('[data-project-layout]').dataset.projectLayout = button.dataset.view;
-  layoutButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-}));
+}
 
 /* ---- 3. Highlight the section currently being read. ---- */
 if ('IntersectionObserver' in window) {
@@ -100,7 +159,7 @@ const viewer = document.querySelector('.image-dialog');
 if (viewer && typeof viewer.showModal === 'function') {
   const content = viewer.querySelector('.viewer-content');
   const closeButton = viewer.querySelector('.viewer-close');
-  document.querySelectorAll('.case-body img, .collection-content img, .about-section img').forEach(image => {
+  document.querySelectorAll('.case-body img, .editorial-hero img, .collection-content img, .about-section img').forEach(image => {
     if (image.closest('a, button')) return;
     const button = document.createElement('button');
     button.type = 'button';
@@ -332,17 +391,21 @@ if (profile) {
 }
 
 /* ---- 6. Dock the same visual pill between Home and the section header. ---- */
-const menu = document.querySelector('.site-header:not([hidden]) .primary-nav');
+const menu = document.querySelector('.site-header:not([hidden]) [data-portfolio-dock]');
 const activeMenuLink = menu?.querySelector('[aria-current="page"]');
-const visiblePill = profile ?? menu;
+const visiblePill = document.querySelector('.home-strip[data-portfolio-dock]') ?? menu;
 const pillHandoffKey = 'portfolio-pill-docking';
 
 if (visiblePill) {
-  const route = location.pathname;
-  const directory = route.slice(0, route.lastIndexOf('/') + 1);
+  const routeKey = path => path.replace(/\.html$/, '').replace(/\/index$/, '/');
+  const route = routeKey(location.pathname);
+  const directory = location.pathname.slice(0, location.pathname.lastIndexOf('/') + 1);
   const fromBrowserHistory = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
   let destination;
   let dockAnimation;
+  let profileTimeline;
+  let restoreProfile;
+  let settledHandoff = false;
 
   function savePill() {
     try {
@@ -355,24 +418,11 @@ if (visiblePill) {
       sessionStorage.setItem(pillHandoffKey, JSON.stringify({
         route, destination, directory, time: Date.now(),
         home: Boolean(profile),
+        settled: settledHandoff,
         active: activeMenuLink?.getAttribute('href'),
         rect: { left, top, width, height }
       }));
     } catch { /* Navigation works without storage. */ }
-  }
-
-  function slideActiveTab(fromLink, docking) {
-    if (!activeMenuLink || fromLink === activeMenuLink) return;
-    const to = activeMenuLink.getBoundingClientRect();
-    const from = fromLink?.getBoundingClientRect();
-    const offset = from ? from.left + from.width / 2 - to.left - to.width / 2 : 0;
-    activeMenuLink.style.setProperty('--route-offset', `${offset}px`);
-    activeMenuLink.style.setProperty('--route-scale', from ? from.width / to.width : .6);
-    activeMenuLink.style.setProperty('--route-delay', docking ? '130ms' : '0ms');
-    activeMenuLink.classList.remove('is-moving');
-    // Resolve the reset so a history restoration can replay the active tab motion.
-    activeMenuLink.getBoundingClientRect();
-    activeMenuLink.classList.add('is-moving');
   }
 
   function restorePill(historyVisit) {
@@ -386,28 +436,107 @@ if (visiblePill) {
     if (motionPreference.matches || handoff?.directory !== directory || handoff.route === route ||
         (!historyVisit && handoff.destination !== route) || age < 0 || age > 4000) return;
 
+    if (handoff.settled && !historyVisit) return;
+
     const docking = Boolean(profile) !== handoff.home;
     if (docking) {
+      if (profile) {
+        root.dataset.dockArrival = '';
+        window.dispatchEvent(new Event('portfolio-dock-arrival'));
+      }
       dockAnimation?.cancel();
       const to = visiblePill.getBoundingClientRect();
       const from = handoff.rect;
       if (to.width && to.height && from?.width && from.height) {
-        // Convert viewport coordinates to local pixels, accounting for Home's scroll scale.
-        const scaleX = to.width / visiblePill.offsetWidth;
-        const scaleY = to.height / visiblePill.offsetHeight;
-        const x = (from.left - to.left) / scaleX;
-        const y = (from.top - to.top) / scaleY;
+        const x = from.left + from.width / 2 - to.left - to.width / 2;
+        const y = from.top + from.height / 2 - to.top - to.height / 2;
+        const scale = from.width / to.width;
         dockAnimation = visiblePill.animate([
-          { transform: `translate(${x}px, ${y}px) scale(${from.width / to.width}, ${from.height / to.height})` },
+          { transform: `translate(${x}px, ${y}px) scaleX(${scale})` },
           { transform: 'none' }
-        ], { duration: 540, easing: 'cubic-bezier(.2,.78,.24,1)' });
+        ], { duration: 540, easing: getComputedStyle(root).getPropertyValue('--pill-ease').trim() });
       }
     }
 
     const fromLink = [...(menu?.querySelectorAll('a') ?? [])]
       .find(link => link.getAttribute('href') === handoff.active);
-    if (fromLink || (docking && menu)) slideActiveTab(fromLink, docking);
+    if (fromLink || (docking && menu)) slidePillIndicator(activeMenuLink, fromLink, docking ? 130 : 0);
   }
+
+  profile?.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+        motionPreference.matches || !window.gsap) return;
+    event.preventDefault();
+    if (profileTimeline) return;
+
+    const preview = document.querySelector('.home-page .site-header[hidden]');
+    const previewDock = preview?.querySelector('[data-portfolio-dock]');
+    const fullLabel = profile.querySelector('.home-profile-name');
+    const shortLabel = profile.querySelector('.home-profile-short');
+    if (!previewDock || !fullLabel || !shortLabel) {
+      location.assign(profile.href);
+      return;
+    }
+
+    const main = visiblePill.closest('main');
+    const hero = main.querySelector('.archipelago-stage');
+    const items = [...previewDock.children];
+    const menuLinks = document.getElementById(profile.getAttribute('aria-controls'));
+    const gsap = window.gsap;
+    const navigate = () => {
+      settledHandoff = true;
+      destination = routeKey(new URL(profile.href).pathname);
+      savePill();
+      location.assign(profile.href);
+    };
+
+    window.dispatchEvent(new Event('portfolio-profile-docking'));
+    const currentExpansion = visiblePill.style.getPropertyValue('--dock-expand');
+    main.inert = true;
+    document.body.classList.add('is-profile-docking');
+    profile.setAttribute('aria-expanded', 'false');
+    menuLinks.hidden = true;
+    preview.inert = true;
+    preview.dataset.dockPreview = '';
+    previewDock.style.visibility = 'hidden';
+    preview.hidden = false;
+
+    const target = previewDock.getBoundingClientRect();
+    const profileWidth = profile.getBoundingClientRect().width;
+    const compactWidth = profileWidth - fullLabel.getBoundingClientRect().width + shortLabel.offsetWidth;
+    const from = () => profile.getBoundingClientRect();
+    gsap.set(profile, { width: profileWidth });
+    gsap.set(previewDock, { width: compactWidth, autoAlpha: 0 });
+    gsap.set(items, { opacity: 0, y: 4 });
+
+    restoreProfile = () => {
+      profileTimeline?.kill();
+      profileTimeline = undefined;
+      gsap.set([profile, previewDock, hero, ...items], { clearProps: 'width,transform,opacity,visibility' });
+      visiblePill.style.setProperty('--dock-expand', currentExpansion);
+      delete profile.dataset.compact;
+      delete preview.dataset.dockPreview;
+      preview.hidden = true;
+      preview.inert = false;
+      main.inert = false;
+      document.body.classList.remove('is-profile-docking');
+    };
+
+    profileTimeline = gsap.timeline({ onComplete: navigate })
+      .to(visiblePill, { '--dock-expand': 0, duration: .32, ease: 'power2.out' }, 'collapse')
+      .to(profile, { width: compactWidth, duration: .32, ease: 'power2.out' }, 'collapse')
+      .call(() => { profile.dataset.compact = ''; }, [], 'collapse+=0.10')
+      .to(hero, { y: -22, duration: .48, ease: 'power2.out' }, 'glide')
+      .to(profile, {
+        x: () => target.left + target.width / 2 - from().left - from().width / 2,
+        y: () => target.top + target.height / 2 - from().top - from().height / 2,
+        duration: .48, ease: 'power2.out',
+      }, 'glide')
+      .to(previewDock, { width: target.width, autoAlpha: 1, duration: .46, ease: 'power3.out' }, 'expand')
+      .to(profile, { opacity: 0, duration: .17 }, 'expand')
+      .to(items, { opacity: 1, y: 0, duration: .24, stagger: .035, ease: 'power2.out' }, 'expand+=0.18');
+  });
 
   document.addEventListener('click', event => {
     if (event.defaultPrevented || event.button !== 0 ||
@@ -415,24 +544,29 @@ if (visiblePill) {
     const anchor = event.target.closest('a[href]');
     if (!anchor || anchor.hasAttribute('download') || (anchor.target && anchor.target !== '_self')) return;
     const url = new URL(anchor.href);
-    if (url.origin !== location.origin || url.pathname === route || !url.pathname.startsWith(directory) ||
-        !/^[^/]+\.html$/.test(url.pathname.slice(directory.length))) return;
+    if (url.origin !== location.origin || routeKey(url.pathname) === route || !url.pathname.startsWith(directory) ||
+        !/^(?:[^/]+\.html|[^/.]*)$/.test(url.pathname.slice(directory.length))) return;
 
-    destination = url.pathname;
+    destination = routeKey(url.pathname);
     savePill();
   });
   window.addEventListener('pagehide', () => {
     savePill();
     destination = undefined;
+    settledHandoff = false;
     dockAnimation?.cancel();
+    restoreProfile?.();
+    restoreProfile = undefined;
   });
   window.addEventListener('pageshow', event => {
     if (event.persisted || fromBrowserHistory) restorePill(true);
   });
   motionPreference.addEventListener('change', event => {
-    if (event.matches) dockAnimation?.cancel();
+    if (event.matches) {
+      dockAnimation?.cancel();
+      if (profileTimeline) profileTimeline.progress(1);
+    }
   });
-  activeMenuLink?.addEventListener('animationend', () => activeMenuLink.classList.remove('is-moving'));
   if (!fromBrowserHistory) restorePill(false);
 }
 

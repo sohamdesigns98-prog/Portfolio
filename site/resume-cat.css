@@ -1,0 +1,11 @@
+.resume-rule {
+  position: relative;
+}
+
+.resume-cat {
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-start: 0;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
