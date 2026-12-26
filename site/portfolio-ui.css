@@ -7,8 +7,9 @@
 }
 
 :root {
-  --radius-control: 14px;
-  --radius-pill: 999px;
+  --radius-control: 7px;
+  --radius-pill: 10px;
+  --radius-card: 12px;
   --pill-ease: cubic-bezier(.22, 1, .36, 1);
   --pill-active: var(--soft);
   --mono: "Geist Mono", ui-monospace, monospace;

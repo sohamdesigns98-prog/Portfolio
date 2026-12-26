@@ -12,6 +12,8 @@ const link = drawer.querySelector('[data-detail-link]');
 const dock = document.querySelector('.home-strip[data-portfolio-dock]');
 const projects = dock.querySelector('.home-strip-projects');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+// The scene builds for about 10 seconds. Reveal actions as the first islands rise.
+const dockFormationDelay = 2400;
 
 const chapters = {
   film: {
@@ -87,6 +89,7 @@ function boot() {
   let visible = true;
   let openerExit;
   let dockEntrance;
+  let dockTimer;
 
   stage.removeAttribute('data-state');
   intro.inert = false;
@@ -126,16 +129,24 @@ function boot() {
   }
 
   function showDock() {
+    clearTimeout(dockTimer);
     if (!dock.inert || dockEntrance) return;
     if (returning || reduce.matches || !window.gsap) {
       finishDock();
       return;
     }
     dockEntrance = window.gsap.timeline()
-      .to(dock, { '--dock-opacity': 1, duration: .42, ease: 'power2.out',
+      .to(dock, { '--dock-opacity': 1, duration: .28, ease: 'power2.out',
         onComplete: () => { dock.inert = false; } })
-      .to(dock, { '--dock-expand': 1, duration: .82, ease: 'power3.out',
-        onComplete: finishDock }, '+=0.26');
+      .to(dock, { '--dock-expand': 1, duration: .52, ease: 'power3.out',
+        onComplete: finishDock }, '+=0.08');
+  }
+
+  function queueDockEntrance() {
+    clearTimeout(dockTimer);
+    if (!dock.inert || dockEntrance) return;
+    if (returning || reduce.matches) showDock();
+    else dockTimer = setTimeout(showDock, dockFormationDelay);
   }
 
   reduce.addEventListener('change', event => {
@@ -145,7 +156,7 @@ function boot() {
     if (event.matches && dockEntrance) {
       dockEntrance.kill();
       finishDock();
-    }
+    } else if (event.matches && stage.dataset.state === 'building') showDock();
   }, { signal });
 
   function closeChapter(restoreFocus = false) {
@@ -219,6 +230,7 @@ function boot() {
           stage.dataset.state = 'building';
           scene.canvas.tabIndex = 0;
           scene.startBuild(returning);
+          queueDockEntrance();
         },
         onReady() {
           stage.dataset.state = 'ready';
@@ -228,6 +240,7 @@ function boot() {
         onReplay() {
           closeChapter();
           stage.dataset.state = 'building';
+          queueDockEntrance();
         },
         onError: fail,
         onSelectChapter: selectChapter,
@@ -289,6 +302,7 @@ function boot() {
     dockEntrance?.kill();
     removeTree();
     clearTimeout(watchdog);
+    clearTimeout(dockTimer);
     observer.disconnect();
     scene?.dispose();
   };

@@ -325,15 +325,28 @@ document.querySelectorAll('video[data-preview-src]').forEach(video => {
     card.classList.remove('is-previewing');
   };
 
-  card.addEventListener('pointerenter', event => {
-    if (event.pointerType !== 'mouse' || event.buttons || motionPreference.matches || document.hidden) return;
+  const startPreview = () => {
+    if (motionPreference.matches || document.hidden) return;
+    clearTimeout(previewTimer);
     previewTimer = setTimeout(() => {
       if (!video.hasAttribute('src')) video.src = video.dataset.previewSrc;
       video.muted = true;
       video.play().catch(() => { /* Keep the thumbnail visible when playback is unavailable. */ });
     }, 150);
+  };
+
+  card.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse' && !event.buttons) startPreview();
   });
-  card.addEventListener('pointerleave', stopPreview);
+  card.addEventListener('pointerleave', () => {
+    if (!card.matches(':focus-visible')) stopPreview();
+  });
+  card.addEventListener('focus', () => {
+    if (card.matches(':focus-visible')) startPreview();
+  });
+  card.addEventListener('blur', () => {
+    if (!card.matches(':hover') || !finePointer) stopPreview();
+  });
   card.addEventListener('pointerdown', stopPreview);
   video.addEventListener('playing', () => {
     if (!video.paused) card.classList.add('is-previewing');
@@ -470,7 +483,7 @@ if (visiblePill) {
     event.preventDefault();
     if (profileTimeline) return;
 
-    const preview = document.querySelector('.home-page .site-header[hidden]');
+    const preview = document.querySelector('.home-page .site-header');
     const previewDock = preview?.querySelector('[data-portfolio-dock]');
     const fullLabel = profile.querySelector('.home-profile-name');
     const shortLabel = profile.querySelector('.home-profile-short');
@@ -500,7 +513,6 @@ if (visiblePill) {
     preview.inert = true;
     preview.dataset.dockPreview = '';
     previewDock.style.visibility = 'hidden';
-    preview.hidden = false;
 
     const target = previewDock.getBoundingClientRect();
     const profileWidth = profile.getBoundingClientRect().width;
@@ -517,7 +529,6 @@ if (visiblePill) {
       visiblePill.style.setProperty('--dock-expand', currentExpansion);
       delete profile.dataset.compact;
       delete preview.dataset.dockPreview;
-      preview.hidden = true;
       preview.inert = false;
       main.inert = false;
       document.body.classList.remove('is-profile-docking');

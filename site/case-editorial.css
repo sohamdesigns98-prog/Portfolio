@@ -86,7 +86,7 @@
 .editorial-case .case-section > h2 {
   grid-column: 1;
   margin: 0;
-  color: color-mix(in srgb, var(--text) 42%, transparent);
+  color: var(--muted);
   font: 400 14px/20px var(--sans);
   letter-spacing: -.01em;
 }
@@ -168,6 +168,17 @@
   font: 11px/1.6 var(--mono);
 }
 
+/* Keep caption spacing stable and leave captions visible on touch devices. */
+@media (hover: hover) and (pointer: fine) {
+  .editorial-case figure:has(.media-zoom, a[href], video[controls]) > figcaption {
+    transition: opacity .18s ease-out;
+  }
+
+  .editorial-case figure:has(.media-zoom, a[href], video[controls]):not(:hover, :focus-within) > figcaption {
+    opacity: 0;
+  }
+}
+
 .editorial-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 
 .editorial-case .case-section a:not(.cta) {
@@ -202,7 +213,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .editorial-case .editorial-contents a,
-  .editorial-case .case-section a:not(.cta) { transition: none; }
+  .editorial-case .case-section a:not(.cta),
+  .editorial-case figure:has(.media-zoom, a[href], video[controls]) > figcaption { transition: none; }
 }
 
 .editorial-case .case-heading .resume-mast:has(+ .editorial-hero) { margin-bottom: 12px; }

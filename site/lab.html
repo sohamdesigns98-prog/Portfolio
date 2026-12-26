@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Art direction, design and motion explorations by Soham Mundhe.">
+  <meta name="color-scheme" content="light dark">
+  <title>Lab — Soham Mundhe</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23222420'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-size='27' fill='white'%3Esm%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="../assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=avatar-dock">
+  <!-- Apply a saved theme before the first paint; storage may be unavailable. -->
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-minimal-theme')||'light'}catch{}</script>
+  <script src="main.js?v=clubbed-dock" defer></script>
+  <link rel="stylesheet" href="lab-slider.css">
+  <script type="module" src="lab-slider.js"></script>
+</head>
+<body class="lab-rolodex">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <nav class="primary-nav portfolio-dock" data-portfolio-dock aria-label="Main navigation">
+      <div class="dock-profile">
+        <a class="dock-home" href="index.html" aria-label="Soham Mundhe, home" aria-describedby="dock-role"><img src="../assets/about-04.jpeg" width="24" height="24" alt=""></a>
+        <span class="dock-role" id="dock-role" role="tooltip">Design Engineer</span>
+      </div>
+      <a href="about.html">About</a><a href="work.html">Work</a><a href="lab.html" aria-current="page">Lab</a><a href="resume.html">Résumé</a>
+    </nav>
+  </div>
+</header>
+<button class="icon-button theme-toggle theme-dock" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+<a class="lab-rolodex-exit cta" href="visual-exploration.html">← All explorations</a>
+<main id="main-content" class="lab-page">
+  <section class="lab-slider" aria-label="Lab explorations" aria-roledescription="carousel" hidden>
+    <div class="lab-slider-titles" aria-hidden="true"></div>
+    <div class="lab-slider-viewport" tabindex="0" role="group" aria-label="Experiment media" aria-describedby="lab-slider-help"></div>
+    <div class="lab-slider-chrome">
+      <button class="lab-slider-arrow icon-button" type="button" data-step="1" aria-label="Next exploration">→</button>
+      <div class="lab-slider-indices" aria-hidden="true"></div>
+    </div>
+    <p class="sr-only" id="lab-slider-help">Use the up and down arrow keys to browse. Press Tab to reach the current experiment. Press Escape to return to all explorations.</p>
+    <p class="sr-only" role="status"></p>
+  </section>
+</main>
+<footer class="site-footer" hidden>
+  <div class="footer-top"><div><p class="eyebrow">Have something in mind?</p><a class="contact-link cta cta--primary" href="mailto:sendtosoham@gmail.com">Let’s talk. <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
+    <div class="social-links mono"><a class="cta" href="mailto:sendtosoham@gmail.com">Email <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a class="cta" href="https://www.linkedin.com/in/soham-mundhe/" target="_blank" rel="noopener noreferrer">LinkedIn <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a class="cta" href="https://www.instagram.com/nocontextsoham/" target="_blank" rel="noopener noreferrer">Instagram <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></div>
+  <div class="footer-bottom mono"><span>© <span data-year>2026</span> Soham Mundhe</span><a class="cta" href="../site-framer/index.html">Previous version <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
+</footer>
+<dialog class="case-overlay art-preview" aria-label="Artwork preview">
+  <div class="case-overlay-sheet">
+    <div class="case-overlay-bar">
+      <button class="case-overlay-close" type="button" aria-label="Close artwork preview" autofocus>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="case-overlay-media"></div>
+  </div>
+</dialog>
+</body>
+</html>

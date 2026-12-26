@@ -1,5 +1,5 @@
 .work-index {
-  --work-card-radius: 22px;
+  --work-card-radius: var(--radius-card);
   --work-card-pad: clamp(16px, 1.25vw, 20px);
   --work-card-gap: clamp(12px, 1.2vw, 18px);
   --work-card-highlight: rgb(0 0 0 / .035);
@@ -38,7 +38,7 @@
 }
 
 .work-card {
-  --work-card-inner-radius: max(10px, calc(var(--card-radius, var(--work-card-radius)) - var(--work-card-pad)));
+  --work-card-inner-radius: max(5px, calc(var(--card-radius, var(--work-card-radius)) - var(--work-card-pad)));
 
   display: flex;
   flex-direction: column;
@@ -163,25 +163,25 @@
   /* Repeat the wide/narrow and inset/wide pairings over the visible cards. */
   .work-projects > :nth-child(4n + 1 of :not([hidden])) {
     grid-column: 1 / span 7;
-    --card-radius: 24px;
+    --card-radius: 14px;
     --work-card-pad: clamp(20px, 1.6vw, 24px);
   }
 
   .work-projects > :nth-child(4n + 2 of :not([hidden])) {
     grid-column: 9 / -1;
     margin-block-start: clamp(42px, 7vw, 102px);
-    --card-radius: 18px;
+    --card-radius: 10px;
   }
 
   .work-projects > :nth-child(4n + 3 of :not([hidden])) {
     grid-column: 2 / span 4;
-    --card-radius: 20px;
+    --card-radius: 11px;
   }
 
   .work-projects > :nth-child(4n of :not([hidden])) {
     grid-column: 8 / -1;
     margin-block-start: clamp(32px, 5vw, 72px);
-    --card-radius: 24px;
+    --card-radius: 14px;
   }
 }
 

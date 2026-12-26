@@ -1,5 +1,64 @@
 # Portfolio status
 
+## 2026-12-26 · GitHub release preparation
+
+- Prepared the Home build choreography, shared navigation polish, Work previews, About copy, and Lab slider for main. Reconnected three Work cards to their existing standalone routes and preview slugs while preserving their display titles. Removed the About jumper whose target was missing.
+- Verified the release with build, static packaging, lint, Git whitespace checks, and a local link audit. The 26 standalone Lab files match Git in source and deployment output.
+
+## 2026-12-26 · Home formation and docking polish
+
+- Updated `site/index.html`, `site/home-archipelago.css`, and `site/home-archipelago.js`. Home keeps its top header out of layout and keyboard navigation until the explicit profile docking state. Subpage navigation works as before.
+- The scene viewport uses standard and WebKit radial masks with a vignette using the current page background. Light and dark share the same edge treatment. The scene retains its original paper palette.
+- The bottom action pill appears about 2.4 seconds into island formation, with a shorter ease-out and immediate entry under reduced motion. The completed-build and fallback paths still reveal the strip, and teardown cancels a pending entrance.
+- Build, packaging, lint, and diff checks passed. Chromium passed in both themes on desktop and reduced-motion mobile with zero console errors or missing requests. Verified the hidden header, explicit dock, early pill during formation, and theme-matched viewport edges. All 26 standalone Lab files match Git in source and deployment output.
+
+## 2026-12-26 · Navigation, radius, and Lab index polish
+
+- The shared pill is visible on all 12 current portfolio routes, including Home and Lab. Its circular avatar links Home and reveals Design Engineer on hover or keyboard focus. Links are ordered About, Work, Lab, Résumé. The homepage project strip and About handoff still work.
+- Shared styles use 7 px controls, 10 px pills, and a 12 px card token, with 10–14 px Work card variants. The Lab slider keeps 22 visual studies and separates adjacent rendered cards by 32 px using vertical translation and inset clipping. Field Station, Procedural Growth Organism, MiniSynth, and Still Here remain available through their existing Work links and outside the Lab index.
+- Reconnected three Work cards to the existing exact-case covers. Verified both case study covers, the avatar, and the six Mini-Island texture names in the published output. All 26 standalone Lab files match HEAD in source and build.
+- Build, packaging, lint, and diff checks passed. Local Chromium served the packaged `site/dist` output and passed all 12 routes on light desktop and dark mobile with zero console errors or missing requests. Verified navigation order, avatar hover/focus and Home link, radius tokens, Lab track spacing at rest and during a partial drag, exclusions, and homepage handoff.
+
+## 2026-12-26 · Lab slider lifecycle, spacing, and motion
+
+- Updated `site/lab-slider.js` and `site/lab-slider.css`. Each mount starts at index 001 with fresh card nodes and cleared render state. Teardown cancels the frame and wheel timer, detaches input listeners, releases pointer capture, disconnects the resize observer, and unloads previews. History restoration mounts one fresh instance. Video sources are released outside the nearby media window.
+- The vertical track measures adjacent rendered card heights and adds a 24 px gap. Each frame applies translation, distance-based insets, and stacking while preserving media proportions. A critically damped settle brings the track to an integer index. Clicks require less than 6 px of pointer travel and a card within 0.35 of center. Reduced motion snaps directly.
+- Build, packaging, lint, and diff checks passed. Chromium passed in both themes on desktop and mobile with zero console or request errors, including repeat reloads, back/forward, repeated mount/teardown, fractional clipping during a halfway drag, measured spacing, fast drags, wheel and keyboard input, preview playback and unloading, and reduced-motion swipe. All 26 standalone Lab files match Git in source and deployment output.
+
+## 2026-12-23 · Lab rolodex inset clipping
+
+- Updated `site/lab-slider.js` to calculate the supplied top/bottom and side inset percentages and distance-based stacking from the live slot on each frame. Cards keep their natural layout dimensions and use vertical translation. Steps span 42% of the track height so adjacent strips appear inside the viewport.
+- Build, packaging, lint, and diff checks passed. Local Chromium verified the clipping and stacking, vertical drag/swipe/wheel and keyboard navigation, Procedural Growth Organism playback, reduced motion, and the 26 click targets in light and dark mode. All 26 standalone Lab files match HEAD in source and deployment output.
+
+## 2026-12-23 · Full-viewport Lab rolodex
+
+- Updated `site/lab.html`, `site/lab-slider.css`, and `site/lab-slider.js`. The rolodex owns the viewport without document scrolling, header, or footer. The corner link and Escape return to the full visual-exploration archive. Escape closes an open artwork dialog first. The theme control remains available.
+- Kept intrinsic media sizing with room for the corner controls, and kept title and index opacity and vertical offsets tied to the live slider position. The settled Procedural Growth Organism still plays the browser-ready MP4 from the existing MOV source. Wheel, drag, swipe, keyboard navigation, click filtering, and reduced motion remain supported.
+- Build, packaging, lint, and diff checks passed. Local Chromium verified the full-viewport framing, natural media ratios, both exit methods, all 26 click targets, and gestures on desktop and mobile in both themes with zero console errors or 404s. All 26 standalone Lab files match HEAD in source and deployment output.
+
+## 2026-12-23 · Vertical, unboxed Lab slider
+
+- Updated `site/lab.html`, `site/lab-slider.css`, and `site/lab-slider.js`. Wheel, drag, swipe, and Up/Down now browse vertically. The media, title, and three-digit counter use the same frame position, with the counter next to the right-side arrow. Mobile keeps the labels directly below the media.
+- Removed display card backgrounds, borders, rounding, and side insets. Media uses intrinsic proportions and fits within the viewport's available width and height. Clicking still opens the linked demo or media dialog. The settled Procedural Growth Organism still plays the existing muted browser-ready MP4, and reduced motion retains immediate stepping and a still preview.
+- Build, packaging, lint, and diff checks passed. Chromium on desktop and mobile verified portrait, near-square, and landscape media dimensions in both themes, plus vertical wheel, drag, swipe, frame synchronization, and all 26 click targets with no console errors or 404s on the slider. All 26 files under `site/lab/` still match Git in source and build output.
+
+## 2026-12-23 · Frame-synced Lab slider
+
+- Refined the Lab index in `site/lab.html`, `site/lab-slider.js`, and `site/lab-slider.css`. A single position drives the artwork, title, and three-digit index on the same animation frame. Pointer drag, touch swipe, wheel input, arrow keys and step buttons share the same bounds and snap state. Reduced motion steps immediately. Dragging suppresses the following click.
+- The 26 slots include four interactive demos and 22 visual studies. Demo cards link directly to their existing project pages, and visual studies open in the existing keyboard-accessible media dialog. The full collection remains linked through `visual-exploration.html`. The centered nav and theme toggle retain their existing markup.
+- The settled Procedural Growth Organism card loops the muted `procedural-growth-organism-preview.mp4` with a still fallback. The original `Procedural Growth Organism.mov` remains a source asset. All 26 protected files under `site/lab/` match Git in source and deployment output.
+- Build, static packaging, lint, and diff checks passed. Local Chromium passed desktop and mobile in both themes with zero console or request errors on the Lab index. Verified fast drags, pause halfway, vertical and horizontal wheel input, touch swipes, reduced motion, keyboard stepping, and all 26 click targets. The four standalone destinations returned HTTP 200.
+
+## 2026-12-23 · Focused UI Skills audit
+
+- Ran `npx ui-skills start` and `npx ui-skills list` in a temporary directory. Loaded Baseline UI, Fixing Accessibility, and Fixing Motion Performance. Applied the static-site guidance on shared tokens, focus parity, low-cost opacity transitions, and reduced motion.
+- `site/case-editorial.css` uses the existing muted text token for stronger section-label contrast. Interactive media captions reveal on hover or keyboard focus with stable spacing. Touch layouts keep captions visible, and reduced motion removes the fade.
+- `site/main.js` gives keyboard users the same delayed, muted preview as pointer users. Leaving the card pauses the clip once neither pointer nor keyboard is on it. Touch and reduced-motion users keep the still. The original MOV remains a source asset. Home and Work lazy-load the browser-ready MP4.
+- Reviewed the viewport lock, one-shot opener/build/replay, dock easing, avatar tooltip, borderless Work filters, About prose, and résumé. The Three.js scene uses a responsive zoom floor, stops rendering when the page is hidden, and disposes its controls, frame loop, and renderer on navigation. The existing About dates edit was present before this audit.
+- Build, static packaging, lint, and diff checks passed. The source MOV, two covers, six island textures, and published MP4 match their exact filenames. All 26 standalone Lab files match HEAD byte-for-byte in source and build output.
+- Served the Vercel-shaped output with `npx serve site/dist`. Chromium passed at 1280 × 840 and 390 × 844 in both themes with zero console errors or HTTP failures on the tested routes. Checked the dock, text contrast, case-study hover/focus captions and image dialog, Work filters and likes, mouse/keyboard hover video, touch stills, résumé cat, and Lab index. The mid-build test also passed orbit, zoom floor, island selection, camera hand-off, and R replay.
+- Performance follow-up. The scene bundle is about 246 KB gzipped and starts loading during the opener. Measure the opener-to-island handoff on a low-end phone before changing that preload. The deployment output is about 338 MB on disk in logical file sizes, including the archive. The optional Still Here wallet endpoint remains a known external dependency outside this audit.
+
 ## 2026-12-21 · Main release commit
 
 - Prepared the verified Vercel release for `main` using the audited file set below. The commit excludes the local source MOVs, scratch JPEGs, and extracted case study drafts. Added a narrow Git whitespace exception for the generated Three.js bundle to preserve its upstream shader text. All 26 standalone Lab files remain unchanged.
